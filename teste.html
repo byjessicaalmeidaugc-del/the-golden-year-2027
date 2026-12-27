@@ -529,19 +529,58 @@ function renderHabits(){
   $("allHabits").innerHTML=data.habits.length?data.habits.map(habitMarkup).join():'<div class="empty">Seus hábitos aparecerão aqui quando você adicionar o primeiro.</div>';
   $("habitDate").textContent=fmtDate(todayISO());
 }
+
+function getGoalProgress(g){
+  const linked = Array.isArray(g.taskIds) ? g.taskIds : [];
+  if (!linked.length) return Math.max(0, Math.min(100, Number(g.progress) || 0));
+
+  const tasks = linked
+    .map(id => data.tasks.find(t => t.id === id))
+    .filter(Boolean);
+
+  if (!tasks.length) return 0;
+  return Math.round(tasks.filter(t => t.done).length / tasks.length * 100);
+}
+
 function goalMarkup(g){
-  const progress=Math.max(0,Math.min(100,Number(g.progress)||0));
+  if (!Array.isArray(g.taskIds)) g.taskIds = [];
+  const progress = getGoalProgress(g);
+
+  const taskOptions = data.tasks.map(t => `
+    <option value="${esc(t.id)}" ${g.taskIds.includes(t.id) ? "selected" : ""}>
+      ${esc(t.title)}${t.done ? " ✓" : ""}
+    </option>
+  `).join("");
+
   return `<div class="card">
     <div class="row between" style="align-items:flex-start">
-      <div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3><div class="item-meta">${esc(areaName(g.area))}${g.date?" · Prazo: "+fmtDate(g.date):""}</div></div>
+      <div style="flex:1;min-width:0">
+        <h3>${esc(g.title)}</h3>
+        <div class="item-meta">${esc(areaName(g.area))}${g.date ? " · Prazo: " + fmtDate(g.date) : ""}</div>
+      </div>
       <button class="icon-btn delete-goal" data-id="${esc(g.id)}" aria-label="Excluir meta">×</button>
     </div>
-    ${g.description?`<p class="muted small">${esc(g.description)}</p>`:""}
-    <div class="row between small"><span>Progresso</span><strong>${progress}%</strong></div>
-    <div class="progress ${progress>=100?"lemon":""}" style="margin:8px 0 12px"><span style="width:${progress}%"></span></div>
-    <div class="row between wrap"><input class="goal-range" data-id="${esc(g.id)}" type="range" min="0" max="100" step="5" value="${progress}" aria-label="Progresso da meta" style="flex:1;min-width:120px"><button class="btn secondary small-btn goal-plus" data-id="${esc(g.id)}">+10%</button></div>
+    ${g.description ? `<p class="muted small">${esc(g.description)}</p>` : ""}
+    <div class="row between small">
+      <span>Progresso calculado pelas tarefas</span><strong>${progress}%</strong>
+    </div>
+    <div class="progress ${progress >= 100 ? "lemon" : ""}" style="margin:8px 0 12px">
+      <span style="width:${progress}%"></span>
+    </div>
+    <div class="field">
+      <label for="goalTasks-${esc(g.id)}">Vincular tarefas a esta meta</label>
+      <select id="goalTasks-${esc(g.id)}" class="goal-task-select" data-id="${esc(g.id)}" multiple size="4">
+        ${taskOptions}
+      </select>
+      <span class="muted small">Selecione uma ou mais tarefas. No celular, toque nas tarefas desejadas para selecioná-las.</span>
+    </div>
+    <button class="btn secondary small-btn save-goal-links" data-id="${esc(g.id)}">
+      Salvar tarefas vinculadas
+    </button>
+    ${g.taskIds.length ? `<p class="small muted">${g.taskIds.length} tarefa(s) vinculada(s). Conclua-as na lista de tarefas para atualizar o progresso.</p>` : ""}
   </div>`;
 }
+
 function renderGoals(){
   const active=data.goals.filter(g=>g.progress<100);
   $("homeGoals").innerHTML=active.length?active.slice(0,3).map(g=>`<div><div class="row between"><span class="small">${esc(g.title)}</span><strong class="small">${Number(g.progress)||0}%</strong></div><div class="progress" style="margin-top:6px"><span style="width:${Math.max(0,Math.min(100,Number(g.progress)||0))}%"></span></div></div>`).join(""):'<div class="empty">Defina uma meta que faça sentido para você.</div>';
