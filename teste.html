@@ -715,7 +715,17 @@ document.addEventListener("click",e=>{
 });
 $("goalForm").addEventListener("submit",e=>{
   e.preventDefault();
-  data.goals.push({id:uid(),title:$("goalTitle").value.trim(),area:$("goalArea").value,date:$("goalDate").value,description:$("goalDescription").value.trim(),progress:0});
+  
+data.goals.push({
+  id: uid(),
+  title: $("goalTitle").value.trim(),
+  area: $("goalArea").value,
+  date: $("goalDate").value,
+  description: $("goalDescription").value.trim(),
+  progress: 0,
+  taskIds: []
+});
+
   saveData();$("goalForm").reset();renderAll();showPage("goals");
 });
 $("habitForm").addEventListener("submit",e=>{
