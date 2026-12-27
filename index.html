@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171511">
+<title>The Golden Year 2027</title>
+<style>
+:root{--bg:#171511;--panel:#211e19;--ivory:#f4eddd;--gold:#c8a765;--muted:#b5ad9e;--line:#494031}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ivory);font:15px system-ui,sans-serif}
+header{padding:25px 18px 18px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:10px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:29px;margin:8px 0}
+h2{font-family:Georgia,serif;font-weight:400}
+p,.muted{color:var(--muted)}
+main{max-width:850px;margin:auto;padding:18px 15px 100px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#201d18;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:7px 4px}
+nav button.active{color:var(--gold)}
+button,.button{cursor:pointer;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#211b11;padding:10px 13px;font-weight:600}
+button.secondary{background:transparent;color:var(--gold)}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;background:#171511;color:var(--ivory);border:1px solid var(--line);border-radius:8px;font:inherit}
+label{font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:100px;color:var(--ivory);text-align:left}
+.area span{display:block;color:var(--gold);font-size:22px;margin-bottom:9px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.row button{flex-shrink:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task input{width:19px;height:19px;margin:3px 0;accent-color:var(--gold)}
+.task .done{text-decoration:line-through;color:var(--muted)}
+.progress{height:7px;background:#40392e;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--gold);transition:width .2s}
+.small{font-size:12px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header,main{padding-left:25px;padding-right:25px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">SEU ANO • SUA HISTÓRIA</div>
+ <h1>The Golden Year <span style="color:var(--gold)">2027</span></h1>
+ <div class="muted small" id="today"></div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const areas=[
+["Rotina","Organize seus dias"],["Metas e sonhos","Planos e conquistas"],
+["Biblioteca","Sua jornada literária"],["Beleza","Autocuidado e estilo"],
+["Saúde e fitness","Movimento e evolução"],["Diário","Memórias e reflexões"],
+["Lazer","Receitas, viagens e passeios"],["Fé","Devocionais e oração"],
+["Sonhos","Seu quadro de visualização"],["Finanças","Organização financeira"],
+["Cursos e carreira","Aprendizado e futuro"],["Casa e família","Lar, família e casamento"]
+];
+const icons=["◷","✧","▤","❀","♡","✎","☆","✦","☾","◇","⌘","⌂"];
+const initial={tasks:[],goals:[],notes:{},books:[],expenses:[],records:{}};
+let data;
+try{data=JSON.parse(localStorage.getItem("goldenYear2027"))||initial}catch(e){data=initial}
+let page="Hoje",selectedArea=0;
+function save(){localStorage.setItem("goldenYear2027",JSON.stringify(data))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function today(){return new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+document.getElementById("today").textContent=today();
+function go(p){page=p;render()}
+function btn(text,fn,secondary=false){return `<button class="${secondary?"secondary":""}" onclick="${fn}">${text}</button>`}
+function taskList(list){return list.length?list.map(t=>`<div class="task"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><div style="flex:1"><div class="${t.done?"done":""}">${esc(t.title)}</div><div class="muted small">${esc(t.date||"Sem data")} ${t.goal? " • Meta vinculada":""}</div></div>${btn("×","removeTask('"+t.id+"')",true)}</div>`).join(""):'<p>Nenhuma tarefa cadastrada ainda.</p>'}
+function goalProgress(g){let linked=data.tasks.filter(t=>t.goal===g.id);if(g.target>0&&linked.length)return Math.min(100,Math.round(linked.filter(t=>t.done).length/g.target*100));return Math.max(0,Math.min(100,Number(g.manual)||0))}
+function goalCard(g){let p=goalProgress(g);return `<div class="card"><div class="row"><strong>${esc(g.title)}</strong>${btn("Editar","editGoal('"+g.id+"')",true)}</div><p class="small">${esc(g.desc||"Meta pessoal")} • ${p}%</p><div class="progress"><div style="width:${p}%"></div></div><div class="muted small">${data.tasks.filter(t=>t.goal===g.id&&t.done).length} tarefa(s) concluída(s) vinculada(s)</div></div>`}
+function renderNav(){let items=[["Hoje","⌂"],["Áreas","▦"],["Tarefas","☷"],["Metas","✧"]];document.getElementById("nav").innerHTML=items.map(([p,i])=>`<button class="${page===p?"active":""}" onclick="go('${p}')"><div style="font-size:20px">${i}</div>${p}</button>`).join("")}
+function render(){
+renderNav();const app=document.getElementById("app");
+if(page==="Hoje"){app.innerHTML=`<h2>Um dia de cada vez.</h2><p>Uma vida com intenção, equilíbrio e propósito.</p><div class="grid"><div class="card"><div class="eyebrow">TAREFAS CONCLUÍDAS</div><h2>${data.tasks.filter(t=>t.done).length} / ${data.tasks.length}</h2></div><div class="card"><div class="eyebrow">METAS ATIVAS</div><h2>${data.goals.length}</h2></div></div><div class="card"><div class="row"><h2>Tarefas de hoje</h2>${btn("+ Nova","newTask()")}</div>${taskList(data.tasks.filter(t=>!t.date||t.date===new Date().toISOString().slice(0,10)))}</div><h2>Suas áreas</h2><div class="grid">${areas.map((a,i)=>`<button class="area" onclick="openArea(${i})"><span>${icons[i]}</span>${a[0]}<div class="muted small">${a[1]}</div></button>`).join("")}</div>`}
+else if(page==="Áreas"){app.innerHTML=`<h2>Suas 12 áreas</h2><p>Organize cada parte da sua vida em um só lugar.</p><div class="grid">${areas.map((a,i)=>`<button class="area" onclick="openArea(${i})"><span>${icons[i]}</span>${a[0]}<div class="muted small">${a[1]}</div></button>`).join("")}</div>`}
+else if(page==="Tarefas"){app.innerHTML=`<div class="row"><h2>Minhas tarefas</h2>${btn("+ Nova tarefa","newTask()")}</div><div class="card">${taskList(data.tasks)}</div>`}
+else if(page==="Metas"){app.innerHTML=`<div class="row"><h2>Metas e sonhos</h2>${btn("+ Nova meta","newGoal()")}</div><p>O progresso pode ser calculado pelas tarefas vinculadas a cada meta.</p>${data.goals.map(goalCard).join("")||'<div class="card">Suas metas começarão a aparecer aqui.</div>'}`}
+else {renderArea(app,selectedArea)}
+app.insertAdjacentHTML("beforeend",'<footer>THE GOLDEN YEAR 2027<br>Seu crescimento, no seu tempo.</footer>')
+}
+function openArea(i){selectedArea=i;page="Área";render()}
+function renderArea(app,i){
+let title=areas[i][0],key=String(i);
+let body=`<div class="row"><button class="secondary" onclick="go('Áreas')">← Voltar</button><span style="color:var(--gold)">${icons[i]}</span></div><h2>${esc(title)}</h2><p>${esc(areas[i][1])}</p>`;
+if(i===0)body+=`<div class="card"><h3>Organização do dia</h3><p>Cadastre suas tarefas na seção Tarefas.</p>${btn("Ver tarefas","go('Tarefas')")}</div>`;
+else if(i===1)body+=`<div class="row"><h3>Minhas metas</h3>${btn("+ Nova meta","newGoal()")}</div>${data.goals.map(goalCard).join("")||"<p>Crie sua primeira meta.</p>"}`;
+else if(i===2)body+=`<div class="card"><h3>Biblioteca digital</h3><label>Título do livro</label><input id="bookTitle" placeholder="Nome do livro"><label>Autor</label><input id="bookAuthor" placeholder="Nome do autor"><label>Páginas totais</label><input id="bookPages" type="number" min="1" placeholder="300"><button onclick="addBook()">Adicionar livro</button></div>${data.books.map((b,n)=>`<div class="card"><strong>${esc(b.title)}</strong><p>${esc(b.author)} • ${b.read||0}/${b.pages||0} páginas</p><input type="number" min="0" max="${b.pages||99999}" value="${b.read||0}" onchange="bookProgress(${n},this.value)"><button class="secondary" onclick="removeBook(${n})">Remover</button></div>`).join("")}`;
+else if(i===9)body+=`<div class="card"><h3>Registrar despesa</h3><label>Descrição</label><input id="expenseName" placeholder="Ex.: mercado"><label>Valor em reais</label><input id="expenseValue" type="number" min="0" step=".01" placeholder="0,00"><button onclick="addExpense()">Registrar</button></div><div class="card"><h3>Total registrado</h3><h2>R$ ${data.expenses.reduce((s,e)=>s+e.value,0).toLocaleString("pt-BR",{minimumFractionDigits:2})}</h2></div>${data.expenses.map((e,n)=>`<div class="task">${esc(e.name)} — R$ ${e.value.toFixed(2).replace(".",",")}${btn("×","removeExpense("+n+")",true)}</div>`).join("")}`;
+else if(i===3||i===4||i===7||i===8||i===10||i===11||i===6)body+=`<div class="card"><h3>Registros</h3><p>${i===3?"Cuidados com pele, cabelo e estilo.":i===4?"Treinos, hábitos e evolução.":i===7?"Orações, leituras e devocionais.":i===8?"Visão de futuro, sonhos e inspirações.":i===10?"Cursos, estudos e carreira.":i===11?"Casa, família e organização do casamento.":"Receitas, passeios, filmes e experiências."}</p><textarea id="areaNote" rows="5" placeholder="Escreva seus registros aqui...">${esc(data.notes[key]||"")}</textarea><button onclick="saveNote('${key}')">Salvar registro</button></div>`;
+else if(i===5)body+=`<div class="card"><h3>Diário pessoal</h3><textarea id="areaNote" rows="8" placeholder="Como você se sente hoje?">${esc(data.notes[key]||"")}</textarea><button onclick="saveNote('${key}')">Salvar no diário</button></div>`;
+app.innerHTML=body
+}
+function newTask(){let title=prompt("Nome da tarefa:");if(!title||!title.trim())return;let date=prompt("Data (AAAA-MM-DD), ou deixe vazio:","");let opts=data.goals.map((g,i)=>`${i+1}. ${g.title}`).join("\n");let choice=data.goals.length?prompt("Digite o número da meta relacionada ou deixe vazio:\n"+opts,""):"";let goal=choice&&data.goals[Number(choice)-1]?data.goals[Number(choice)-1].id:"";data.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:title.trim(),date:date||"",goal,done:false});save();render()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();render()}
+function removeTask(id){if(confirm("Remover esta tarefa?")){data.tasks=data.tasks.filter(t=>t.id!==id);save();render()}}
+function newGoal(){let title=prompt("Nome da meta:");if(!title||!title.trim())return;let desc=prompt("Descrição da meta (opcional):","")||"";let target=Number(prompt("Quantidade-alvo de tarefas concluídas para esta meta. Digite 0 para progresso manual:","0"))||0;let manual=0;if(target<=0)manual=Math.max(0,Math.min(100,Number(prompt("Progresso inicial em porcentagem (0 a 100):","0"))||0));data.goals.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:title.trim(),desc,target:Math.max(0,target),manual});save();render()}
+function editGoal(id){let g=data.goals.find(x=>x.id===id);if(!g)return;let n=prompt("Atualizar progresso manual (0 a 100):",String(goalProgress(g)));if(n!==null&&g.target===0){g.manual=Math.max(0,Math.min(100,Number(n)||0));save();render()}else if(n!==null&&g.target>0)alert("Esta meta calcula o progresso pelas tarefas vinculadas. Edite as tarefas para atualizar o resultado.")}
+function saveNote(k){data.notes[k]=document.getElementById("areaNote").value;save();alert("Registro salvo neste navegador.")}
+function addBook(){let title=document.getElementById("bookTitle").value.trim();if(!title)return alert("Informe o título.");data.books.push({title,author:document.getElementById("bookAuthor").value,pages:Number(document.getElementById("bookPages").value)||0,read:0});save();render()}
+function bookProgress(n,v){data.books[n].read=Math.max(0,Math.min(data.books[n].pages,Number(v)||0));save();render()}
+function removeBook(n){data.books.splice(n,1);save();render()}
+function addExpense(){let name=document.getElementById("expenseName").value.trim(),value=Number(document.getElementById("expenseValue").value);if(!name||!Number.isFinite(value)||value<0)return alert("Preencha a descrição e um valor válido.");data.expenses.push({name,value});save();render()}
+function removeExpense(n){data.expenses.splice(n,1);save();render()}
+render();
+</script>
+</body>
+</html>
