@@ -3,539 +3,703 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8fb">
 <title>The Golden Year 2027</title>
 <style>
 :root{
- --bg:#F7F6F2;
- --panel:#FFFFFF;
- --ivory:#302D3B;
- --gold:#B1A9DA;
- --lemon:#FFEDA8;
- --muted:#777384;
- --line:#E5E1EF;
- --danger:#B85C68;
- --lavender-dark:#7770A7;
+  --lav:#B1A9DA;
+  --lav-dark:#766ba9;
+  --lemon:#FFEDA8;
+  --ice:#f8f8fb;
+  --white:#ffffff;
+  --ink:#302e3a;
+  --muted:#777586;
+  --line:#e9e7f0;
+  --green:#6b987c;
+  --pink:#efdce7;
+  --shadow:0 5px 24px #4c42600d;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--ivory);
- font:15px system-ui,-apple-system,sans-serif;
+  margin:0;background:var(--ice);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5
 }
-header{
- padding:24px 17px 18px;
- border-bottom:1px solid var(--line);
- background:var(--panel);
-}
-.eyebrow{
- color:var(--lavender-dark);
- letter-spacing:2.5px;font-size:10px;font-weight:700;
-}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400}
-h1{font-size:28px;margin:9px 0}
-h2{font-size:24px}
-h3{font-size:19px}
-p,.muted{color:var(--muted)}
-main{max-width:900px;margin:auto;padding:18px 14px 105px}
-button{
- cursor:pointer;border:1px solid var(--gold);
- border-radius:10px;background:var(--gold);color:#302D3B;
- padding:10px 13px;font-weight:650;font-size:13px;
-}
-button.secondary{background:var(--panel);color:var(--lavender-dark)}
-button.danger{border-color:var(--danger);background:var(--panel);color:var(--danger)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
- outline:2px solid var(--lavender-dark);outline-offset:2px;
+  outline:2px solid var(--lav-dark);outline-offset:2px
 }
-input,textarea,select{
- width:100%;padding:11px;margin:6px 0 12px;
- background:var(--panel);color:var(--ivory);
- border:1px solid var(--line);border-radius:9px;font:inherit;
+.app{max-width:1250px;margin:auto;padding:16px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:18px
 }
-label{display:block;font-size:12px;color:var(--muted);margin-top:5px}
-textarea{resize:vertical}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:rgba(255,255,255,.97);
- border-top:1px solid var(--line);
- display:flex;justify-content:space-around;
- padding:7px 2px calc(7px + env(safe-area-inset-bottom));
- z-index:5;
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:44px;height:44px;border-radius:15px;background:var(--lav);
+  display:grid;place-items:center;font-size:23px
 }
-nav button{
- border:0;background:transparent;color:var(--muted);
- font-size:10px;padding:6px 3px;min-width:0;
+.brand h1{font-family:Georgia,serif;font-size:20px;margin:0;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px}
+.today-pill{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:12px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px}
+.sidebar,.panel,.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow)
 }
-nav button.active{color:var(--lavender-dark);background:#F0EDF9}
-nav button span{display:block;font-size:19px;margin-bottom:3px}
-.card,.area{
- background:var(--panel);border:1px solid var(--line);
- border-radius:14px;padding:14px;margin:11px 0;
- box-shadow:0 3px 12px rgba(60,48,90,.035);
+.sidebar{padding:14px;height:max-content;position:sticky;top:10px}
+.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);padding:8px 9px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{
+  border:0;background:transparent;color:var(--ink);text-align:left;
+  border-radius:11px;padding:10px;display:flex;align-items:center;gap:9px
 }
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.area{margin:0;text-align:left;color:var(--ivory);min-height:108px}
-.area span{
- display:block;color:var(--lavender-dark);
- font-size:22px;margin-bottom:8px;
+.nav button.active{background:#eeeaf9;color:#5e538d;font-weight:bold}
+.nav button:hover{background:#f5f2fb}
+.main{min-width:0}
+.hero{
+  border-radius:24px;padding:24px;background:linear-gradient(115deg,#eae6f8,#f5f2fb 60%,#fff7d9);
+  margin-bottom:16px;position:relative;overflow:hidden
 }
-.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
-.row h2,.row h3{margin:8px 0}
-.row button{flex-shrink:0}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;color:var(--lav-dark);font-weight:bold}
+.hero h2{font:normal 29px Georgia,serif;margin:7px 0}
+.hero p{color:#696578;margin:0;max-width:520px}
+.hero-flower{position:absolute;right:24px;top:18px;font-size:62px;opacity:.65}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
+.section-head h2,.section-head h3{font-family:Georgia,serif;font-weight:normal;margin:0}
+.section-head h2{font-size:23px}.section-head h3{font-size:19px}
+.muted{color:var(--muted)}
 .small{font-size:12px}
-.progress{
- height:8px;background:#EEEBF5;border-radius:10px;overflow:hidden;margin:9px 0;
+.grid{display:grid;gap:13px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:15px;border:1px solid var(--line);border-radius:17px;background:white}
+.stat-icon{font-size:20px}
+.stat-number{font:normal 25px Georgia,serif;margin:8px 0 2px}
+.stat-label{font-size:12px;color:var(--muted)}
+.content-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.card{padding:17px;min-width:0}
+.card h3{font:normal 19px Georgia,serif;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;
+  background:#fff;padding:10px 11px;color:var(--ink)
 }
-.progress div{height:100%;background:var(--gold);border-radius:10px}
-.task{
- display:flex;gap:9px;align-items:flex-start;
- padding:11px 0;border-bottom:1px solid var(--line);
+textarea{resize:vertical;min-height:85px}
+.btn{
+  border:0;border-radius:11px;padding:10px 14px;background:var(--lav);
+  color:#29243c;font-weight:bold
 }
-.task input{width:19px;height:19px;margin:3px 0;accent-color:var(--lavender-dark)}
-.done{text-decoration:line-through;color:var(--muted)}
-.tag{
- display:inline-block;background:#F0EDF9;border:1px solid var(--line);
- padding:4px 8px;border-radius:20px;font-size:11px;
- color:var(--lavender-dark);margin:3px 3px 3px 0;
+.btn:hover{filter:brightness(.97)}
+.btn.secondary{background:#f0eef7}
+.btn.lemon{background:var(--lemon)}
+.btn.danger{background:#fae8e8;color:#963f4a}
+.btn.small-btn{font-size:12px;padding:7px 10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.progress{height:8px;border-radius:99px;background:#efedf4;overflow:hidden}
+.progress span{height:100%;display:block;background:var(--lav);border-radius:99px;transition:width .2s}
+.progress.lemon span{background:#e8cf67}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{
+  border:1px solid var(--line);border-radius:13px;padding:11px;
+  display:flex;align-items:flex-start;gap:10px;background:white
 }
-.highlight{
- background:#FFF9DC;border:1px solid #F2E5A7;
- border-radius:12px;padding:12px;
+.item-main{flex:1;min-width:0}
+.item-title{font-weight:bold;overflow-wrap:anywhere}
+.item.done .item-title{text-decoration:line-through;color:var(--muted)}
+.item-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.check{
+  accent-color:var(--lav-dark);width:17px;height:17px;flex:0 0 auto;margin-top:3px
 }
-.bookfield{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0}
-@media(min-width:600px){
- main{padding-left:25px;padding-right:25px}
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- header{padding-left:max(20px,calc((100% - 850px)/2))}
+.icon-btn{border:0;background:#f4f2f8;border-radius:9px;padding:6px 9px;color:var(--muted)}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calendar-title{font:normal 17px Georgia,serif}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day-name{text-align:center;font-size:10px;color:var(--muted);padding:5px 0}
+.day{
+  border:0;min-height:35px;border-radius:9px;background:#f7f6fa;
+  color:var(--ink);position:relative;padding:5px 1px;font-size:12px
+}
+.day.blank{background:transparent;pointer-events:none}
+.day.selected{background:var(--lav);font-weight:bold}
+.day.today{outline:1px solid var(--lav-dark)}
+.day.has-task:after{content:"";width:4px;height:4px;border-radius:50%;background:#8879bd;position:absolute;bottom:3px;left:calc(50% - 2px)}
+.area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.area-card{
+  text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;
+  padding:15px;min-height:105px;color:var(--ink)
+}
+.area-card:hover{border-color:var(--lav)}
+.area-card .emoji{font-size:23px;display:block;margin-bottom:7px}
+.area-card strong{display:block;font-size:13px}
+.area-card small{color:var(--muted)}
+.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.book-card{background:#faf9fd;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.book-card h4{font:normal 17px Georgia,serif;margin:0 0 4px;overflow-wrap:anywhere}
+.book-card p{margin:3px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#efecf8;font-size:10px;margin:4px 3px 0 0}
+.tag.lemon{background:#fff4c9}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.hidden{display:none!important}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 5px}
+.notice{padding:11px 13px;background:#fff7d9;border-radius:12px;color:#665a32;font-size:12px;margin-bottom:12px}
+@media(max-width:800px){
+  .app{padding:11px}.layout{grid-template-columns:1fr}
+  .sidebar{position:static;padding:9px;overflow:visible}
+  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .nav button{justify-content:center;text-align:center;padding:9px 3px;font-size:11px;flex-direction:column;gap:3px}
+  .side-label{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid{grid-template-columns:1fr}
+  .area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:20px}.hero h2{font-size:25px}.hero-flower{font-size:43px;right:14px;top:14px}
+  .today-pill{font-size:10px;padding:8px}
+}
+@media(max-width:380px){
+  .brand h1{font-size:17px}.brand-mark{width:38px;height:38px}
+  .book-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<header>
- <div class="eyebrow">SEU ANO • SUA HISTÓRIA</div>
- <h1>The Golden Year <span style="color:#7770A7">2027</span></h1>
- <div id="today" class="muted small"></div>
-</header>
-<main id="app"></main>
-<nav id="nav"></nav>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div><h1>The Golden Year</h1><p>2027 · MEU ANO, MEU FLORESCER</p></div>
+    </div>
+    <div class="today-pill" id="headerDate"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">Meu espaço</div>
+      <nav class="nav" id="nav">
+        <button class="active" data-page="home">🏡<span>Hoje</span></button>
+        <button data-page="areas">🌷<span>Áreas</span></button>
+        <button data-page="tasks">☑️<span>Tarefas</span></button>
+        <button data-page="goals">🎯<span>Metas</span></button>
+        <button data-page="habits">🌱<span>Hábitos</span></button>
+        <button data-page="library">📚<span>Biblioteca</span></button>
+        <button data-page="finance">💰<span>Finanças</span></button>
+        <button data-page="notes">📝<span>Meu diário</span></button>
+      </nav>
+      <hr>
+      <div class="small muted">Um passo de cada vez. Um ano inteiro para florescer. ✨</div>
+    </aside>
+
+    <main class="main">
+      <section id="page-home" class="page">
+        <div class="hero">
+          <div class="eyebrow" id="heroDate"></div>
+          <h2>Seu novo capítulo começa aqui.</h2>
+          <p>Organize sua rotina, cuide de você e acompanhe cada pequena conquista.</p>
+          <div class="hero-flower">✿</div>
+        </div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-icon">☑️</div><div class="stat-number" id="statTasks">0/0</div><div class="stat-label">Tarefas concluídas hoje</div></div>
+          <div class="stat"><div class="stat-icon">🌱</div><div class="stat-number" id="statHabits">0/0</div><div class="stat-label">Hábitos de hoje</div></div>
+          <div class="stat"><div class="stat-icon">🎯</div><div class="stat-number" id="statGoals">0</div><div class="stat-label">Metas em andamento</div></div>
+          <div class="stat"><div class="stat-icon">📚</div><div class="stat-number" id="statBooks">0</div><div class="stat-label">Livros em leitura</div></div>
+        </div>
+
+        <div class="section-head"><h2>Seu espaço de hoje</h2><span class="muted small">Pequenas ações, grandes mudanças</span></div>
+        <div class="grid content-grid">
+          <div class="card">
+            <div class="calendar-head">
+              <button class="icon-btn" id="prevMonth" aria-label="Mês anterior">‹</button>
+              <div class="calendar-title" id="calendarTitle"></div>
+              <button class="icon-btn" id="nextMonth" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="calendar-grid" id="calendar"></div>
+            <hr>
+            <div class="row between wrap">
+              <strong id="selectedDateLabel">Tarefas do dia</strong>
+              <button class="btn small-btn" id="quickTask">+ Tarefa</button>
+            </div>
+            <div class="list" id="todayTasks" style="margin-top:10px"></div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <div class="row between"><h3>Hábitos diários</h3><button class="btn secondary small-btn" data-go="habits">Ver todos</button></div>
+              <div class="list" id="homeHabits"></div>
+              <div class="progress" style="margin-top:12px"><span id="habitBar" style="width:0%"></span></div>
+              <div class="small muted" id="habitSummary" style="margin-top:6px"></div>
+            </div>
+            <div class="card">
+              <div class="row between"><h3>Metas em foco</h3><button class="btn secondary small-btn" data-go="goals">Ver metas</button></div>
+              <div class="list" id="homeGoals"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>Suas áreas de florescimento</h2><button class="btn secondary small-btn" data-go="areas">Ver todas</button></div>
+        <div class="grid area-grid" id="homeAreas"></div>
+      </section>
+
+      <section id="page-areas" class="page hidden">
+        <div class="section-head"><h2>Minhas 12 áreas</h2></div>
+        <p class="muted">Cada área representa uma parte importante da vida que você está construindo.</p>
+        <div class="grid area-grid" id="allAreas"></div>
+      </section>
+
+      <section id="page-tasks" class="page hidden">
+        <div class="section-head"><h2>Minhas tarefas</h2><span class="muted small">Organize sem se sobrecarregar</span></div>
+        <div class="card">
+          <h3>Adicionar tarefa</h3>
+          <form id="taskForm">
+            <div class="field"><label for="taskTitle">O que você precisa fazer?</label><input id="taskTitle" required maxlength="180" placeholder="Ex.: estudar por 30 minutos"></div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="taskDate">Data</label><input id="taskDate" type="date" required></div>
+              <div class="field"><label for="taskArea">Área</label><select id="taskArea"></select></div>
+            </div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="taskPriority">Prioridade</label><select id="taskPriority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></div>
+              <div class="field"><label for="taskTime">Horário (opcional)</label><input id="taskTime" type="time"></div>
+            </div>
+            <button class="btn" type="submit">+ Salvar tarefa</button>
+          </form>
+        </div>
+        <div class="section-head"><h3>Lista de tarefas</h3><select id="taskFilter" style="max-width:170px"><option value="all">Todas</option><option value="open">Pendentes</option><option value="done">Concluídas</option></select></div>
+        <div class="list" id="allTasks"></div>
+      </section>
+
+      <section id="page-goals" class="page hidden">
+        <div class="section-head"><h2>Metas e sonhos</h2></div>
+        <div class="card">
+          <h3>Uma conquista de cada vez</h3>
+          <form id="goalForm">
+            <div class="field"><label for="goalTitle">Nome da meta</label><input id="goalTitle" required maxlength="160" placeholder="Ex.: concluir o semestre com dedicação"></div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="goalArea">Área</label><select id="goalArea"></select></div>
+              <div class="field"><label for="goalDate">Prazo (opcional)</label><input id="goalDate" type="date"></div>
+            </div>
+            <div class="field"><label for="goalDescription">Por que isso importa para mim?</label><textarea id="goalDescription" placeholder="Escreva sua intenção..."></textarea></div>
+            <button class="btn" type="submit">+ Criar meta</button>
+          </form>
+        </div>
+        <div class="section-head"><h3>Meu progresso</h3></div>
+        <div class="grid" id="allGoals"></div>
+      </section>
+
+      <section id="page-habits" class="page hidden">
+        <div class="section-head"><h2>Hábitos e autocuidado</h2></div>
+        <div class="card">
+          <h3>Construindo constância</h3>
+          <form id="habitForm">
+            <div class="field"><label for="habitTitle">Novo hábito</label><input id="habitTitle" required maxlength="120" placeholder="Ex.: ler 10 páginas"></div>
+            <div class="field"><label for="habitArea">Área relacionada</label><select id="habitArea"></select></div>
+            <button class="btn" type="submit">+ Adicionar hábito</button>
+          </form>
+        </div>
+        <div class="section-head"><h3>Check-in de hoje</h3><span class="muted small" id="habitDate"></span></div>
+        <div class="card"><div class="list" id="allHabits"></div></div>
+      </section>
+
+      <section id="page-library" class="page hidden">
+        <div class="section-head"><h2>Biblioteca digital</h2></div>
+        <div class="card">
+          <h3>Adicionar à biblioteca</h3>
+          <form id="bookForm">
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="bookTitle">Título</label><input id="bookTitle" required maxlength="180"></div>
+              <div class="field"><label for="bookAuthor">Autoria</label><input id="bookAuthor" maxlength="120"></div>
+            </div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="bookGenre">Gênero</label><input id="bookGenre" placeholder="Romance, fantasia..."></div>
+              <div class="field"><label for="bookFormat">Formato</label><select id="bookFormat"><option>Físico</option><option>Digital</option><option>Áudio</option></select></div>
+            </div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="bookPages">Total de páginas</label><input id="bookPages" type="number" min="0"></div>
+              <div class="field"><label for="bookStatus">Status</label><select id="bookStatus"><option>Quero ler</option><option>Lendo</option><option>Concluído</option><option>Pausado</option><option>Abandonado</option></select></div>
+            </div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="bookSaga">Saga ou série</label><input id="bookSaga"></div>
+              <div class="field"><label for="bookVolume">Volume</label><input id="bookVolume" placeholder="Ex.: 1"></div>
+            </div>
+            <div class="field"><label for="bookSummary">Resumo / impressões</label><textarea id="bookSummary"></textarea></div>
+            <button class="btn" type="submit">+ Salvar livro</button>
+          </form>
+        </div>
+        <div class="section-head"><h3>Minha coleção</h3><span class="muted small" id="bookCount"></span></div>
+        <div class="grid book-grid" id="bookList"></div>
+      </section>
+
+      <section id="page-finance" class="page hidden">
+        <div class="section-head"><h2>Minha vida financeira</h2></div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Entradas</div><div class="stat-number" id="incomeTotal">R$ 0</div></div>
+          <div class="stat"><div class="stat-label">Despesas</div><div class="stat-number" id="expenseTotal">R$ 0</div></div>
+          <div class="stat"><div class="stat-label">Saldo registrado</div><div class="stat-number" id="balanceTotal">R$ 0</div></div>
+          <div class="stat"><div class="stat-label">Lançamentos</div><div class="stat-number" id="financeCount">0</div></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>Novo lançamento</h3>
+          <form id="financeForm">
+            <div class="field"><label for="financeTitle">Descrição</label><input id="financeTitle" required maxlength="140" placeholder="Ex.: mercado, salário..."></div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="financeType">Tipo</label><select id="financeType"><option value="expense">Despesa</option><option value="income">Entrada</option></select></div>
+              <div class="field"><label for="financeAmount">Valor (R$)</label><input id="financeAmount" type="number" min="0.01" step="0.01" required></div>
+            </div>
+            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="field"><label for="financeDate">Data</label><input id="financeDate" type="date" required></div>
+              <div class="field"><label for="financeCategory">Categoria</label><input id="financeCategory" placeholder="Ex.: casa, alimentação"></div>
+            </div>
+            <button class="btn" type="submit">+ Registrar</button>
+          </form>
+        </div>
+        <div class="section-head"><h3>Movimentações</h3></div>
+        <div class="list" id="financeList"></div>
+      </section>
+
+      <section id="page-notes" class="page hidden">
+        <div class="section-head"><h2>Meu diário e registros</h2></div>
+        <div class="card">
+          <h3>Um espaço só seu</h3>
+          <p class="muted small">Registre ideias, gratidão, reflexões, planos e momentos importantes.</p>
+          <div class="field"><label for="noteArea">Área do registro</label><select id="noteArea"></select></div>
+          <div class="field"><label for="noteText">Suas anotações</label><textarea id="noteText" style="min-height:210px" placeholder="O que você quer guardar deste momento?"></textarea></div>
+          <button class="btn" id="saveNote">Salvar registro</button>
+          <span class="muted small" id="noteStatus" style="margin-left:8px"></span>
+        </div>
+      </section>
+      <div class="footer">THE GOLDEN YEAR 2027 · Feito com carinho para acompanhar seu florescimento ✿</div>
+    </main>
+  </div>
+</div>
 
 <script>
 "use strict";
 
-const areas=[
- ["Rotina","Organize seus dias","◷"],
- ["Metas e sonhos","Planos e conquistas","✧"],
- ["Biblioteca","Sua jornada literária","▤"],
- ["Beleza","Autocuidado e estilo","❀"],
- ["Saúde e fitness","Movimento e evolução","♡"],
- ["Diário","Memórias e reflexões","✎"],
- ["Lazer","Receitas, viagens e passeios","☆"],
- ["Fé","Devocionais e oração","✦"],
- ["Sonhos","Seu quadro de visualização","☾"],
- ["Finanças","Organização financeira","◇"],
- ["Cursos e carreira","Aprendizado e futuro","⌘"],
- ["Casa e família","Lar, família e casamento","⌂"]
+const STORAGE_KEY = "goldenYear2027";
+const AREAS = [
+  {id:"rotina",name:"Rotina e família",emoji:"🏡",desc:"Tempo, presença e organização"},
+  {id:"faculdade",name:"Faculdade e carreira",emoji:"🎓",desc:"Estudos e crescimento profissional"},
+  {id:"saude",name:"Saúde e corpo",emoji:"🌿",desc:"Movimento, energia e bem-estar"},
+  {id:"financas",name:"Finanças",emoji:"💰",desc:"Planejamento e tranquilidade"},
+  {id:"fe",name:"Fé e vida espiritual",emoji:"🕊️",desc:"Propósito, oração e gratidão"},
+  {id:"beleza",name:"Beleza e autocuidado",emoji:"🌷",desc:"Cuidado de dentro para fora"},
+  {id:"casa",name:"Casa e organização",emoji:"🪴",desc:"Um lar leve e acolhedor"},
+  {id:"metas",name:"Metas e sonhos",emoji:"✨",desc:"Projetos e próximos passos"},
+  {id:"biblioteca",name:"Biblioteca digital",emoji:"📚",desc:"Leituras, ideias e histórias"},
+  {id:"lazer",name:"Lazer e viagens",emoji:"🧳",desc:"Experiências para recordar"},
+  {id:"cultura",name:"Filmes e séries",emoji:"🎬",desc:"Histórias para assistir"},
+  {id:"casamento",name:"Casamento civil",emoji:"💍",desc:"Preparativos para o grande dia"}
 ];
 
-const initial={
- tasks:[],goals:[],notes:{},books:[],expenses:[],records:{}
+const $ = id => document.getElementById(id);
+const todayISO = () => {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 };
-
-function freshInitial(){
- return JSON.parse(JSON.stringify(initial));
-}
-
-let data;
-try{
- data=JSON.parse(localStorage.getItem("goldenYear2027"))||freshInitial();
-}catch(e){
- data=freshInitial();
-}
-
-for(const k in initial){
- if(data[k]===undefined)data[k]=JSON.parse(JSON.stringify(initial[k]));
-}
-if(!data.notes||typeof data.notes!=="object")data.notes={};
-if(!Array.isArray(data.tasks))data.tasks=[];
-if(!Array.isArray(data.goals))data.goals=[];
-if(!Array.isArray(data.books))data.books=[];
-if(!Array.isArray(data.expenses))data.expenses=[];
-if(!data.records||typeof data.records!=="object")data.records={};
-
-let page="Hoje",selectedArea=0;
-
-function save(){
- try{
-  localStorage.setItem("goldenYear2027",JSON.stringify(data));
- }catch(e){
-  alert("Não foi possível salvar os dados no navegador.");
- }
-}
-
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+}[c]));
+const money = value => Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fmtDate = value => {
+  if(!value) return "";
+  const parts=String(value).slice(0,10).split("-");
+  if(parts.length!==3) return value;
+  return parts[2]+"/"+parts[1]+"/"+parts[0];
+};
+const areaName = id => AREAS.find(a=>a.id===id)?.name || id || "Pessoal";
+
+function loadData(){
+  const defaults={tasks:[],goals:[],notes:{},books:[],expenses:[],records:{},habits:[]};
+  try{
+    const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+    const data={...defaults,...raw};
+    ["tasks","goals","books","expenses","habits"].forEach(k=>{
+      if(!Array.isArray(data[k])) data[k]=[];
+    });
+    if(!data.notes || typeof data.notes!=="object") data.notes={};
+    if(!data.records || typeof data.records!=="object") data.records={};
+    data.tasks=data.tasks.map(t=>({...t,id:t.id||uid(),title:t.title||t.name||"",date:t.date||todayISO(),done:!!t.done}));
+    data.goals=data.goals.map(g=>({...g,id:g.id||uid(),title:g.title||g.name||"",progress:Math.max(0,Math.min(100,Number(g.progress)||0))}));
+    data.books=data.books.map(b=>({...b,id:b.id||uid(),title:b.title||b.name||"",author:b.author||"",pages:Number(b.pages)||0,progress:Math.max(0,Math.min(100,Number(b.progress)||0))}));
+    data.expenses=data.expenses.map(e=>({...e,id:e.id||uid(),title:e.title||e.name||e.description||"",amount:Number(e.amount??e.value)||0,type:e.type||(e.kind==="income"?"income":"expense"),date:e.date||todayISO()}));
+    data.habits=data.habits.map(h=>({...h,id:h.id||uid(),title:h.title||h.name||"",checks:h.checks&&typeof h.checks==="object"?h.checks:{}}));
+    return data;
+  }catch(e){
+    return defaults;
+  }
 }
+let data=loadData();
+let selectedDate=todayISO();
+let calendarDate=new Date();
+calendarDate.setDate(1);
+let currentPage="home";
 
-function uid(){
- return crypto.randomUUID
-  ?crypto.randomUUID()
-  :String(Date.now())+Math.random().toString(36).slice(2);
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(e){
+    alert("Não foi possível salvar no navegador. Verifique o espaço disponível e não limpe os dados do site.");
+  }
 }
-
-function todayDate(){
- const d=new Date();
- return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function makeId(item){if(!item.id)item.id=uid();return item.id}
+function fillAreaSelects(){
+  ["taskArea","goalArea","habitArea","noteArea"].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=AREAS.map(a=>`<option value="${a.id}">${a.emoji} ${esc(a.name)}</option>`).join("");
+  });
 }
-
-function money(v){
- return Number(v||0).toLocaleString("pt-BR",{
-  style:"currency",currency:"BRL"
- });
+function showPage(page){
+  if(!document.getElementById("page-"+page))page="home";
+  currentPage=page;
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!=="page-"+page));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  renderPage();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.getElementById("today").textContent=
- new Date().toLocaleDateString("pt-BR",{
-  weekday:"long",day:"numeric",month:"long",year:"numeric"
- });
-
-function go(p){page=p;render()}
-function openArea(i){selectedArea=i;page="Área";render()}
-
-function btn(text,fn,secondary=false){
- return `<button class="${secondary?"secondary":""}" onclick="${fn}">${text}</button>`;
+function renderAreas(){
+  const html=AREAS.map(a=>`<button class="area-card" data-area="${a.id}">
+    <span class="emoji">${a.emoji}</span><strong>${esc(a.name)}</strong><small>${esc(a.desc)}</small>
+  </button>`).join("");
+  $("allAreas").innerHTML=html;
+  $("homeAreas").innerHTML=AREAS.slice(0,6).map(a=>`<button class="area-card" data-area="${a.id}">
+    <span class="emoji">${a.emoji}</span><strong>${esc(a.name)}</strong><small>${esc(a.desc)}</small>
+  </button>`).join("");
 }
-
-function areaButtons(){
- return areas.map((a,i)=>`
- <button class="area" onclick="openArea(${i})">
-  <span>${a[2]}</span>${a[0]}
-  <div class="muted small">${a[1]}</div>
- </button>`).join("");
+function renderStats(){
+  const tasks=data.tasks.filter(t=>t.date===todayISO());
+  const habits=data.habits;
+  const checked=habits.filter(h=>h.checks[todayISO()]).length;
+  $("statTasks").textContent=tasks.filter(t=>t.done).length+"/"+tasks.length;
+  $("statHabits").textContent=checked+"/"+habits.length;
+  $("statGoals").textContent=data.goals.filter(g=>g.progress<100).length;
+  $("statBooks").textContent=data.books.filter(b=>b.status==="Lendo").length;
+  $("habitBar").style.width=(habits.length?checked/habits.length*100:0)+"%";
+  $("habitSummary").textContent=habits.length?`${checked} de ${habits.length} hábitos concluídos hoje`:"Adicione hábitos para acompanhar sua constância.";
 }
-
-function taskList(list){
- if(!list.length)return '<p class="muted">Nenhuma tarefa cadastrada.</p>';
- return list.map(t=>`
- <div class="task">
-  <input type="checkbox" ${t.done?"checked":""}
-   onchange="toggleTask('${esc(t.id)}')">
-  <div style="flex:1;min-width:0">
-   <div class="${t.done?"done":""}">${esc(t.title)}</div>
-   <div class="muted small">${esc(t.date||"Sem data")}${t.goal?" • Meta vinculada":""}</div>
-  </div>
-  ${btn("×","removeTask('"+esc(t.id)+"')",true)}
- </div>`).join("");
+function renderCalendar(){
+  const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
+  $("calendarTitle").textContent=new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  const first=new Date(y,m,1).getDay();
+  const count=new Date(y,m+1,0).getDate();
+  const taskDates=new Set(data.tasks.map(t=>t.date));
+  const names=["D","S","T","Q","Q","S","S"];
+  let html=names.map(n=>`<div class="day-name">${n}</div>`).join("");
+  for(let i=0;i<first;i++)html+='<div class="day blank"></div>';
+  for(let d=1;d<=count;d++){
+    const date=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const classes=["day"];
+    if(date===selectedDate)classes.push("selected");
+    if(date===todayISO())classes.push("today");
+    if(taskDates.has(date))classes.push("has-task");
+    html+=`<button class="${classes.join(" ")}" data-date="${date}">${d}</button>`;
+  }
+  $("calendar").innerHTML=html;
+  $("selectedDateLabel").textContent="Tarefas · "+fmtDate(selectedDate);
 }
-
-function goalProgress(g){
- const linked=data.tasks.filter(t=>t.goal===g.id);
- if(Number(g.target)>0){
-  return Math.min(100,Math.round(
-   linked.filter(t=>t.done).length/Number(g.target)*100
-  ));
- }
- return Math.max(0,Math.min(100,Number(g.manual)||0));
-}
-
-function goalCard(g){
- const p=goalProgress(g);
- return `<div class="card">
-  <div class="row"><strong>${esc(g.title)}</strong>
-   ${btn("Editar","editGoal('"+esc(g.id)+"')",true)}
-  </div>
-  <p class="small">${esc(g.desc||"Meta pessoal")} • ${p}%</p>
-  <div class="progress"><div style="width:${p}%"></div></div>
-  <div class="muted small">
-   ${data.tasks.filter(t=>t.goal===g.id&&t.done).length} tarefa(s) concluída(s)
-  </div>
- </div>`;
-}
-
-function renderNav(){
- const items=[["Hoje","⌂"],["Áreas","▦"],["Tarefas","☷"],["Metas","✧"]];
- document.getElementById("nav").innerHTML=items.map(([p,i])=>
-  `<button class="${page===p?"active":""}" onclick="go('${p}')">
-   <span>${i}</span>${p}
-  </button>`
- ).join("");
-}
-
-function render(){
- renderNav();
- const app=document.getElementById("app");
-
- if(page==="Hoje"){
-  const done=data.tasks.filter(t=>t.done).length;
-  app.innerHTML=`
-   <h2>Um dia de cada vez.</h2>
-   <p>Uma vida com intenção, equilíbrio e propósito.</p>
-   <div class="highlight">
-    <strong>✧ Seu ano, sua história</strong>
-    <p class="small">Pequenos passos também são conquistas.</p>
-   </div>
-   <div class="grid">
-    <div class="card"><div class="eyebrow">TAREFAS CONCLUÍDAS</div><h2>${done} / ${data.tasks.length}</h2></div>
-    <div class="card"><div class="eyebrow">METAS ATIVAS</div><h2>${data.goals.length}</h2></div>
-   </div>
-   <div class="card">
-    <div class="row"><h2>Tarefas de hoje</h2>${btn("+ Nova","newTask()")}</div>
-    ${taskList(data.tasks.filter(t=>!t.date||t.date===todayDate()))}
-   </div>
-   <h2>Suas áreas</h2><div class="grid">${areaButtons()}</div>`;
- }else if(page==="Áreas"){
-  app.innerHTML=`<h2>Suas 12 áreas</h2>
-   <p>Organize cada parte da sua vida em um só lugar.</p>
-   <div class="grid">${areaButtons()}</div>`;
- }else if(page==="Tarefas"){
-  app.innerHTML=`<div class="row"><h2>Minhas tarefas</h2>${btn("+ Nova tarefa","newTask()")}</div>
-   <div class="card">${taskList(data.tasks)}</div>`;
- }else if(page==="Metas"){
-  app.innerHTML=`<div class="row"><h2>Metas e sonhos</h2>${btn("+ Nova meta","newGoal()")}</div>
-   <p>Vincule tarefas às metas para acompanhar seu progresso.</p>
-   ${data.goals.map(goalCard).join("")||'<div class="card">Crie sua primeira meta.</div>'}`;
- }else{
-  renderArea(app,selectedArea);
- }
-
- app.insertAdjacentHTML("beforeend",
-  '<footer>THE GOLDEN YEAR 2027<br>Seu crescimento, no seu tempo.</footer>'
- );
-}
-
-function renderArea(app,i){
- const key=String(i);
- let body=`
-  <div class="row">
-   <button class="secondary" onclick="go('Áreas')">← Voltar</button>
-   <span style="color:#7770A7;font-size:22px">${areas[i][2]}</span>
-  </div>
-  <h2>${esc(areas[i][0])}</h2>
-  <p>${esc(areas[i][1])}</p>`;
-
- if(i===0){
-  body+=`<div class="card"><h3>Organização do dia</h3>
-   <p>Planeje compromissos, hábitos e tarefas.</p>
-   ${btn("Ver tarefas","go('Tarefas')")} ${btn("+ Nova tarefa","newTask()",true)}
-  </div><div class="card"><h3>Minha rotina</h3>
-   ${noteEditor(key,"Descreva sua rotina ideal...")}</div>`;
- }else if(i===1){
-  body+=`<div class="row"><h3>Minhas metas</h3>${btn("+ Nova meta","newGoal()")}</div>
-   ${data.goals.map(goalCard).join("")||"<p>Crie sua primeira meta.</p>"}`;
- }else if(i===2){
-  body+=library();
- }else if(i===9){
-  body+=`<div class="card"><h3>Registrar movimentação</h3>
-   <label>Descrição</label><input id="expenseName" placeholder="Ex.: mercado">
-   <label>Tipo</label><select id="expenseType">
-    <option value="despesa">Despesa</option>
-    <option value="receita">Receita</option>
-    <option value="reserva">Reserva / economia</option>
-   </select>
-   <label>Valor em reais</label><input id="expenseValue" type="number" min="0.01" step=".01" placeholder="0,00">
-   <button onclick="addExpense()">Registrar</button></div>
-   <div class="grid">
-    <div class="card"><div class="eyebrow">RECEITAS</div>
-     <h3>${money(data.expenses.filter(e=>e.type==="receita").reduce((s,e)=>s+e.value,0))}</h3>
+function taskMarkup(t){
+  return `<div class="item ${t.done?"done":""}">
+    <input class="check task-check" type="checkbox" data-id="${esc(t.id)}" ${t.done?"checked":""} aria-label="Concluir tarefa">
+    <div class="item-main"><div class="item-title">${esc(t.title)}</div>
+      <div class="item-meta">${fmtDate(t.date)}${t.time?" · "+esc(t.time):""} · ${esc(areaName(t.area))}${t.priority==="Alta"?" · 🔴 Prioridade alta":""}</div>
     </div>
-    <div class="card"><div class="eyebrow">DESPESAS</div>
-     <h3>${money(data.expenses.filter(e=>e.type!=="receita"&&e.type!=="reserva").reduce((s,e)=>s+e.value,0))}</h3>
-    </div>
-   </div><h3>Histórico</h3>
-   ${data.expenses.map((e,n)=>`
-    <div class="task"><div style="flex:1"><strong>${esc(e.name)}</strong>
-     <div class="muted small">${esc(e.type||"despesa")}</div></div>
-     ${money(e.value)} ${btn("×","removeExpense("+n+")",true)}
-    </div>`).join("")||"<p>Nenhum lançamento.</p>"}`;
- }else{
-  const descriptions={
-   3:"Cuidados com pele, cabelo, cronograma capilar, estilo e autocuidado.",
-   4:"Treinos, medidas, hábitos, evolução e acompanhamento pessoal.",
-   5:"Pensamentos, acontecimentos, gratidão e aprendizados.",
-   6:"Receitas, filmes, séries, passeios e viagens.",
-   7:"Orações, devocionais, versículos e reflexões sobre sua fé.",
-   8:"Sonhos, visualização, inspirações e quadro de visão.",
-   10:"Cursos, faculdade, certificados e objetivos profissionais.",
-   11:"Casa, rotina familiar, organização do lar e planejamento do casamento."
-  };
-  body+=`<div class="card"><h3>Meus registros</h3>
-   <p>${descriptions[i]||areas[i][1]}</p>
-   ${noteEditor(key,"Escreva aqui seus registros...")}
+    <button class="icon-btn delete-task" data-id="${esc(t.id)}" aria-label="Excluir tarefa">×</button>
   </div>`;
- }
- app.innerHTML=body;
+}
+function renderTasks(){
+  const todays=data.tasks.filter(t=>t.date===selectedDate).sort((a,b)=>(a.done-b.done)||(a.time||"").localeCompare(b.time||""));
+  $("todayTasks").innerHTML=todays.length?todays.map(taskMarkup).join():'<div class="empty">Nenhuma tarefa para este dia. Que tal planejar uma pequena conquista?</div>';
+  const filter=$("taskFilter")?.value||"all";
+  let list=[...data.tasks].sort((a,b)=>a.date.localeCompare(b.date));
+  if(filter==="open")list=list.filter(t=>!t.done);
+  if(filter==="done")list=list.filter(t=>t.done);
+  $("allTasks").innerHTML=list.length?list.map(taskMarkup).join():'<div class="card empty">Sua lista está vazia. Adicione a primeira tarefa acima. ✿</div>';
+}
+function habitMarkup(h){
+  const done=!!h.checks[todayISO()];
+  return `<div class="item ${done?"done":""}">
+    <input class="check habit-check" type="checkbox" data-id="${esc(h.id)}" ${done?"checked":""} aria-label="Marcar hábito">
+    <div class="item-main"><div class="item-title">${esc(h.title)}</div><div class="item-meta">${esc(areaName(h.area))}</div></div>
+    <button class="icon-btn delete-habit" data-id="${esc(h.id)}" aria-label="Excluir hábito">×</button>
+  </div>`;
+}
+function renderHabits(){
+  $("homeHabits").innerHTML=data.habits.length?data.habits.slice(0,5).map(habitMarkup).join():'<div class="empty">Comece com um hábito simples, como beber água ou ler.</div>';
+  $("allHabits").innerHTML=data.habits.length?data.habits.map(habitMarkup).join():'<div class="empty">Seus hábitos aparecerão aqui quando você adicionar o primeiro.</div>';
+  $("habitDate").textContent=fmtDate(todayISO());
+}
+function goalMarkup(g){
+  const progress=Math.max(0,Math.min(100,Number(g.progress)||0));
+  return `<div class="card">
+    <div class="row between" style="align-items:flex-start">
+      <div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3><div class="item-meta">${esc(areaName(g.area))}${g.date?" · Prazo: "+fmtDate(g.date):""}</div></div>
+      <button class="icon-btn delete-goal" data-id="${esc(g.id)}" aria-label="Excluir meta">×</button>
+    </div>
+    ${g.description?`<p class="muted small">${esc(g.description)}</p>`:""}
+    <div class="row between small"><span>Progresso</span><strong>${progress}%</strong></div>
+    <div class="progress ${progress>=100?"lemon":""}" style="margin:8px 0 12px"><span style="width:${progress}%"></span></div>
+    <div class="row between wrap"><input class="goal-range" data-id="${esc(g.id)}" type="range" min="0" max="100" step="5" value="${progress}" aria-label="Progresso da meta" style="flex:1;min-width:120px"><button class="btn secondary small-btn goal-plus" data-id="${esc(g.id)}">+10%</button></div>
+  </div>`;
+}
+function renderGoals(){
+  const active=data.goals.filter(g=>g.progress<100);
+  $("homeGoals").innerHTML=active.length?active.slice(0,3).map(g=>`<div><div class="row between"><span class="small">${esc(g.title)}</span><strong class="small">${Number(g.progress)||0}%</strong></div><div class="progress" style="margin-top:6px"><span style="width:${Math.max(0,Math.min(100,Number(g.progress)||0))}%"></span></div></div>`).join(""):'<div class="empty">Defina uma meta que faça sentido para você.</div>';
+  $("allGoals").innerHTML=data.goals.length?data.goals.map(goalMarkup).join(""):'<div class="card empty">Suas metas e seus sonhos começam aqui. ✨</div>';
+}
+function renderBooks(){
+  $("bookCount").textContent=data.books.length+" livro(s)";
+  $("bookList").innerHTML=data.books.length?data.books.map(b=>`<article class="book-card">
+    <h4>${esc(b.title)}</h4><p>${esc(b.author||"Autoria não informada")}</p>
+    <div><span class="tag">${esc(b.genre||"Sem gênero")}</span><span class="tag lemon">${esc(b.status||"Quero ler")}</span></div>
+    <p>${esc(b.format||"Formato não informado")}${b.pages?" · "+b.pages+" páginas":""}</p>
+    ${b.saga?`<p>Saga/série: ${esc(b.saga)} ${b.volume?"· Vol. "+esc(b.volume):""}</p>`:""}
+    ${b.summary?`<p style="margin-top:9px">${esc(b.summary)}</p>`:""}
+    <hr>
+    <div class="row between small"><span>Progresso de leitura</span><strong>${Number(b.progress)||0}%</strong></div>
+    <div class="progress" style="margin:7px 0"><span style="width:${Math.max(0,Math.min(100,Number(b.progress)||0))}%"></span></div>
+    <input type="range" class="book-range" data-id="${esc(b.id)}" min="0" max="100" step="5" value="${Number(b.progress)||0}" aria-label="Progresso de leitura">
+    <div class="row between wrap" style="margin-top:9px"><select class="book-status" data-id="${esc(b.id)}" aria-label="Status do livro" style="flex:1"><option ${b.status==="Quero ler"?"selected":""}>Quero ler</option><option ${b.status==="Lendo"?"selected":""}>Lendo</option><option ${b.status==="Concluído"?"selected":""}>Concluído</option><option ${b.status==="Pausado"?"selected":""}>Pausado</option><option ${b.status==="Abandonado"?"selected":""}>Abandonado</option></select><button class="icon-btn delete-book" data-id="${esc(b.id)}" aria-label="Excluir livro">Excluir</button></div>
+  </article>`).join(""):'<div class="card empty" style="grid-column:1/-1">Sua biblioteca está esperando pela próxima história. 📚</div>';
+}
+function renderFinance(){
+  const income=data.expenses.filter(e=>e.type==="income").reduce((s,e)=>s+Number(e.amount||0),0);
+  const expenses=data.expenses.filter(e=>e.type!=="income").reduce((s,e)=>s+Number(e.amount||0),0);
+  $("incomeTotal").textContent=money(income);
+  $("expenseTotal").textContent=money(expenses);
+  $("balanceTotal").textContent=money(income-expenses);
+  $("financeCount").textContent=data.expenses.length;
+  const list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
+  $("financeList").innerHTML=list.length?list.map(e=>`<div class="item">
+    <div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${fmtDate(e.date)} · ${esc(e.category||"Sem categoria")}</div></div>
+    <strong style="color:${e.type==="income"?"#548466":"#a45a66"};white-space:nowrap">${e.type==="income"?"+":"−"} ${money(e.amount)}</strong>
+    <button class="icon-btn delete-finance" data-id="${esc(e.id)}" aria-label="Excluir lançamento">×</button>
+  </div>`).join(""):'<div class="card empty">Seus lançamentos aparecerão aqui.</div>';
+}
+function noteKey(){return $("noteArea").value||"rotina"}
+function loadNote(){
+  const key=noteKey();
+  const saved=data.notes[key];
+  $("noteText").value=typeof saved==="string"?saved:(saved?.text||"");
+  $("noteStatus").textContent="";
+}
+function renderPage(){
+  renderStats();renderCalendar();renderTasks();renderHabits();renderGoals();renderBooks();renderFinance();
+  if(currentPage==="notes")loadNote();
+}
+function renderAll(){
+  const now=new Date();
+  $("headerDate").textContent=now.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+  $("heroDate").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("taskDate").value=todayISO();
+  $("financeDate").value=todayISO();
+  fillAreaSelects();renderAreas();renderPage();
 }
 
-function noteEditor(key,placeholder){
- return `<textarea id="note-${key}" rows="6" placeholder="${placeholder}">${esc(data.notes[key]||"")}</textarea>
- <button onclick="saveNote('${key}')">Salvar registro</button>`;
-}
-
-function saveNote(k){
- const el=document.getElementById("note-"+k);
- if(!el)return;
- data.notes[k]=el.value;save();
- alert("Registro salvo neste navegador.");
-}
-
-function newTask(){
- const title=prompt("Nome da tarefa:");
- if(!title||!title.trim())return;
- const date=prompt("Data (AAAA-MM-DD) ou deixe vazio:","")||"";
- let goal="";
- if(data.goals.length){
-  const opts=data.goals.map((g,i)=>(i+1)+". "+g.title).join("\n");
-  const choice=prompt("Número da meta relacionada ou deixe vazio:\n"+opts,"");
-  if(choice&&data.goals[Number(choice)-1])goal=data.goals[Number(choice)-1].id;
- }
- data.tasks.push({id:uid(),title:title.trim(),date,goal,done:false});
- save();render();
-}
-
-function toggleTask(id){
- const t=data.tasks.find(x=>x.id===id);
- if(t)t.done=!t.done;
- save();render();
-}
-
-function removeTask(id){
- if(confirm("Remover esta tarefa?")){
-  data.tasks=data.tasks.filter(t=>t.id!==id);save();render();
- }
-}
-
-function newGoal(){
- const title=prompt("Nome da meta:");
- if(!title||!title.trim())return;
- const desc=prompt("Descrição (opcional):","")||"";
- const target=Math.max(0,Number(prompt(
-  "Quantidade-alvo de tarefas concluídas. Digite 0 para progresso manual:","0"
- ))||0);
- let manual=0;
- if(target===0)manual=Math.max(0,Math.min(100,Number(prompt(
-  "Progresso inicial de 0 a 100:","0"
- ))||0));
- data.goals.push({id:uid(),title:title.trim(),desc,target,manual});
- save();render();
-}
-
-function editGoal(id){
- const g=data.goals.find(x=>x.id===id);
- if(!g)return;
- if(Number(g.target)>0){
-  alert("Esta meta calcula o progresso pelas tarefas vinculadas. Conclua essas tarefas para atualizar o resultado.");
-  return;
- }
- const n=prompt("Progresso manual (0 a 100):",String(goalProgress(g)));
- if(n!==null){g.manual=Math.max(0,Math.min(100,Number(n)||0));save();render();}
-}
-
-function library(){
- return `<div class="card"><h3>Adicionar livro</h3>
-  <label>Título</label><input id="bookTitle" placeholder="Nome do livro">
-  <label>Autor</label><input id="bookAuthor" placeholder="Nome do autor">
-  <label>Total de páginas</label><input id="bookPages" type="number" min="1" placeholder="300">
-  <label>Gênero literário</label><input id="bookGenre" placeholder="Fantasia, romance, suspense...">
-  <label>Formato</label><select id="bookFormat">
-   <option>Físico</option><option>Digital</option><option>E-book</option><option>Audiolivro</option>
-  </select>
-  <label>Status</label><select id="bookStatus">
-   <option>Quero ler</option><option>Lendo</option><option>Pausado</option><option>Abandonado</option><option>Concluído</option>
-  </select>
-  <button onclick="addBook()">Adicionar à biblioteca</button>
- </div><h3>Minha coleção (${data.books.length})</h3>
- ${data.books.map((b,n)=>bookCard(b,n)).join("")||'<p>Nenhum livro cadastrado ainda.</p>'}`;
-}
-
-function bookCard(b,n){
- const pages=Math.max(0,Number(b.pages)||0);
- const read=Math.max(0,Math.min(pages,Number(b.read)||0));
- const pct=pages?Math.round(read/pages*100):0;
- return `<div class="card">
-  <div class="row"><strong>${esc(b.title||"Livro sem título")}</strong>
-   ${btn("Remover","removeBook("+n+")",true)}</div>
-  <p class="small">${esc(b.author||"Autor não informado")} • ${esc(b.genre||"Gênero não informado")}</p>
-  <span class="tag">${esc(b.format||"Formato não informado")}</span>
-  <span class="tag">${esc(b.status||"Quero ler")}</span>
-  <div class="progress"><div style="width:${pct}%"></div></div>
-  <div class="small muted">${read}/${pages} páginas • ${pct}% concluído</div>
-  <label>Páginas lidas</label><input type="number" min="0" max="${pages}" value="${read}" onchange="updateBook(${n},'read',this.value)">
-  <div class="bookfield">
-   <label>Status de leitura</label><select onchange="updateBook(${n},'status',this.value)">
-    ${["Quero ler","Lendo","Pausado","Abandonado","Concluído"].map(s=>`<option ${((b.status||"Quero ler")===s)?"selected":""}>${s}</option>`).join("")}
-   </select>
-   <label>Avaliação (0 a 5 estrelas)</label><select onchange="updateBook(${n},'rating',this.value)">
-    ${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${Number(b.rating||0)===v?"selected":""}>${v===0?"Sem avaliação":"★".repeat(v)+" ("+v+"/5)"}</option>`).join("")}
-   </select>
-   <label>Saga ou série</label><input value="${esc(b.saga||"")}" placeholder="Nome da saga" onchange="updateBook(${n},'saga',this.value)">
-   <label>Volume</label><input type="number" min="1" value="${esc(b.volume||"")}" placeholder="Número do volume" onchange="updateBook(${n},'volume',this.value)">
-   <label>Resumo ou resenha</label><textarea rows="3" placeholder="Resumo, opinião e pontos importantes..." onchange="updateBook(${n},'summary',this.value)">${esc(b.summary||"")}</textarea>
-   <label>Citações favoritas</label><textarea rows="2" placeholder="Trechos que deseja guardar..." onchange="updateBook(${n},'quotes',this.value)">${esc(b.quotes||"")}</textarea>
-   <label>Personagens favoritos</label><textarea rows="2" placeholder="Personagens e motivos..." onchange="updateBook(${n},'characters',this.value)">${esc(b.characters||"")}</textarea>
-   <label>Como o livro fez você se sentir?</label><textarea rows="2" placeholder="Impressões e sentimentos..." onchange="updateBook(${n},'impression',this.value)">${esc(b.impression||"")}</textarea>
-  </div>
- </div>`;
-}
-
-function addBook(){
- const title=document.getElementById("bookTitle").value.trim();
- const author=document.getElementById("bookAuthor").value.trim();
- const pages=Number(document.getElementById("bookPages").value);
- if(!title)return alert("Informe o título do livro.");
- if(!Number.isFinite(pages)||pages<1)return alert("Informe o total de páginas.");
- data.books.push({
-  title,author,pages,read:0,
-  genre:document.getElementById("bookGenre").value.trim(),
-  format:document.getElementById("bookFormat").value,
-  status:document.getElementById("bookStatus").value,
-  rating:0,saga:"",volume:"",summary:"",quotes:"",characters:"",impression:""
- });
- save();render();
-}
-
-function updateBook(n,field,value){
- const b=data.books[n];if(!b)return;
- if(field==="read"){
-  b.read=Math.max(0,Math.min(Number(b.pages)||0,Number(value)||0));
-  if(b.read>=b.pages&&b.pages>0)b.status="Concluído";
-  else if(b.read>0&&b.status==="Quero ler")b.status="Lendo";
- }else if(field==="rating"){
-  b.rating=Math.max(0,Math.min(5,Number(value)||0));
- }else if(field==="volume"){
-  b.volume=value===""?"":Math.max(1,Number(value)||1);
- }else{
-  b[field]=value;
- }
- save();render();
-}
-
-function removeBook(n){
- if(confirm("Deseja remover este livro da biblioteca?")){
-  data.books.splice(n,1);save();render();
- }
-}
-
-function addExpense(){
- const name=document.getElementById("expenseName").value.trim();
- const value=Number(document.getElementById("expenseValue").value);
- const type=document.getElementById("expenseType").value;
- if(!name||!Number.isFinite(value)||value<=0)
-  return alert("Informe a descrição e um valor maior que zero.");
- data.expenses.push({name,value,type,date:todayDate()});
- save();render();
-}
-
-function removeExpense(n){
- if(confirm("Remover este lançamento?")){
-  data.expenses.splice(n,1);save();render();
- }
-}
-
-render();
+$("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-page]");
+  if(b)showPage(b.dataset.page);
+});
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");
+  if(go){showPage(go.dataset.go);return;}
+  const area=e.target.closest("[data-area]");
+  if(area){
+    $("noteArea").value=area.dataset.area;
+    showPage("notes");
+    $("noteArea").value=area.dataset.area;
+    loadNote();
+  }
+});
+$("prevMonth").addEventListener("click",()=>{
+  calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar();
+});
+$("nextMonth").addEventListener("click",()=>{
+  calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar();
+});
+$("calendar").addEventListener("click",e=>{
+  const b=e.target.closest("[data-date]");
+  if(b){selectedDate=b.dataset.date;renderCalendar();renderTasks();}
+});
+$("quickTask").addEventListener("click",()=>{
+  $("taskDate").value=selectedDate;
+  showPage("tasks");
+  $("taskTitle").focus();
+});
+$("taskForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.tasks.push({id:uid(),title:$("taskTitle").value.trim(),date:$("taskDate").value||todayISO(),area:$("taskArea").value,priority:$("taskPriority").value,time:$("taskTime").value,done:false});
+  saveData();$("taskForm").reset();$("taskDate").value=todayISO();selectedDate=todayISO();calendarDate=new Date();calendarDate.setDate(1);renderAll();showPage("tasks");
+});
+$("taskFilter").addEventListener("change",renderTasks);
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.matches(".task-check")){
+    const item=data.tasks.find(x=>x.id===t.dataset.id);if(item)item.done=t.checked;
+    saveData();renderAll();return;
+  }
+  if(t.matches(".habit-check")){
+    const h=data.habits.find(x=>x.id===t.dataset.id);
+    if(h){h.checks[todayISO()]=t.checked;}
+    saveData();renderAll();return;
+  }
+  if(t.matches(".goal-range")){
+    const g=data.goals.find(x=>x.id===t.dataset.id);if(g)g.progress=Number(t.value);
+    saveData();renderAll();return;
+  }
+  if(t.matches(".book-range")){
+    const b=data.books.find(x=>x.id===t.dataset.id);
+    if(b){b.progress=Number(t.value);if(b.progress===100)b.status="Concluído";else if(b.progress>0&&b.status==="Quero ler")b.status="Lendo";}
+    saveData();renderAll();return;
+  }
+  if(t.matches(".book-status")){
+    const b=data.books.find(x=>x.id===t.dataset.id);if(b)b.status=t.value;
+    saveData();renderAll();return;
+  }
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const id=b.dataset.id;
+  if(b.matches(".delete-task")){
+    if(confirm("Excluir esta tarefa?")){data.tasks=data.tasks.filter(x=>x.id!==id);saveData();renderAll();}
+  }else if(b.matches(".delete-habit")){
+    if(confirm("Excluir este hábito?")){data.habits=data.habits.filter(x=>x.id!==id);saveData();renderAll();}
+  }else if(b.matches(".delete-goal")){
+    if(confirm("Excluir esta meta?")){data.goals=data.goals.filter(x=>x.id!==id);saveData();renderAll();}
+  }else if(b.matches(".delete-book")){
+    if(confirm("Excluir este livro da biblioteca?")){data.books=data.books.filter(x=>x.id!==id);saveData();renderAll();}
+  }else if(b.matches(".delete-finance")){
+    if(confirm("Excluir este lançamento financeiro?")){data.expenses=data.expenses.filter(x=>x.id!==id);saveData();renderAll();}
+  }else if(b.matches(".goal-plus")){
+    const g=data.goals.find(x=>x.id===id);if(g){g.progress=Math.min(100,(Number(g.progress)||0)+10);saveData();renderAll();}
+  }
+});
+$("goalForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.goals.push({id:uid(),title:$("goalTitle").value.trim(),area:$("goalArea").value,date:$("goalDate").value,description:$("goalDescription").value.trim(),progress:0});
+  saveData();$("goalForm").reset();renderAll();showPage("goals");
+});
+$("habitForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.habits.push({id:uid(),title:$("habitTitle").value.trim(),area:$("habitArea").value,checks:{}});
+  saveData();$("habitForm").reset();renderAll();showPage("habits");
+});
+$("bookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.books.push({id:uid(),title:$("bookTitle").value.trim(),author:$("bookAuthor").value.trim(),genre:$("bookGenre").value.trim(),format:$("bookFormat").value,pages:Number($("bookPages").value)||0,status:$("bookStatus").value,saga:$("bookSaga").value.trim(),volume:$("bookVolume").value.trim(),summary:$("bookSummary").value.trim(),progress:0});
+  saveData();$("bookForm").reset();renderAll();showPage("library");
+});
+$("financeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.expenses.push({id:uid(),title:$("financeTitle").value.trim(),type:$("financeType").value,amount:Number($("financeAmount").value),date:$("financeDate").value||todayISO(),category:$("financeCategory").value.trim()});
+  saveData();$("financeForm").reset();$("financeDate").value=todayISO();renderAll();showPage("finance");
+});
+$("noteArea").addEventListener("change",loadNote);
+$("saveNote").addEventListener("click",()=>{
+  data.notes[noteKey()]=$("noteText").value;
+  saveData();$("noteStatus").textContent="Registro salvo neste navegador ✓";
+});
+renderAll();
 </script>
 </body>
 </html>
-
