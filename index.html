@@ -100,9 +100,46 @@ function removeTask(id){if(confirm("Remover esta tarefa?")){data.tasks=data.task
 function newGoal(){let title=prompt("Nome da meta:");if(!title||!title.trim())return;let desc=prompt("Descrição da meta (opcional):","")||"";let target=Number(prompt("Quantidade-alvo de tarefas concluídas para esta meta. Digite 0 para progresso manual:","0"))||0;let manual=0;if(target<=0)manual=Math.max(0,Math.min(100,Number(prompt("Progresso inicial em porcentagem (0 a 100):","0"))||0));data.goals.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:title.trim(),desc,target:Math.max(0,target),manual});save();render()}
 function editGoal(id){let g=data.goals.find(x=>x.id===id);if(!g)return;let n=prompt("Atualizar progresso manual (0 a 100):",String(goalProgress(g)));if(n!==null&&g.target===0){g.manual=Math.max(0,Math.min(100,Number(n)||0));save();render()}else if(n!==null&&g.target>0)alert("Esta meta calcula o progresso pelas tarefas vinculadas. Edite as tarefas para atualizar o resultado.")}
 function saveNote(k){data.notes[k]=document.getElementById("areaNote").value;save();alert("Registro salvo neste navegador.")}
-function addBook(){let title=document.getElementById("bookTitle").value.trim();if(!title)return alert("Informe o título.");data.books.push({title,author:document.getElementById("bookAuthor").value,pages:Number(document.getElementById("bookPages").value)||0,read:0});save();render()}
-function bookProgress(n,v){data.books[n].read=Math.max(0,Math.min(data.books[n].pages,Number(v)||0));save();render()}
-function removeBook(n){data.books.splice(n,1);save();render()}
+
+function addBook(){
+ let title=document.getElementById("bookTitle").value.trim();
+ let author=document.getElementById("bookAuthor").value.trim();
+ let pages=Number(document.getElementById("bookPages").value);
+ if(!title)return alert("Informe o título do livro.");
+ if(!Number.isFinite(pages)||pages<1)return alert("Informe o total de páginas.");
+ data.books.push({
+  title,author,pages,read:0,
+  genre:document.getElementById("bookGenre").value.trim(),
+  format:document.getElementById("bookFormat").value,
+  status:document.getElementById("bookStatus").value,
+  rating:0,saga:"",volume:"",
+  summary:"",quotes:"",characters:"",impression:""
+ });
+ save();render();
+}
+function updateBook(n,field,value){
+ let b=data.books[n];
+ if(!b)return;
+ if(field==="read"){
+  b.read=Math.max(0,Math.min(b.pages,Number(value)||0));
+  if(b.read>=b.pages)b.status="Concluído";
+  else if(b.read>0&&b.status==="Quero ler")b.status="Lendo";
+ }else if(field==="rating"){
+  b.rating=Math.max(0,Math.min(5,Number(value)||0));
+ }else if(field==="volume"){
+  b.volume=value===""?"":Math.max(1,Number(value)||1);
+ }else{
+  b[field]=value;
+ }
+ save();render();
+}
+function bookProgress(n,v){updateBook(n,"read",v)}
+function removeBook(n){
+ if(confirm("Deseja remover este livro da biblioteca?")){
+  data.books.splice(n,1);save();render();
+ }
+}
+render()}
 function addExpense(){let name=document.getElementById("expenseName").value.trim(),value=Number(document.getElementById("expenseValue").value);if(!name||!Number.isFinite(value)||value<0)return alert("Preencha a descrição e um valor válido.");data.expenses.push({name,value});save();render()}
 function removeExpense(n){data.expenses.splice(n,1);save();render()}
 render();
