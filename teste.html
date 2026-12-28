@@ -1,754 +1,751 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f8fb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#B1A9DA">
 <title>The Golden Year 2027</title>
 <style>
-:root{
+:root {
   --lav:#B1A9DA;
-  --lav-dark:#766ba9;
   --lemon:#FFEDA8;
-  --ice:#f8f8fb;
-  --white:#ffffff;
-  --ink:#302e3a;
-  --muted:#777586;
-  --line:#e9e7f0;
-  --green:#6b987c;
-  --pink:#efdce7;
-  --shadow:0 5px 24px #4c42600d;
+  --ink:#29263a;
+  --muted:#777387;
+  --paper:#f8f8fb;
+  --line:#e8e6ef;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--ice);color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5
-}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:2px solid var(--lav-dark);outline-offset:2px
-}
-.app{max-width:1250px;margin:auto;padding:16px}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:18px
-}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-mark{
-  width:44px;height:44px;border-radius:15px;background:var(--lav);
-  display:grid;place-items:center;font-size:23px
-}
-.brand h1{font-family:Georgia,serif;font-size:20px;margin:0;letter-spacing:.2px}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px}
-.today-pill{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:12px}
-.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px}
-.sidebar,.panel,.card{
-  background:var(--white);border:1px solid var(--line);
-  border-radius:20px;box-shadow:var(--shadow)
-}
-.sidebar{padding:14px;height:max-content;position:sticky;top:10px}
-.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);padding:8px 9px}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav button{
-  border:0;background:transparent;color:var(--ink);text-align:left;
-  border-radius:11px;padding:10px;display:flex;align-items:center;gap:9px
-}
-.nav button.active{background:#eeeaf9;color:#5e538d;font-weight:bold}
-.nav button:hover{background:#f5f2fb}
-.main{min-width:0}
-.hero{
-  border-radius:24px;padding:24px;background:linear-gradient(115deg,#eae6f8,#f5f2fb 60%,#fff7d9);
-  margin-bottom:16px;position:relative;overflow:hidden
-}
-.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;color:var(--lav-dark);font-weight:bold}
-.hero h2{font:normal 29px Georgia,serif;margin:7px 0}
-.hero p{color:#696578;margin:0;max-width:520px}
-.hero-flower{position:absolute;right:24px;top:18px;font-size:62px;opacity:.65}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
-.section-head h2,.section-head h3{font-family:Georgia,serif;font-weight:normal;margin:0}
-.section-head h2{font-size:23px}.section-head h3{font-size:19px}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.grid{display:grid;gap:13px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{padding:15px;border:1px solid var(--line);border-radius:17px;background:white}
-.stat-icon{font-size:20px}
-.stat-number{font:normal 25px Georgia,serif;margin:8px 0 2px}
-.stat-label{font-size:12px;color:var(--muted)}
-.content-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.card{padding:17px;min-width:0}
-.card h3{font:normal 19px Georgia,serif;margin:0 0 12px}
-.row{display:flex;align-items:center;gap:9px}
-.between{justify-content:space-between}
-.wrap{flex-wrap:wrap}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
-.field label{font-size:12px;color:var(--muted)}
-input,select,textarea{
-  width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;
-  background:#fff;padding:10px 11px;color:var(--ink)
-}
-textarea{resize:vertical;min-height:85px}
-.btn{
-  border:0;border-radius:11px;padding:10px 14px;background:var(--lav);
-  color:#29243c;font-weight:bold
-}
-.btn:hover{filter:brightness(.97)}
-.btn.secondary{background:#f0eef7}
-.btn.lemon{background:var(--lemon)}
-.btn.danger{background:#fae8e8;color:#963f4a}
-.btn.small-btn{font-size:12px;padding:7px 10px}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.progress{height:8px;border-radius:99px;background:#efedf4;overflow:hidden}
-.progress span{height:100%;display:block;background:var(--lav);border-radius:99px;transition:width .2s}
-.progress.lemon span{background:#e8cf67}
-.list{display:flex;flex-direction:column;gap:8px}
-.item{
-  border:1px solid var(--line);border-radius:13px;padding:11px;
-  display:flex;align-items:flex-start;gap:10px;background:white
-}
-.item-main{flex:1;min-width:0}
-.item-title{font-weight:bold;overflow-wrap:anywhere}
-.item.done .item-title{text-decoration:line-through;color:var(--muted)}
-.item-meta{font-size:11px;color:var(--muted);margin-top:3px}
-.check{
-  accent-color:var(--lav-dark);width:17px;height:17px;flex:0 0 auto;margin-top:3px
-}
-.icon-btn{border:0;background:#f4f2f8;border-radius:9px;padding:6px 9px;color:var(--muted)}
-.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
-.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.calendar-title{font:normal 17px Georgia,serif}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.day-name{text-align:center;font-size:10px;color:var(--muted);padding:5px 0}
-.day{
-  border:0;min-height:35px;border-radius:9px;background:#f7f6fa;
-  color:var(--ink);position:relative;padding:5px 1px;font-size:12px
-}
-.day.blank{background:transparent;pointer-events:none}
-.day.selected{background:var(--lav);font-weight:bold}
-.day.today{outline:1px solid var(--lav-dark)}
-.day.has-task:after{content:"";width:4px;height:4px;border-radius:50%;background:#8879bd;position:absolute;bottom:3px;left:calc(50% - 2px)}
-.area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.area-card{
-  text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;
-  padding:15px;min-height:105px;color:var(--ink)
-}
-.area-card:hover{border-color:var(--lav)}
-.area-card .emoji{font-size:23px;display:block;margin-bottom:7px}
-.area-card strong{display:block;font-size:13px}
-.area-card small{color:var(--muted)}
-.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.book-card{background:#faf9fd;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
-.book-card h4{font:normal 17px Georgia,serif;margin:0 0 4px;overflow-wrap:anywhere}
-.book-card p{margin:3px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#efecf8;font-size:10px;margin:4px 3px 0 0}
-.tag.lemon{background:#fff4c9}
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+button{border:0;border-radius:11px;padding:10px 13px;background:var(--lav);color:#29243c;font-weight:650;cursor:pointer}
+button.alt{background:#f0eef7;border:1px solid var(--line)}
+button.del{background:#fff0f0;color:#963333}
+.app{max-width:1150px;margin:auto;padding:15px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center}
+.mark{background:var(--lemon);padding:12px;border-radius:14px;font-size:22px}
+.brand h1{font-size:clamp(20px,4vw,28px);margin:0}
+.brand p{margin:2px 0;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:7px;overflow:auto;padding:14px 0}
+.nav button{white-space:nowrap;font-size:12px;padding:8px 10px}
+.nav button.active{outline:2px solid #8175b3}
+.pagehead{display:flex;justify-content:space-between;gap:10px;align-items:start;margin:8px 0 15px}
+.pagehead h2{margin:0;font-size:25px}
+.muted,small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.card{grid-column:span 12;background:white;border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0;box-shadow:0 7px 22px #30284b0a}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat{background:#faf9fd;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat strong{display:block;font-size:22px}
+.progress{height:9px;background:#eeedf4;border-radius:30px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--lav);transition:width .2s}
+.progress.lemon span{background:#e4ce5c}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.field{display:grid;gap:4px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:#5d586e}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dedbe8;border-radius:10px;padding:10px;background:white;color:var(--ink)}
+textarea{min-height:80px}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.itemmain{min-width:0;flex:1;overflow-wrap:anywhere}
+.item strong{display:block}
+.item small{display:block}
+.pill{display:inline-block;background:#f0eef8;border-radius:30px;padding:3px 8px;font-size:11px;font-weight:700}
+.empty{border:1px dashed #d9d5e6;border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}
+.note{background:#fff9d9;border-radius:12px;padding:12px}
 .hidden{display:none!important}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 5px}
-.notice{padding:11px 13px;background:#fff7d9;border-radius:12px;color:#665a32;font-size:12px;margin-bottom:12px}
-@media(max-width:800px){
-  .app{padding:11px}.layout{grid-template-columns:1fr}
-  .sidebar{position:static;padding:9px;overflow:visible}
-  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .nav button{justify-content:center;text-align:center;padding:9px 3px;font-size:11px;flex-direction:column;gap:3px}
-  .side-label{display:none}
+.footer{text-align:center;font-size:11px;color:var(--muted);margin:20px 0}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#29263a;color:white;padding:10px 15px;border-radius:10px;z-index:9;max-width:90vw}
+@media(max-width:700px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .content-grid{grid-template-columns:1fr}
-  .area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{padding:20px}.hero h2{font-size:25px}.hero-flower{font-size:43px;right:14px;top:14px}
-  .today-pill{font-size:10px;padding:8px}
-}
-@media(max-width:380px){
-  .brand h1{font-size:17px}.brand-mark{width:38px;height:38px}
-  .book-grid{grid-template-columns:1fr}
+  .app{padding:11px}
+  .card{padding:13px}
+  .form{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">✦</div>
-      <div><h1>The Golden Year</h1><p>2027 · MEU ANO, MEU FLORESCER</p></div>
+<header class="head">
+  <div class="brand">
+    <div class="mark">✦</div>
+    <div>
+      <h1>The Golden Year <span style="color:#8e83bd">2027</span></h1>
+      <p>Um ano intencional, leve e cheio de conquistas.</p>
     </div>
-    <div class="today-pill" id="headerDate"></div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-label">Meu espaço</div>
-      <nav class="nav" id="nav">
-        <button class="active" data-page="home">🏡<span>Hoje</span></button>
-        <button data-page="areas">🌷<span>Áreas</span></button>
-        <button data-page="tasks">☑️<span>Tarefas</span></button>
-        <button data-page="goals">🎯<span>Metas</span></button>
-        <button data-page="habits">🌱<span>Hábitos</span></button>
-        <button data-page="library">📚<span>Biblioteca</span></button>
-        <button data-page="finance">💰<span>Finanças</span></button>
-        <button data-page="notes">📝<span>Meu diário</span></button>
-      </nav>
-      <hr>
-      <div class="small muted">Um passo de cada vez. Um ano inteiro para florescer. ✨</div>
-    </aside>
-
-    <main class="main">
-      <section id="page-home" class="page">
-        <div class="hero">
-          <div class="eyebrow" id="heroDate"></div>
-          <h2>Seu novo capítulo começa aqui.</h2>
-          <p>Organize sua rotina, cuide de você e acompanhe cada pequena conquista.</p>
-          <div class="hero-flower">✿</div>
-        </div>
-        <div class="grid stats">
-          <div class="stat"><div class="stat-icon">☑️</div><div class="stat-number" id="statTasks">0/0</div><div class="stat-label">Tarefas concluídas hoje</div></div>
-          <div class="stat"><div class="stat-icon">🌱</div><div class="stat-number" id="statHabits">0/0</div><div class="stat-label">Hábitos de hoje</div></div>
-          <div class="stat"><div class="stat-icon">🎯</div><div class="stat-number" id="statGoals">0</div><div class="stat-label">Metas em andamento</div></div>
-          <div class="stat"><div class="stat-icon">📚</div><div class="stat-number" id="statBooks">0</div><div class="stat-label">Livros em leitura</div></div>
-        </div>
-
-        <div class="section-head"><h2>Seu espaço de hoje</h2><span class="muted small">Pequenas ações, grandes mudanças</span></div>
-        <div class="grid content-grid">
-          <div class="card">
-            <div class="calendar-head">
-              <button class="icon-btn" id="prevMonth" aria-label="Mês anterior">‹</button>
-              <div class="calendar-title" id="calendarTitle"></div>
-              <button class="icon-btn" id="nextMonth" aria-label="Próximo mês">›</button>
-            </div>
-            <div class="calendar-grid" id="calendar"></div>
-            <hr>
-            <div class="row between wrap">
-              <strong id="selectedDateLabel">Tarefas do dia</strong>
-              <button class="btn small-btn" id="quickTask">+ Tarefa</button>
-            </div>
-            <div class="list" id="todayTasks" style="margin-top:10px"></div>
-          </div>
-          <div class="grid">
-            <div class="card">
-              <div class="row between"><h3>Hábitos diários</h3><button class="btn secondary small-btn" data-go="habits">Ver todos</button></div>
-              <div class="list" id="homeHabits"></div>
-              <div class="progress" style="margin-top:12px"><span id="habitBar" style="width:0%"></span></div>
-              <div class="small muted" id="habitSummary" style="margin-top:6px"></div>
-            </div>
-            <div class="card">
-              <div class="row between"><h3>Metas em foco</h3><button class="btn secondary small-btn" data-go="goals">Ver metas</button></div>
-              <div class="list" id="homeGoals"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-head"><h2>Suas áreas de florescimento</h2><button class="btn secondary small-btn" data-go="areas">Ver todas</button></div>
-        <div class="grid area-grid" id="homeAreas"></div>
-      </section>
-
-      <section id="page-areas" class="page hidden">
-        <div class="section-head"><h2>Minhas 12 áreas</h2></div>
-        <p class="muted">Cada área representa uma parte importante da vida que você está construindo.</p>
-        <div class="grid area-grid" id="allAreas"></div>
-      </section>
-
-      <section id="page-tasks" class="page hidden">
-        <div class="section-head"><h2>Minhas tarefas</h2><span class="muted small">Organize sem se sobrecarregar</span></div>
-        <div class="card">
-          <h3>Adicionar tarefa</h3>
-          <form id="taskForm">
-            <div class="field"><label for="taskTitle">O que você precisa fazer?</label><input id="taskTitle" required maxlength="180" placeholder="Ex.: estudar por 30 minutos"></div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="taskDate">Data</label><input id="taskDate" type="date" required></div>
-              <div class="field"><label for="taskArea">Área</label><select id="taskArea"></select></div>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="taskPriority">Prioridade</label><select id="taskPriority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></div>
-              <div class="field"><label for="taskTime">Horário (opcional)</label><input id="taskTime" type="time"></div>
-            </div>
-            <button class="btn" type="submit">+ Salvar tarefa</button>
-          </form>
-        </div>
-        <div class="section-head"><h3>Lista de tarefas</h3><select id="taskFilter" style="max-width:170px"><option value="all">Todas</option><option value="open">Pendentes</option><option value="done">Concluídas</option></select></div>
-        <div class="list" id="allTasks"></div>
-      </section>
-
-      <section id="page-goals" class="page hidden">
-        <div class="section-head"><h2>Metas e sonhos</h2></div>
-        <div class="card">
-          <h3>Uma conquista de cada vez</h3>
-          <form id="goalForm">
-            <div class="field"><label for="goalTitle">Nome da meta</label><input id="goalTitle" required maxlength="160" placeholder="Ex.: concluir o semestre com dedicação"></div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="goalArea">Área</label><select id="goalArea"></select></div>
-              <div class="field"><label for="goalDate">Prazo (opcional)</label><input id="goalDate" type="date"></div>
-            </div>
-            <div class="field"><label for="goalDescription">Por que isso importa para mim?</label><textarea id="goalDescription" placeholder="Escreva sua intenção..."></textarea></div>
-            <button class="btn" type="submit">+ Criar meta</button>
-          </form>
-        </div>
-        <div class="section-head"><h3>Meu progresso</h3></div>
-        <div class="grid" id="allGoals"></div>
-      </section>
-
-      <section id="page-habits" class="page hidden">
-        <div class="section-head"><h2>Hábitos e autocuidado</h2></div>
-        <div class="card">
-          <h3>Construindo constância</h3>
-          <form id="habitForm">
-            <div class="field"><label for="habitTitle">Novo hábito</label><input id="habitTitle" required maxlength="120" placeholder="Ex.: ler 10 páginas"></div>
-            <div class="field"><label for="habitArea">Área relacionada</label><select id="habitArea"></select></div>
-            <button class="btn" type="submit">+ Adicionar hábito</button>
-          </form>
-        </div>
-        <div class="section-head"><h3>Check-in de hoje</h3><span class="muted small" id="habitDate"></span></div>
-        <div class="card"><div class="list" id="allHabits"></div></div>
-      </section>
-
-      <section id="page-library" class="page hidden">
-        <div class="section-head"><h2>Biblioteca digital</h2></div>
-        <div class="card">
-          <h3>Adicionar à biblioteca</h3>
-          <form id="bookForm">
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="bookTitle">Título</label><input id="bookTitle" required maxlength="180"></div>
-              <div class="field"><label for="bookAuthor">Autoria</label><input id="bookAuthor" maxlength="120"></div>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="bookGenre">Gênero</label><input id="bookGenre" placeholder="Romance, fantasia..."></div>
-              <div class="field"><label for="bookFormat">Formato</label><select id="bookFormat"><option>Físico</option><option>Digital</option><option>Áudio</option></select></div>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="bookPages">Total de páginas</label><input id="bookPages" type="number" min="0"></div>
-              <div class="field"><label for="bookStatus">Status</label><select id="bookStatus"><option>Quero ler</option><option>Lendo</option><option>Concluído</option><option>Pausado</option><option>Abandonado</option></select></div>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="bookSaga">Saga ou série</label><input id="bookSaga"></div>
-              <div class="field"><label for="bookVolume">Volume</label><input id="bookVolume" placeholder="Ex.: 1"></div>
-            </div>
-            <div class="field"><label for="bookSummary">Resumo / impressões</label><textarea id="bookSummary"></textarea></div>
-            <button class="btn" type="submit">+ Salvar livro</button>
-          </form>
-        </div>
-        <div class="section-head"><h3>Minha coleção</h3><span class="muted small" id="bookCount"></span></div>
-        <div class="grid book-grid" id="bookList"></div>
-      </section>
-
-      <section id="page-finance" class="page hidden">
-        <div class="section-head"><h2>Minha vida financeira</h2></div>
-        <div class="grid stats">
-          <div class="stat"><div class="stat-label">Entradas</div><div class="stat-number" id="incomeTotal">R$ 0</div></div>
-          <div class="stat"><div class="stat-label">Despesas</div><div class="stat-number" id="expenseTotal">R$ 0</div></div>
-          <div class="stat"><div class="stat-label">Saldo registrado</div><div class="stat-number" id="balanceTotal">R$ 0</div></div>
-          <div class="stat"><div class="stat-label">Lançamentos</div><div class="stat-number" id="financeCount">0</div></div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Novo lançamento</h3>
-          <form id="financeForm">
-            <div class="field"><label for="financeTitle">Descrição</label><input id="financeTitle" required maxlength="140" placeholder="Ex.: mercado, salário..."></div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="financeType">Tipo</label><select id="financeType"><option value="expense">Despesa</option><option value="income">Entrada</option></select></div>
-              <div class="field"><label for="financeAmount">Valor (R$)</label><input id="financeAmount" type="number" min="0.01" step="0.01" required></div>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <div class="field"><label for="financeDate">Data</label><input id="financeDate" type="date" required></div>
-              <div class="field"><label for="financeCategory">Categoria</label><input id="financeCategory" placeholder="Ex.: casa, alimentação"></div>
-            </div>
-            <button class="btn" type="submit">+ Registrar</button>
-          </form>
-        </div>
-        <div class="section-head"><h3>Movimentações</h3></div>
-        <div class="list" id="financeList"></div>
-      </section>
-
-      <section id="page-notes" class="page hidden">
-        <div class="section-head"><h2>Meu diário e registros</h2></div>
-        <div class="card">
-          <h3>Um espaço só seu</h3>
-          <p class="muted small">Registre ideias, gratidão, reflexões, planos e momentos importantes.</p>
-          <div class="field"><label for="noteArea">Área do registro</label><select id="noteArea"></select></div>
-          <div class="field"><label for="noteText">Suas anotações</label><textarea id="noteText" style="min-height:210px" placeholder="O que você quer guardar deste momento?"></textarea></div>
-          <button class="btn" id="saveNote">Salvar registro</button>
-          <span class="muted small" id="noteStatus" style="margin-left:8px"></span>
-        </div>
-      </section>
-      <div class="footer">THE GOLDEN YEAR 2027 · Feito com carinho para acompanhar seu florescimento ✿</div>
-    </main>
   </div>
+  <div class="row">
+    <button class="alt" id="export">Exportar backup</button>
+    <button class="alt" id="importBtn">Importar backup</button>
+    <input id="importFile" type="file" accept="application/json" class="hidden">
+  </div>
+</header>
+
+<nav class="nav" id="nav"></nav>
+<div class="pagehead">
+  <div>
+    <h2 id="title">Visão geral</h2>
+    <p id="desc" class="muted">Seu ano, organizado com intenção.</p>
+  </div>
+  <span class="pill" id="today"></span>
 </div>
+<main id="content"></main>
+<div class="footer">Os dados ficam salvos neste navegador. Exporte backups regularmente.</div>
+</div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-"use strict";
+(function(){
+'use strict';
 
-const STORAGE_KEY = "goldenYear2027";
-const AREAS = [
-  {id:"rotina",name:"Rotina e família",emoji:"🏡",desc:"Tempo, presença e organização"},
-  {id:"faculdade",name:"Faculdade e carreira",emoji:"🎓",desc:"Estudos e crescimento profissional"},
-  {id:"saude",name:"Saúde e corpo",emoji:"🌿",desc:"Movimento, energia e bem-estar"},
-  {id:"financas",name:"Finanças",emoji:"💰",desc:"Planejamento e tranquilidade"},
-  {id:"fe",name:"Fé e vida espiritual",emoji:"🕊️",desc:"Propósito, oração e gratidão"},
-  {id:"beleza",name:"Beleza e autocuidado",emoji:"🌷",desc:"Cuidado de dentro para fora"},
-  {id:"casa",name:"Casa e organização",emoji:"🪴",desc:"Um lar leve e acolhedor"},
-  {id:"metas",name:"Metas e sonhos",emoji:"✨",desc:"Projetos e próximos passos"},
-  {id:"biblioteca",name:"Biblioteca digital",emoji:"📚",desc:"Leituras, ideias e histórias"},
-  {id:"lazer",name:"Lazer e viagens",emoji:"🧳",desc:"Experiências para recordar"},
-  {id:"cultura",name:"Filmes e séries",emoji:"🎬",desc:"Histórias para assistir"},
-  {id:"casamento",name:"Casamento civil",emoji:"💍",desc:"Preparativos para o grande dia"}
+const KEY='goldenYear2027';
+
+const pages=[
+ ['home','✦','Visão geral'],
+ ['routine','☼','Rotina & família'],
+ ['career','✎','Faculdade & carreira'],
+ ['health','♡','Saúde & corpo'],
+ ['finance','＄','Finanças'],
+ ['faith','✧','Fé & vida espiritual'],
+ ['beauty','❀','Beleza & autocuidado'],
+ ['house','⌂','Casa & organização'],
+ ['goals','◎','Metas & sonhos'],
+ ['library','▤','Biblioteca digital'],
+ ['wishlist','♡','Wishlist & experiências'],
+ ['leisure','✈','Lazer & viagens'],
+ ['screen','▷','Filmes & séries'],
+ ['wedding','♢','Casamento civil'],
+ ['journal','✿','Diário & registros'],
+ ['tasks','☑','Tarefas'],
+ ['habits','◉','Hábitos']
 ];
 
-const $ = id => document.getElementById(id);
-const todayISO = () => {
-  const d = new Date();
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-};
-const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+const blank=()=>({
+ tasks:[],goals:[],books:[],sessions:[],wishlist:[],
+ habits:[],expenses:[],income:[],notes:[],watch:[]
+});
+
+let data;
+try{
+ data={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')};
+}catch(e){
+ data=blank();
+}
+
+let page='home';
+let timer;
+
+const $=s=>document.querySelector(s);
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
-const money = value => Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const fmtDate = value => {
-  if(!value) return "";
-  const parts=String(value).slice(0,10).split("-");
-  if(parts.length!==3) return value;
-  return parts[2]+"/"+parts[1]+"/"+parts[0];
-};
-const areaName = id => AREAS.find(a=>a.id===id)?.name || id || "Pessoal";
 
-function loadData(){
-  const defaults={tasks:[],goals:[],notes:{},books:[],expenses:[],records:{},habits:[]};
-  try{
-    const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-    const data={...defaults,...raw};
-    ["tasks","goals","books","expenses","habits"].forEach(k=>{
-      if(!Array.isArray(data[k])) data[k]=[];
-    });
-    if(!data.notes || typeof data.notes!=="object") data.notes={};
-    if(!data.records || typeof data.records!=="object") data.records={};
-    data.tasks=data.tasks.map(t=>({...t,id:t.id||uid(),title:t.title||t.name||"",date:t.date||todayISO(),done:!!t.done}));
-    data.goals=data.goals.map(g=>({...g,id:g.id||uid(),title:g.title||g.name||"",progress:Math.max(0,Math.min(100,Number(g.progress)||0))}));
-    data.books=data.books.map(b=>({...b,id:b.id||uid(),title:b.title||b.name||"",author:b.author||"",pages:Number(b.pages)||0,progress:Math.max(0,Math.min(100,Number(b.progress)||0))}));
-    data.expenses=data.expenses.map(e=>({...e,id:e.id||uid(),title:e.title||e.name||e.description||"",amount:Number(e.amount??e.value)||0,type:e.type||(e.kind==="income"?"income":"expense"),date:e.date||todayISO()}));
-    data.habits=data.habits.map(h=>({...h,id:h.id||uid(),title:h.title||h.name||"",checks:h.checks&&typeof h.checks==="object"?h.checks:{}}));
-    return data;
-  }catch(e){
-    return defaults;
-  }
-}
-let data=loadData();
-let selectedDate=todayISO();
-let calendarDate=new Date();
-calendarDate.setDate(1);
-let currentPage="home";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
 
-function saveData(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  }catch(e){
-    alert("Não foi possível salvar no navegador. Verifique o espaço disponível e não limpe os dados do site.");
-  }
+const brdate=s=>s
+ ?new Date(s+'T12:00:00').toLocaleDateString('pt-BR')
+ :'Sem data';
+
+const money=n=>Number(n||0).toLocaleString('pt-BR',{
+ style:'currency',currency:'BRL'
+});
+
+const percent=(a,b)=>b
+ ?Math.max(0,Math.min(100,Math.round(a/b*100)))
+ :0;
+
+function save(message){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+ if(message)toast(message);
 }
-function makeId(item){if(!item.id)item.id=uid();return item.id}
-function fillAreaSelects(){
-  ["taskArea","goalArea","habitArea","noteArea"].forEach(id=>{
-    const el=$(id);if(!el)return;
-    el.innerHTML=AREAS.map(a=>`<option value="${a.id}">${a.emoji} ${esc(a.name)}</option>`).join("");
-  });
+
+function toast(message){
+ $('#toast').textContent=message;
+ $('#toast').classList.remove('hidden');
+ clearTimeout(timer);
+ timer=setTimeout(()=>$('#toast').classList.add('hidden'),2600);
 }
-function showPage(page){
-  if(!document.getElementById("page-"+page))page="home";
-  currentPage=page;
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!=="page-"+page));
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  renderPage();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+function go(p){
+ page=p;
+ render();
+ window.scrollTo(0,0);
 }
-function renderAreas(){
-  const html=AREAS.map(a=>`<button class="area-card" data-area="${a.id}">
-    <span class="emoji">${a.emoji}</span><strong>${esc(a.name)}</strong><small>${esc(a.desc)}</small>
-  </button>`).join("");
-  $("allAreas").innerHTML=html;
-  $("homeAreas").innerHTML=AREAS.slice(0,6).map(a=>`<button class="area-card" data-area="${a.id}">
-    <span class="emoji">${a.emoji}</span><strong>${esc(a.name)}</strong><small>${esc(a.desc)}</small>
-  </button>`).join("");
+
+function card(content){
+ return `<section class="card">${content}</section>`;
 }
-function renderStats(){
-  const tasks=data.tasks.filter(t=>t.date===todayISO());
-  const habits=data.habits;
-  const checked=habits.filter(h=>h.checks[todayISO()]).length;
-  $("statTasks").textContent=tasks.filter(t=>t.done).length+"/"+tasks.length;
-  $("statHabits").textContent=checked+"/"+habits.length;
-  $("statGoals").textContent=data.goals.filter(g=>g.progress<100).length;
-  $("statBooks").textContent=data.books.filter(b=>b.status==="Lendo").length;
-  $("habitBar").style.width=(habits.length?checked/habits.length*100:0)+"%";
-  $("habitSummary").textContent=habits.length?`${checked} de ${habits.length} hábitos concluídos hoje`:"Adicione hábitos para acompanhar sua constância.";
-}
-function renderCalendar(){
-  const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
-  $("calendarTitle").textContent=new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
-  const first=new Date(y,m,1).getDay();
-  const count=new Date(y,m+1,0).getDate();
-  const taskDates=new Set(data.tasks.map(t=>t.date));
-  const names=["D","S","T","Q","Q","S","S"];
-  let html=names.map(n=>`<div class="day-name">${n}</div>`).join("");
-  for(let i=0;i<first;i++)html+='<div class="day blank"></div>';
-  for(let d=1;d<=count;d++){
-    const date=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
-    const classes=["day"];
-    if(date===selectedDate)classes.push("selected");
-    if(date===todayISO())classes.push("today");
-    if(taskDates.has(date))classes.push("has-task");
-    html+=`<button class="${classes.join(" ")}" data-date="${date}">${d}</button>`;
-  }
-  $("calendar").innerHTML=html;
-  $("selectedDateLabel").textContent="Tarefas · "+fmtDate(selectedDate);
-}
-function taskMarkup(t){
-  return `<div class="item ${t.done?"done":""}">
-    <input class="check task-check" type="checkbox" data-id="${esc(t.id)}" ${t.done?"checked":""} aria-label="Concluir tarefa">
-    <div class="item-main"><div class="item-title">${esc(t.title)}</div>
-      <div class="item-meta">${fmtDate(t.date)}${t.time?" · "+esc(t.time):""} · ${esc(areaName(t.area))}${t.priority==="Alta"?" · 🔴 Prioridade alta":""}</div>
-    </div>
-    <button class="icon-btn delete-task" data-id="${esc(t.id)}" aria-label="Excluir tarefa">×</button>
+
+function field(label,name,type='text',opts={}){
+ const full=opts.full?' full':'';
+ const req=opts.required?'required':'';
+ const attrs=opts.attrs||'';
+
+ if(type==='select'){
+  return `<div class="field${full}">
+   <label>${label}</label>
+   <select name="${name}" ${req}>
+   ${opts.options.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}
+   </select>
   </div>`;
-}
-function renderTasks(){
-  const todays=data.tasks.filter(t=>t.date===selectedDate).sort((a,b)=>(a.done-b.done)||(a.time||"").localeCompare(b.time||""));
-  $("todayTasks").innerHTML=todays.length?todays.map(taskMarkup).join():'<div class="empty">Nenhuma tarefa para este dia. Que tal planejar uma pequena conquista?</div>';
-  const filter=$("taskFilter")?.value||"all";
-  let list=[...data.tasks].sort((a,b)=>a.date.localeCompare(b.date));
-  if(filter==="open")list=list.filter(t=>!t.done);
-  if(filter==="done")list=list.filter(t=>t.done);
-  $("allTasks").innerHTML=list.length?list.map(taskMarkup).join():'<div class="card empty">Sua lista está vazia. Adicione a primeira tarefa acima. ✿</div>';
-}
-function habitMarkup(h){
-  const done=!!h.checks[todayISO()];
-  return `<div class="item ${done?"done":""}">
-    <input class="check habit-check" type="checkbox" data-id="${esc(h.id)}" ${done?"checked":""} aria-label="Marcar hábito">
-    <div class="item-main"><div class="item-title">${esc(h.title)}</div><div class="item-meta">${esc(areaName(h.area))}</div></div>
-    <button class="icon-btn delete-habit" data-id="${esc(h.id)}" aria-label="Excluir hábito">×</button>
+ }
+
+ if(type==='textarea'){
+  return `<div class="field${full}">
+   <label>${label}</label>
+   <textarea name="${name}" ${req} ${attrs}></textarea>
   </div>`;
-}
-function renderHabits(){
-  $("homeHabits").innerHTML=data.habits.length?data.habits.slice(0,5).map(habitMarkup).join():'<div class="empty">Comece com um hábito simples, como beber água ou ler.</div>';
-  $("allHabits").innerHTML=data.habits.length?data.habits.map(habitMarkup).join():'<div class="empty">Seus hábitos aparecerão aqui quando você adicionar o primeiro.</div>';
-  $("habitDate").textContent=fmtDate(todayISO());
-}
+ }
 
-function getGoalProgress(g){
-  const linked = Array.isArray(g.taskIds) ? g.taskIds : [];
-  if (!linked.length) return Math.max(0, Math.min(100, Number(g.progress) || 0));
-
-  const tasks = linked
-    .map(id => data.tasks.find(t => t.id === id))
-    .filter(Boolean);
-
-  if (!tasks.length) return 0;
-  return Math.round(tasks.filter(t => t.done).length / tasks.length * 100);
+ return `<div class="field${full}">
+  <label>${label}</label>
+  <input name="${name}" type="${type}" ${req} ${attrs}>
+ </div>`;
 }
 
-function goalMarkup(g){
-  if (!Array.isArray(g.taskIds)) g.taskIds = [];
-  const progress = getGoalProgress(g);
+function form(id,fields,button){
+ return `<form class="form" id="${id}">
+  ${fields.join('')}
+  <div class="field full"><button type="submit">${button}</button></div>
+ </form>`;
+}
 
-  const taskOptions = data.tasks.map(t => `
-    <option value="${esc(t.id)}" ${g.taskIds.includes(t.id) ? "selected" : ""}>
-      ${esc(t.title)}${t.done ? " ✓" : ""}
-    </option>
-  `).join("");
+function empty(message){
+ return `<div class="empty">${message}</div>`;
+}
 
-  return `<div class="card">
-    <div class="row between" style="align-items:flex-start">
-      <div style="flex:1;min-width:0">
-        <h3>${esc(g.title)}</h3>
-        <div class="item-meta">${esc(areaName(g.area))}${g.date ? " · Prazo: " + fmtDate(g.date) : ""}</div>
-      </div>
-      <button class="icon-btn delete-goal" data-id="${esc(g.id)}" aria-label="Excluir meta">×</button>
-    </div>
-    ${g.description ? `<p class="muted small">${esc(g.description)}</p>` : ""}
-    <div class="row between small">
-      <span>Progresso calculado pelas tarefas</span><strong>${progress}%</strong>
-    </div>
-    <div class="progress ${progress >= 100 ? "lemon" : ""}" style="margin:8px 0 12px">
-      <span style="width:${progress}%"></span>
-    </div>
-    <div class="field">
-      <label for="goalTasks-${esc(g.id)}">Vincular tarefas a esta meta</label>
-      <select id="goalTasks-${esc(g.id)}" class="goal-task-select" data-id="${esc(g.id)}" multiple size="4">
-        ${taskOptions}
-      </select>
-      <span class="muted small">Selecione uma ou mais tarefas. No celular, toque nas tarefas desejadas para selecioná-las.</span>
-    </div>
-    <button class="btn secondary small-btn save-goal-links" data-id="${esc(g.id)}">
-      Salvar tarefas vinculadas
-    </button>
-    ${g.taskIds.length ? `<p class="small muted">${g.taskIds.length} tarefa(s) vinculada(s). Conclua-as na lista de tarefas para atualizar o progresso.</p>` : ""}
-  </div>`;
+function item(title,desc,buttons=''){
+ return `<div class="item">
+  <div class="itemmain"><strong>${title}</strong><small>${desc||''}</small></div>
+  <div class="row">${buttons}</div>
+ </div>`;
+}
+
+function pctbar(n,lemon=false){
+ return `<div class="progress ${lemon?'lemon':''}">
+  <span style="width:${n}%"></span>
+ </div>`;
+}
+
+/* O progresso da meta é calculado pelas tarefas vinculadas. */
+function goalProgress(g){
+ const tasks=data.tasks.filter(t=>t.goalId===g.id);
+ return tasks.length
+  ?percent(tasks.filter(t=>t.done).length,tasks.length)
+  :Number(g.manual||0);
+}
+
+function taskFields(){
+ return [
+  field('Nome da tarefa','title','text',{required:true}),
+  field('Área','category','select',{
+   options:pages.filter(p=>!['home','goals','library','wishlist','finance','screen','journal','tasks','habits'].includes(p[0]))
+   .map(p=>[p[0],p[2]])
+  }),
+  field('Prazo','date','date'),
+  field('Prioridade','priority','select',{
+   options:[['Normal','Normal'],['Alta','Alta'],['Baixa','Baixa']]
+  }),
+  field('Vincular à meta','goalId','select',{
+   options:[['','Sem meta'],...data.goals.map(g=>[g.id,g.title])]
+  })
+ ];
+}
+
+function taskList(filter=()=>true){
+ const arr=data.tasks.filter(filter);
+
+ return arr.length
+ ?arr.map(t=>item(
+   `<label><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}> ${esc(t.title)}</label>`,
+   `${esc((pages.find(p=>p[0]===t.category)||[])[2]||'Geral')} · ${brdate(t.date)} · ${esc(t.priority||'Normal')}`,
+   `<button class="del" data-del-task="${t.id}">Excluir</button>`
+  )).join('')
+ :empty('Nenhuma tarefa por aqui ainda.');
+}
+
+function renderHome(){
+ const done=data.tasks.filter(t=>t.done).length;
+ const read=data.books.filter(b=>b.status==='Concluído').length;
+
+ return `<div class="grid">
+ ${card(`<div class="stats">
+  <div class="stat"><small>Tarefas concluídas</small><strong>${done}/${data.tasks.length}</strong></div>
+  <div class="stat"><small>Metas</small><strong>${data.goals.length}</strong></div>
+  <div class="stat"><small>Livros concluídos</small><strong>${read}</strong></div>
+ </div>`)}
+ ${card(`<h3>Próximos passos</h3>${taskList(t=>!t.done)}
+ <div class="row"><button data-go="tasks">Organizar tarefas</button>
+ <button class="alt" data-go="goals">Ver metas</button></div>`)}
+ ${card(`<h3>Seu ano, com intenção</h3>
+ <p class="muted">Pequenos passos, registrados com carinho, também são progresso.</p>
+ <div class="row">
+ <button data-go="library">Registrar leitura</button>
+ <button data-go="wishlist">Abrir wishlist</button>
+ <button data-go="finance">Organizar finanças</button>
+ </div>`)}
+ </div>`;
 }
 
 function renderGoals(){
-  const active=data.goals.filter(g=>g.progress<100);
-  $("homeGoals").innerHTML=active.length?active.slice(0,3).map(g=>`<div><div class="row between"><span class="small">${esc(g.title)}</span><strong class="small">${Number(g.progress)||0}%</strong></div><div class="progress" style="margin-top:6px"><span style="width:${Math.max(0,Math.min(100,Number(g.progress)||0))}%"></span></div></div>`).join(""):'<div class="empty">Defina uma meta que faça sentido para você.</div>';
-  $("allGoals").innerHTML=data.goals.length?data.goals.map(goalMarkup).join(""):'<div class="card empty">Suas metas e seus sonhos começam aqui. ✨</div>';
+ return `<div class="grid">
+ ${card(`<h3>Nova meta</h3>
+ ${form('goalForm',[
+  field('Nome da meta','title','text',{required:true}),
+  field('Área','area','select',{options:pages.filter(p=>!['home','goals','tasks','habits'].includes(p[0])).map(p=>[p[0],p[2]])}),
+  field('Prazo desejado','date','date'),
+  field('Por que isso importa?','why','textarea',{full:true})
+ ],'Criar meta')}`)}
+ ${card(`<h3>Suas metas</h3>
+ ${data.goals.length?data.goals.map(g=>{
+  const n=goalProgress(g);
+  const linked=data.tasks.filter(t=>t.goalId===g.id).length;
+  return `<div class="item">
+   <div class="itemmain">
+    <strong>${esc(g.title)}</strong>
+    <small>${esc((pages.find(p=>p[0]===g.area)||[])[2]||'Geral')} · Prazo: ${brdate(g.date)}</small>
+    ${pctbar(n)}
+    <small><b>${n}% concluído</b> · ${linked?'progresso automático pelas tarefas vinculadas':'sem tarefas vinculadas; progresso manual'}</small>
+    <small>${esc(g.why||'')}</small>
+   </div>
+   <div class="row">
+    <button class="alt" data-goal-manual="${g.id}">Atualizar</button>
+    <button class="del" data-del-goal="${g.id}">Excluir</button>
+   </div>
+  </div>`;
+ }).join(''):empty('Crie sua primeira meta acima.')}`)}
+ </div>`;
 }
-function renderBooks(){
-  $("bookCount").textContent=data.books.length+" livro(s)";
-  $("bookList").innerHTML=data.books.length?data.books.map(b=>`<article class="book-card">
-    <h4>${esc(b.title)}</h4><p>${esc(b.author||"Autoria não informada")}</p>
-    <div><span class="tag">${esc(b.genre||"Sem gênero")}</span><span class="tag lemon">${esc(b.status||"Quero ler")}</span></div>
-    <p>${esc(b.format||"Formato não informado")}${b.pages?" · "+b.pages+" páginas":""}</p>
-    ${b.saga?`<p>Saga/série: ${esc(b.saga)} ${b.volume?"· Vol. "+esc(b.volume):""}</p>`:""}
-    ${b.summary?`<p style="margin-top:9px">${esc(b.summary)}</p>`:""}
-    <hr>
-    <div class="row between small"><span>Progresso de leitura</span><strong>${Number(b.progress)||0}%</strong></div>
-    <div class="progress" style="margin:7px 0"><span style="width:${Math.max(0,Math.min(100,Number(b.progress)||0))}%"></span></div>
-    <input type="range" class="book-range" data-id="${esc(b.id)}" min="0" max="100" step="5" value="${Number(b.progress)||0}" aria-label="Progresso de leitura">
-    <div class="row between wrap" style="margin-top:9px"><select class="book-status" data-id="${esc(b.id)}" aria-label="Status do livro" style="flex:1"><option ${b.status==="Quero ler"?"selected":""}>Quero ler</option><option ${b.status==="Lendo"?"selected":""}>Lendo</option><option ${b.status==="Concluído"?"selected":""}>Concluído</option><option ${b.status==="Pausado"?"selected":""}>Pausado</option><option ${b.status==="Abandonado"?"selected":""}>Abandonado</option></select><button class="icon-btn delete-book" data-id="${esc(b.id)}" aria-label="Excluir livro">Excluir</button></div>
-  </article>`).join(""):'<div class="card empty" style="grid-column:1/-1">Sua biblioteca está esperando pela próxima história. 📚</div>';
+
+function renderTasks(){
+ return `<div class="grid">
+ ${card(`<h3>Adicionar tarefa</h3>
+ ${form('taskForm',taskFields(),'Salvar tarefa')}`)}
+ ${card(`<h3>Lista de tarefas</h3>${taskList()}`)}
+ </div>`;
 }
+
+/* BIBLIOTECA: a página atual e o percentual mudam ao salvar uma sessão. */
+function renderLibrary(){
+ return `<div class="grid">
+ ${card(`<h3>Adicionar livro</h3>
+ ${form('bookForm',[
+  field('Título','title','text',{required:true}),
+  field('Autor(a)','author'),
+  field('Total de páginas','total','number',{required:true,attrs:'min="1"'}),
+  field('Página atual','current','number',{attrs:'min="0" value="0"'}),
+  field('Formato','format','select',{options:[['Físico','Físico'],['Digital','Digital'],['Audiolivro','Audiolivro']]}),
+  field('Gênero','genre'),
+  field('Saga / coleção','saga'),
+  field('Nota de 0 a 5','rating','number',{attrs:'min="0" max="5" step="0.5"'}),
+  field('Resumo e impressões','summary','textarea',{full:true})
+ ],'Adicionar à biblioteca')}`)}
+
+ ${card(`<h3>Minha biblioteca</h3>
+ ${data.books.length?data.books.map(b=>{
+  const n=percent(Number(b.current),Number(b.total));
+  const ss=data.sessions.filter(s=>s.bookId===b.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="item">
+   <div class="itemmain">
+    <strong>${esc(b.title)}</strong>
+    <small>${esc(b.author||'Autor não informado')} · ${esc(b.format||'Formato não informado')} · ${esc(b.genre||'Sem gênero')}</small>
+    ${pctbar(n,true)}
+    <small><b>${n}% lido</b> · página ${b.current} de ${b.total} · ${esc(b.status||'Não iniciado')}</small>
+    <details><summary>Histórico de leitura (${ss.length} sessões)</summary>
+    ${ss.length?ss.map(s=>`<p><b>${brdate(s.date)}</b> — páginas ${s.from}–${s.to}; ${Math.max(0,s.to-s.from)} página(s) lidas${s.minutes?' · '+s.minutes+' min':''}${s.notes?' · '+esc(s.notes):''}</p>`).join(''):'<p>Nenhuma sessão registrada.</p>'}
+    </details>
+    <details><summary>Resumo / impressões</summary><p>${esc(b.summary||'Sem resumo ainda.')}</p></details>
+   </div>
+   <button class="del" data-del-book="${b.id}">Excluir</button>
+  </div>
+  <div class="card" style="margin-top:8px">
+   <h4>Registrar sessão de leitura</h4>
+   ${form('session-'+b.id,[
+    field('Página inicial','from','number',{required:true,attrs:`min="0" value="${Number(b.current||0)+1}"`}),
+    field('Página final alcançada','to','number',{required:true,attrs:`min="0" value="${Number(b.current||0)+1}"`}),
+    field('Data da leitura','date','date',{required:true,attrs:`value="${today()}"`}),
+    field('Minutos lidos','minutes','number',{attrs:'min="0" value="0"'}),
+    field('Anotações da sessão','notes','text')
+   ],'Salvar sessão')}
+  </div>`;
+ }).join(''):empty('Adicione um livro para acompanhar sua leitura.')}`)}
+
+ ${card(`<h3>Ajustar página atual</h3>
+ ${data.books.length?form('pageForm',[
+  field('Livro','bookId','select',{options:data.books.map(b=>[b.id,b.title])}),
+  field('Página atual','current','number',{required:true,attrs:'min="0"'})
+ ],'Atualizar progresso'):empty('Adicione um livro primeiro.')}`)}
+ </div>
+ <div class="note" style="margin-top:12px">
+ <b>Como funciona:</b> o percentual é calculado automaticamente pela página atual dividida pelo total de páginas. Ao salvar uma sessão, a página final atualiza a página atual, o percentual e o histórico com a data da leitura.
+ </div>`;
+}
+
+function renderWishlist(){
+ return `<div class="grid">
+ ${card(`<h3>Adicionar desejo, compra ou experiência</h3>
+ ${form('wishForm',[
+  field('Nome','title','text',{required:true}),
+  field('Categoria','category','select',{options:[['Produto','Produto'],['Compra','Compra'],['Experiência','Experiência'],['Viagem','Viagem'],['Sonho','Sonho'],['Outro','Outro']]}),
+  field('Preço estimado (R$)','price','number',{attrs:'min="0" step="0.01"'}),
+  field('Valor já guardado (R$)','saved','number',{attrs:'min="0" step="0.01"'}),
+  field('Prioridade','priority','select',{options:[['Média','Média'],['Alta','Alta'],['Baixa','Baixa']]}),
+  field('Data desejada','date','date'),
+  field('Link do produto','url','url'),
+  field('Status','status','select',{options:[['Desejado','Desejado'],['Planejado','Planejado'],['Guardando dinheiro','Guardando dinheiro'],['Comprado','Comprado'],['Realizado','Realizado']]}),
+  field('Observações','notes','textarea',{full:true})
+ ],'Salvar na wishlist')}`)}
+ ${card(`<h3>Minha wishlist</h3>
+ ${data.wishlist.length?data.wishlist.map(w=>item(
+  esc(w.title),
+  `${esc(w.category)} · ${esc(w.status)} · Prioridade ${esc(w.priority)} · Estimativa ${money(w.price)} · Guardado ${money(w.saved)}${w.date?' · '+brdate(w.date):''}${w.notes?' · '+esc(w.notes):''}${w.url?' · <a href="'+esc(w.url)+'" target="_blank" rel="noopener">Abrir link</a>':''}`,
+  `<button class="alt" data-wish-status="${w.id}">Mudar status</button><button class="del" data-del-wish="${w.id}">Excluir</button>`
+ )).join(''):empty('Seus sonhos e compras planejadas aparecerão aqui.')}`)}
+ </div>`;
+}
+
 function renderFinance(){
-  const income=data.expenses.filter(e=>e.type==="income").reduce((s,e)=>s+Number(e.amount||0),0);
-  const expenses=data.expenses.filter(e=>e.type!=="income").reduce((s,e)=>s+Number(e.amount||0),0);
-  $("incomeTotal").textContent=money(income);
-  $("expenseTotal").textContent=money(expenses);
-  $("balanceTotal").textContent=money(income-expenses);
-  $("financeCount").textContent=data.expenses.length;
-  const list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
-  $("financeList").innerHTML=list.length?list.map(e=>`<div class="item">
-    <div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${fmtDate(e.date)} · ${esc(e.category||"Sem categoria")}</div></div>
-    <strong style="color:${e.type==="income"?"#548466":"#a45a66"};white-space:nowrap">${e.type==="income"?"+":"−"} ${money(e.amount)}</strong>
-    <button class="icon-btn delete-finance" data-id="${esc(e.id)}" aria-label="Excluir lançamento">×</button>
-  </div>`).join(""):'<div class="card empty">Seus lançamentos aparecerão aqui.</div>';
-}
-function noteKey(){return $("noteArea").value||"rotina"}
-function loadNote(){
-  const key=noteKey();
-  const saved=data.notes[key];
-  $("noteText").value=typeof saved==="string"?saved:(saved?.text||"");
-  $("noteStatus").textContent="";
-}
-function renderPage(){
-  renderStats();renderCalendar();renderTasks();renderHabits();renderGoals();renderBooks();renderFinance();
-  if(currentPage==="notes")loadNote();
-}
-function renderAll(){
-  const now=new Date();
-  $("headerDate").textContent=now.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
-  $("heroDate").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  $("taskDate").value=todayISO();
-  $("financeDate").value=todayISO();
-  fillAreaSelects();renderAreas();renderPage();
+ const inc=data.income.reduce((s,x)=>s+Number(x.amount||0),0);
+ const out=data.expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+ return `<div class="grid">
+ ${card(`<div class="stats">
+ <div class="stat"><small>Entradas</small><strong>${money(inc)}</strong></div>
+ <div class="stat"><small>Despesas</small><strong>${money(out)}</strong></div>
+ <div class="stat"><small>Saldo</small><strong>${money(inc-out)}</strong></div>
+ </div>`)}
+ ${card(`<h3>Registrar entrada</h3>
+ ${form('incomeForm',[
+  field('Descrição','title','text',{required:true}),
+  field('Valor (R$)','amount','number',{required:true,attrs:'min="0" step="0.01"'}),
+  field('Data','date','date',{attrs:`value="${today()}"`})
+ ],'Adicionar entrada')}
+ ${data.income.map(x=>item(esc(x.title),`${brdate(x.date)} · ${money(x.amount)}`,`<button class="del" data-del-income="${x.id}">Excluir</button>`)).join('')}`)}
+ ${card(`<h3>Registrar despesa</h3>
+ ${form('expenseForm',[
+  field('Descrição','title','text',{required:true}),
+  field('Categoria','category','select',{options:[['Casa','Casa'],['Alimentação','Alimentação'],['Transporte','Transporte'],['Saúde','Saúde'],['Beleza','Beleza'],['Lazer','Lazer'],['Contas','Contas'],['Outros','Outros']]}),
+  field('Valor (R$)','amount','number',{required:true,attrs:'min="0" step="0.01"'}),
+  field('Data','date','date',{attrs:`value="${today()}"`})
+ ],'Adicionar despesa')}
+ ${data.expenses.map(x=>item(esc(x.title),`${esc(x.category)} · ${brdate(x.date)} · ${money(x.amount)}`,`<button class="del" data-del-expense="${x.id}">Excluir</button>`)).join('')}`)}
+ </div>`;
 }
 
-$("nav").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-page]");
-  if(b)showPage(b.dataset.page);
-});
-document.addEventListener("click",e=>{
-  const go=e.target.closest("[data-go]");
-  if(go){showPage(go.dataset.go);return;}
-  const area=e.target.closest("[data-area]");
-  if(area){
-    $("noteArea").value=area.dataset.area;
-    showPage("notes");
-    $("noteArea").value=area.dataset.area;
-    loadNote();
+function renderHabits(){
+ return `<div class="grid">
+ ${card(`<h3>Novo hábito</h3>
+ ${form('habitForm',[
+  field('Hábito','title','text',{required:true}),
+  field('Área','area','select',{options:pages.map(p=>[p[0],p[2]])})
+ ],'Criar hábito')}`)}
+ ${card(`<h3>Hábitos de hoje · ${brdate(today())}</h3>
+ ${data.habits.length?data.habits.map(h=>item(
+  `<label><input type="checkbox" data-habit="${h.id}" ${h.days&&h.days[today()]?'checked':''}> ${esc(h.title)}</label>`,
+  esc((pages.find(p=>p[0]===h.area)||[])[2]||'Geral'),
+  `<button class="del" data-del-habit="${h.id}">Excluir</button>`
+ )).join(''):empty('Cadastre hábitos que deseja acompanhar.')}`)}
+ </div>`;
+}
+
+function renderJournal(){
+ return `<div class="grid">
+ ${card(`<h3>Registrar memória ou reflexão</h3>
+ ${form('noteForm',[
+  field('Título','title','text',{required:true}),
+  field('Data','date','date',{attrs:`value="${today()}"`}),
+  field('Tipo','type','select',{options:[['Diário','Diário'],['Gratidão','Gratidão'],['Devocional','Devocional'],['Revisão mensal','Revisão mensal'],['Ideia','Ideia'],['Outro','Outro']]}),
+  field('Registro','body','textarea',{full:true,required:true})
+ ],'Salvar registro')}`)}
+ ${card(`<h3>Seus registros</h3>
+ ${data.notes.length?data.notes.slice().reverse().map(n=>item(
+  esc(n.title),`${esc(n.type)} · ${brdate(n.date)}<br>${esc(n.body)}`,
+  `<button class="del" data-del-note="${n.id}">Excluir</button>`
+ )).join(''):empty('Seus registros aparecerão aqui.')}`)}
+ </div>`;
+}
+
+function renderWatch(){
+ return `<div class="grid">
+ ${card(`<h3>Adicionar filme ou série</h3>
+ ${form('watchForm',[
+  field('Título','title','text',{required:true}),
+  field('Tipo','kind','select',{options:[['Filme','Filme'],['Série','Série'],['Documentário','Documentário'],['Anime','Anime']]}),
+  field('Status','status','select',{options:[['Quero assistir','Quero assistir'],['Assistindo','Assistindo'],['Concluído','Concluído'],['Abandonado','Abandonado']]}),
+  field('Nota (0–5)','rating','number',{attrs:'min="0" max="5" step="0.5"'}),
+  field('Observações','notes')
+ ],'Adicionar à lista')}`)}
+ ${card(`<h3>Minha lista</h3>
+ ${data.watch.length?data.watch.map(w=>item(
+  esc(w.title),`${esc(w.kind)} · ${esc(w.status)}${w.rating?' · Nota '+esc(w.rating):''}${w.notes?' · '+esc(w.notes):''}`,
+  `<button class="alt" data-watch-status="${w.id}">Mudar status</button><button class="del" data-del-watch="${w.id}">Excluir</button>`
+ )).join(''):empty('Adicione títulos que deseja assistir.')}`)}
+ </div>`;
+}
+
+function renderArea(key){
+ const p=pages.find(x=>x[0]===key);
+ return `<div class="grid">
+ ${card(`<div class="note"><h3>${p[2]}</h3>Use esta área para organizar seus planos e acompanhar o que importa para você.</div>
+ <h3>Tarefas desta área</h3>${taskList(t=>t.category===key)}
+ <div class="row"><button data-go="tasks">Criar tarefa</button><button class="alt" data-go="journal">Fazer registro</button></div>`)}
+ ${card(`<h3>Atalhos</h3><div class="row">
+ <button data-go="goals">Metas</button><button data-go="habits">Hábitos</button>
+ <button data-go="wishlist">Wishlist</button><button data-go="finance">Finanças</button>
+ </div>`)}
+ </div>`;
+}
+
+function render(){
+ const p=pages.find(x=>x[0]===page)||pages[0];
+
+ $('#nav').innerHTML=pages.map(x=>
+  `<button class="${x[0]===page?'active':'alt'}" data-go="${x[0]}">${x[1]} ${x[2]}</button>`
+ ).join('');
+
+ $('#title').textContent=p[2];
+ $('#desc').textContent=page==='home'
+  ?'Seu ano, organizado com intenção.'
+  :'Organize esta parte da sua vida com intenção.';
+
+ $('#today').textContent=new Date().toLocaleDateString('pt-BR',{
+  weekday:'short',day:'numeric',month:'short'
+ });
+
+ let html;
+ if(page==='home')html=renderHome();
+ else if(page==='goals')html=renderGoals();
+ else if(page==='tasks')html=renderTasks();
+ else if(page==='library')html=renderLibrary();
+ else if(page==='wishlist')html=renderWishlist();
+ else if(page==='finance')html=renderFinance();
+ else if(page==='habits')html=renderHabits();
+ else if(page==='journal')html=renderJournal();
+ else if(page==='screen')html=renderWatch();
+ else html=renderArea(page);
+
+ $('#content').innerHTML=html;
+}
+
+function values(f){
+ return Object.fromEntries(new FormData(f).entries());
+}
+
+/* Navegação, exclusões e atualizações */
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-go]');
+ if(b){go(b.dataset.go);return;}
+
+ const deletions={
+  'del-task':'tasks','del-goal':'goals','del-book':'books',
+  'del-wish':'wishlist','del-habit':'habits','del-note':'notes',
+  'del-watch':'watch','del-income':'income','del-expense':'expenses'
+ };
+
+ for(const attr in deletions){
+  b=e.target.closest(`[data-${attr}]`);
+  if(b){
+   const id=b.getAttribute(`data-${attr}`);
+   const key=deletions[attr];
+   data[key]=data[key].filter(x=>x.id!==id);
+   if(attr==='del-book')data.sessions=data.sessions.filter(s=>s.bookId!==id);
+   save('Item removido.');
+   return;
   }
-});
-$("prevMonth").addEventListener("click",()=>{
-  calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar();
-});
-$("nextMonth").addEventListener("click",()=>{
-  calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar();
-});
-$("calendar").addEventListener("click",e=>{
-  const b=e.target.closest("[data-date]");
-  if(b){selectedDate=b.dataset.date;renderCalendar();renderTasks();}
-});
-$("quickTask").addEventListener("click",()=>{
-  $("taskDate").value=selectedDate;
-  showPage("tasks");
-  $("taskTitle").focus();
-});
-$("taskForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.tasks.push({id:uid(),title:$("taskTitle").value.trim(),date:$("taskDate").value||todayISO(),area:$("taskArea").value,priority:$("taskPriority").value,time:$("taskTime").value,done:false});
-  saveData();$("taskForm").reset();$("taskDate").value=todayISO();selectedDate=todayISO();calendarDate=new Date();calendarDate.setDate(1);renderAll();showPage("tasks");
-});
-$("taskFilter").addEventListener("change",renderTasks);
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.matches(".task-check")){
-    const item=data.tasks.find(x=>x.id===t.dataset.id);if(item)item.done=t.checked;
-    saveData();renderAll();return;
+ }
+
+ b=e.target.closest('[data-goal-manual]');
+ if(b){
+  const g=data.goals.find(x=>x.id===b.dataset.goalManual);
+  if(g){
+   const linked=data.tasks.filter(t=>t.goalId===g.id);
+   if(linked.length){
+    toast('Progresso automático: '+goalProgress(g)+'%. Conclua as tarefas vinculadas para atualizá-lo.');
+   }else{
+    const n=prompt('Progresso manual (0 a 100):',g.manual||0);
+    if(n!==null&&!isNaN(n)){
+     g.manual=Math.max(0,Math.min(100,Number(n)));
+     save('Progresso atualizado.');
+    }
+   }
   }
-  if(t.matches(".habit-check")){
-    const h=data.habits.find(x=>x.id===t.dataset.id);
-    if(h){h.checks[todayISO()]=t.checked;}
-    saveData();renderAll();return;
-  }
-  if(t.matches(".goal-range")){
-    const g=data.goals.find(x=>x.id===t.dataset.id);if(g)g.progress=Number(t.value);
-    saveData();renderAll();return;
-  }
-  if(t.matches(".book-range")){
-    const b=data.books.find(x=>x.id===t.dataset.id);
-    if(b){b.progress=Number(t.value);if(b.progress===100)b.status="Concluído";else if(b.progress>0&&b.status==="Quero ler")b.status="Lendo";}
-    saveData();renderAll();return;
-  }
-  if(t.matches(".book-status")){
-    const b=data.books.find(x=>x.id===t.dataset.id);if(b)b.status=t.value;
-    saveData();renderAll();return;
-  }
-});
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  const id=b.dataset.id;
-  if(b.matches(".delete-task")){
-    if(confirm("Excluir esta tarefa?")){data.tasks=data.tasks.filter(x=>x.id!==id);saveData();renderAll();}
-  }else if(b.matches(".delete-habit")){
-    if(confirm("Excluir este hábito?")){data.habits=data.habits.filter(x=>x.id!==id);saveData();renderAll();}
-  }else if(b.matches(".delete-goal")){
-    if(confirm("Excluir esta meta?")){data.goals=data.goals.filter(x=>x.id!==id);saveData();renderAll();}
-  }else if(b.matches(".delete-book")){
-    if(confirm("Excluir este livro da biblioteca?")){data.books=data.books.filter(x=>x.id!==id);saveData();renderAll();}
-  }else if(b.matches(".delete-finance")){
-    if(confirm("Excluir este lançamento financeiro?")){data.expenses=data.expenses.filter(x=>x.id!==id);saveData();renderAll();}
-  }else if(b.matches(".goal-plus")){
-    const g=data.goals.find(x=>x.id===id);if(g){g.progress=Math.min(100,(Number(g.progress)||0)+10);saveData();renderAll();}
-  }
-});
-$("goalForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  
-data.goals.push({
-  id: uid(),
-  title: $("goalTitle").value.trim(),
-  area: $("goalArea").value,
-  date: $("goalDate").value,
-  description: $("goalDescription").value.trim(),
-  progress: 0,
-  taskIds: []
+  return;
+ }
+
+ b=e.target.closest('[data-wish-status]');
+ if(b){
+  const w=data.wishlist.find(x=>x.id===b.dataset.wishStatus);
+  const states=['Desejado','Planejado','Guardando dinheiro','Comprado','Realizado'];
+  w.status=states[(states.indexOf(w.status)+1)%states.length];
+  save('Status atualizado.');
+  return;
+ }
+
+ b=e.target.closest('[data-watch-status]');
+ if(b){
+  const w=data.watch.find(x=>x.id===b.dataset.watchStatus);
+  const states=['Quero assistir','Assistindo','Concluído','Abandonado'];
+  w.status=states[(states.indexOf(w.status)+1)%states.length];
+  save('Status atualizado.');
+ }
 });
 
-  saveData();$("goalForm").reset();renderAll();showPage("goals");
+/* Concluir uma tarefa recalcula automaticamente o progresso das metas. */
+document.addEventListener('change',e=>{
+ let b=e.target.closest('[data-task]');
+ if(b){
+  const t=data.tasks.find(x=>x.id===b.dataset.task);
+  if(t){
+   t.done=b.checked;
+   save(t.done?'Tarefa concluída; progresso da meta recalculado.':'Tarefa reaberta.');
+  }
+  return;
+ }
+
+ b=e.target.closest('[data-habit]');
+ if(b){
+  const h=data.habits.find(x=>x.id===b.dataset.habit);
+  h.days=h.days||{};
+  h.days[today()]=b.checked;
+  save('Hábito atualizado.');
+ }
 });
-$("habitForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.habits.push({id:uid(),title:$("habitTitle").value.trim(),area:$("habitArea").value,checks:{}});
-  saveData();$("habitForm").reset();renderAll();showPage("habits");
+
+/* Formulários */
+document.addEventListener('submit',e=>{
+ const f=e.target;
+ if(!f.matches('form'))return;
+ e.preventDefault();
+ const v=values(f);
+
+ if(f.id==='taskForm'){
+  data.tasks.push({...v,id:uid(),done:false});
+  save('Tarefa adicionada.');
+ }
+ else if(f.id==='goalForm'){
+  data.goals.push({...v,id:uid(),manual:0});
+  save('Meta criada. Vincule tarefas para atualizar o progresso automaticamente.');
+ }
+ else if(f.id==='bookForm'){
+  const total=Math.max(1,Number(v.total)||1);
+  const current=Math.max(0,Math.min(total,Number(v.current)||0));
+  data.books.push({
+   ...v,id:uid(),total,current,
+   rating:Number(v.rating)||0,
+   status:current>=total?'Concluído':current?'Lendo':'Não iniciado'
+  });
+  save('Livro adicionado.');
+ }
+ else if(f.id.startsWith('session-')){
+  const bookId=f.id.slice(8);
+  const book=data.books.find(b=>b.id===bookId);
+  const from=Math.max(0,Number(v.from)||0);
+  const to=Math.max(0,Number(v.to)||0);
+
+  if(!book||to<from){
+   toast('A página final deve ser igual ou maior que a inicial.');
+   return;
+  }
+
+  if(to>Number(book.total)){
+   toast('A página final não pode ultrapassar o total do livro.');
+   return;
+  }
+
+  data.sessions.push({
+   id:uid(),bookId,from,to,
+   date:v.date||today(),
+   minutes:Number(v.minutes)||0,
+   notes:v.notes||''
+  });
+
+  /* A página final registrada atualiza a página atual do livro. */
+  book.current=Math.max(Number(book.current)||0,to);
+
+  /* O status também acompanha o progresso. */
+  book.status=book.current>=book.total
+   ?'Concluído'
+   :book.current>0?'Lendo':'Não iniciado';
+
+  save('Sessão salva: progresso e histórico atualizados automaticamente.');
+ }
+ else if(f.id==='pageForm'){
+  const book=data.books.find(x=>x.id===v.bookId);
+  const n=Number(v.current);
+
+  if(book&&n>=0&&n<=Number(book.total)){
+   book.current=n;
+   book.status=n>=book.total?'Concluído':n?'Lendo':'Não iniciado';
+   save('Progresso de leitura atualizado.');
+  }else{
+   toast('Informe uma página dentro do total do livro.');
+  }
+ }
+ else if(f.id==='wishForm'){
+  data.wishlist.push({
+   ...v,id:uid(),
+   price:Number(v.price)||0,
+   saved:Number(v.saved)||0
+  });
+  save('Adicionado à wishlist.');
+ }
+ else if(f.id==='incomeForm'||f.id==='expenseForm'){
+  const key=f.id==='incomeForm'?'income':'expenses';
+  data[key].push({...v,id:uid(),amount:Number(v.amount)||0});
+  save('Lançamento financeiro salvo.');
+ }
+ else if(f.id==='habitForm'){
+  data.habits.push({...v,id:uid(),days:{}});
+  save('Hábito criado.');
+ }
+ else if(f.id==='noteForm'){
+  data.notes.push({...v,id:uid()});
+  save('Registro salvo.');
+ }
+ else if(f.id==='watchForm'){
+  data.watch.push({...v,id:uid()});
+  save('Adicionado à lista.');
+ }
 });
-$("bookForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.books.push({id:uid(),title:$("bookTitle").value.trim(),author:$("bookAuthor").value.trim(),genre:$("bookGenre").value.trim(),format:$("bookFormat").value,pages:Number($("bookPages").value)||0,status:$("bookStatus").value,saga:$("bookSaga").value.trim(),volume:$("bookVolume").value.trim(),summary:$("bookSummary").value.trim(),progress:0});
-  saveData();$("bookForm").reset();renderAll();showPage("library");
+
+/* Backup: exportar e importar os dados salvos. */
+$('#export').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='backup-the-golden-year-2027.json';
+ a.click();
+ URL.revokeObjectURL(url);
+ toast('Backup preparado.');
 });
-$("financeForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.expenses.push({id:uid(),title:$("financeTitle").value.trim(),type:$("financeType").value,amount:Number($("financeAmount").value),date:$("financeDate").value||todayISO(),category:$("financeCategory").value.trim()});
-  saveData();$("financeForm").reset();$("financeDate").value=todayISO();renderAll();showPage("finance");
+
+$('#importBtn').addEventListener('click',()=>$('#importFile').click());
+
+$('#importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ try{
+  const imported=JSON.parse(await file.text());
+
+  if(!confirm('Importar e substituir os dados atuais? Exporte um backup antes.'))return;
+
+  data={...blank(),...imported};
+  save('Backup importado.');
+ }catch(error){
+  alert('Arquivo de backup inválido.');
+ }
+
+ e.target.value='';
 });
-$("noteArea").addEventListener("change",loadNote);
-$("saveNote").addEventListener("click",()=>{
-  data.notes[noteKey()]=$("noteText").value;
-  saveData();$("noteStatus").textContent="Registro salvo neste navegador ✓";
-});
-renderAll();
+
+render();
+})();
 </script>
 </body>
 </html>
