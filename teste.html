@@ -2,748 +2,1273 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#B1A9DA">
+<meta name="description" content="The Golden Year 2027 — seu planner pessoal para viver com intenção.">
 <title>The Golden Year 2027</title>
 <style>
-:root {
+:root{
   --lav:#B1A9DA;
+  --lav-dark:#8278b6;
+  --lav-light:#eeeafa;
   --lemon:#FFEDA8;
+  --lemon-light:#fff8d8;
+  --paper:#f8f8fb;
+  --white:#fff;
   --ink:#29263a;
   --muted:#777387;
-  --paper:#f8f8fb;
-  --line:#e8e6ef;
+  --line:#e8e5f0;
+  --green:#628d77;
+  --red:#bd7078;
+  --shadow:0 5px 22px rgba(57,48,86,.07);
+  --radius:18px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14px;line-height:1.55
+}
 button,input,select,textarea{font:inherit}
-button{border:0;border-radius:11px;padding:10px 13px;background:var(--lav);color:#29243c;font-weight:650;cursor:pointer}
-button.alt{background:#f0eef7;border:1px solid var(--line)}
-button.del{background:#fff0f0;color:#963333}
-.app{max-width:1150px;margin:auto;padding:15px}
-.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;gap:11px;align-items:center}
-.mark{background:var(--lemon);padding:12px;border-radius:14px;font-size:22px}
-.brand h1{font-size:clamp(20px,4vw,28px);margin:0}
-.brand p{margin:2px 0;color:var(--muted);font-size:12px}
-.nav{display:flex;gap:7px;overflow:auto;padding:14px 0}
-.nav button{white-space:nowrap;font-size:12px;padding:8px 10px}
-.nav button.active{outline:2px solid #8175b3}
-.pagehead{display:flex;justify-content:space-between;gap:10px;align-items:start;margin:8px 0 15px}
-.pagehead h2{margin:0;font-size:25px}
-.muted,small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
-.card{grid-column:span 12;background:white;border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0;box-shadow:0 7px 22px #30284b0a}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.stat{background:#faf9fd;border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat strong{display:block;font-size:22px}
-.progress{height:9px;background:#eeedf4;border-radius:30px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;background:var(--lav);transition:width .2s}
-.progress.lemon span{background:#e4ce5c}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.field{display:grid;gap:4px;min-width:0}
-.field.full{grid-column:1/-1}
-.field label{font-size:12px;font-weight:700;color:#5d586e}
-.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dedbe8;border-radius:10px;padding:10px;background:white;color:var(--ink)}
-textarea{min-height:80px}
-.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.itemmain{min-width:0;flex:1;overflow-wrap:anywhere}
-.item strong{display:block}
-.item small{display:block}
-.pill{display:inline-block;background:#f0eef8;border-radius:30px;padding:3px 8px;font-size:11px;font-weight:700}
-.empty{border:1px dashed #d9d5e6;border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}
-.note{background:#fff9d9;border-radius:12px;padding:12px}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #c8c0ef;outline-offset:2px
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--lav-dark);overflow-wrap:anywhere}
+img{max-width:100%}
+.app{max-width:1500px;margin:auto;min-height:100vh}
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--line);
+  padding:18px clamp(14px,3vw,32px);display:flex;align-items:center;
+  justify-content:space-between;gap:14px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:45px;height:45px;display:grid;place-items:center;
+  border-radius:15px;background:linear-gradient(135deg,var(--lav),#d9d2f0);
+  color:white;font-size:24px;box-shadow:var(--shadow)
+}
+.brand h1{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 82px)}
+.sidebar{
+  background:var(--white);border-right:1px solid var(--line);
+  padding:20px 13px;align-self:stretch
+}
+.side-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:800;padding:8px 12px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{
+  border:0;background:transparent;color:#625d76;border-radius:12px;
+  padding:11px 12px;text-align:left;display:flex;align-items:center;
+  gap:10px;width:100%;transition:.15s
+}
+.nav button:hover{background:#f7f5fc}
+.nav button.active{background:var(--lav-light);color:#4b426f;font-weight:750}
+.nav-icon{width:23px;text-align:center;font-size:17px;flex-shrink:0}
+.side-note{
+  margin:22px 5px 5px;background:var(--lemon-light);
+  padding:14px;border-radius:15px;color:#655b37;font-size:12px
+}
+.side-note strong{display:block;margin-bottom:4px}
+main{padding:clamp(15px,3vw,32px);min-width:0}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--lav-dark);font-weight:800}
+.page-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,4vw,34px);font-weight:500;margin:4px 0 5px}
+.page-head p{color:var(--muted);margin:0;max-width:700px}
+.date-pill{background:var(--lemon-light);border:1px solid #f3e8b4;padding:9px 13px;border-radius:30px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+.col-12{grid-column:span 12}
+.col-8{grid-column:span 8}
+.col-7{grid-column:span 7}
+.col-6{grid-column:span 6}
+.col-5{grid-column:span 5}
+.col-4{grid-column:span 4}
+.col-3{grid-column:span 3}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0
+}
+.card h3{font-size:15px;margin:0 0 12px;font-weight:750}
+.card h4{font-size:13px;margin:0 0 8px}
+.card p{margin:6px 0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h3{margin:0}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:65px;height:65px;border-radius:50%;right:-20px;top:-20px;background:var(--lav-light)}
+.stat.lemon:after{background:var(--lemon-light)}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-number{font-family:Georgia,serif;font-size:29px;margin:5px 0 0;position:relative;z-index:1}
+.stat-foot{font-size:11px;color:var(--muted)}
+.btn{
+  border:1px solid var(--line);border-radius:11px;padding:9px 13px;
+  background:white;color:var(--ink);display:inline-flex;align-items:center;
+  justify-content:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700
+}
+.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.btn-primary{background:var(--lav);border-color:var(--lav);color:#28213f}
+.btn-lemon{background:var(--lemon);border-color:#f2e3a1;color:#504727}
+.btn-danger{color:#a34d58;background:#fff7f8;border-color:#f0d9dc}
+.btn-small{padding:6px 9px;font-size:11px;border-radius:9px}
+.btn-icon{padding:6px 9px;min-width:32px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11px;font-weight:750;color:#625d76}
+.field input,.field select,.field textarea,
+.search-input{
+  width:100%;min-width:0;border:1px solid #e3dfed;border-radius:10px;
+  padding:10px 11px;background:#fff;color:var(--ink)
+}
+.field textarea{resize:vertical;min-height:86px}
+.field input[type="checkbox"]{width:auto;accent-color:var(--lav-dark)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row-between{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item-row{
+  padding:12px 0;border-bottom:1px solid #f0edf5;
+  display:flex;align-items:flex-start;gap:10px
+}
+.item-row:last-child{border-bottom:0;padding-bottom:0}
+.item-main{flex:1;min-width:0}
+.item-title{font-weight:700;overflow-wrap:anywhere}
+.item-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.item-done .item-title{text-decoration:line-through;color:#9b97a9}
+.check{accent-color:var(--lav-dark);width:17px;height:17px;margin-top:3px;flex-shrink:0}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;border-radius:30px;
+  padding:4px 8px;background:var(--lav-light);color:#5d527e;font-size:10px;font-weight:750
+}
+.badge.lemon{background:var(--lemon-light);color:#76672f}
+.badge.green{background:#eaf4ed;color:#4b795e}
+.badge.red{background:#fff0f1;color:#a34d58}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.empty{
+  padding:22px 12px;text-align:center;color:var(--muted);
+  background:#fbfaff;border:1px dashed #e2ddef;border-radius:13px;font-size:12px
+}
+.progress{height:8px;border-radius:20px;background:#efedf5;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--lav);border-radius:20px;transition:width .2s}
+.progress.lemon span{background:#e8cf62}
+.progress-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:15px 0}
+.callout{padding:13px 15px;border-radius:13px;background:var(--lav-light);font-size:12px}
+.callout.lemon{background:var(--lemon-light)}
+.cover{
+  width:64px;height:92px;object-fit:cover;border-radius:7px;
+  background:var(--lav-light);box-shadow:0 3px 8px #29263a18;flex-shrink:0
+}
+.media-row{display:flex;gap:13px;align-items:flex-start}
+.media-row .media-content{flex:1;min-width:0}
+.image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+.image-tile{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
+.image-tile img{width:100%;height:135px;object-fit:cover;display:block;background:var(--lav-light)}
+.image-tile .tile-body{padding:10px}
+.image-tile .tile-body strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-day,.calendar-weekday{min-width:0;text-align:center;padding:7px 2px;border-radius:8px;font-size:11px}
+.calendar-weekday{font-weight:800;color:var(--muted)}
+.calendar-day{border:1px solid #efedf5;background:#fff;min-height:40px}
+.calendar-day.today{border:2px solid var(--lav-dark);font-weight:800}
+.calendar-day.selected{background:var(--lav-light)}
+.calendar-day.has-items:after{content:"•";display:block;color:var(--lav-dark);line-height:8px}
+.calendar-day.outside{opacity:.35}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:1000;background:#302b43;color:white;border-radius:12px;
+  padding:11px 17px;box-shadow:var(--shadow);max-width:90vw;font-size:12px;
+  display:none
+}
+.toast.show{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.mobile-nav{display:none}
+.footer-note{text-align:center;color:var(--muted);font-size:10px;margin:28px 0 5px}
 .hidden{display:none!important}
-.footer{text-align:center;font-size:11px;color:var(--muted);margin:20px 0}
-.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#29263a;color:white;padding:10px 15px;border-radius:10px;z-index:9;max-width:90vw}
-@media(max-width:700px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .app{padding:11px}
-  .card{padding:13px}
-  .form{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}
+  .side-label,.side-note{display:none}
+  .nav{flex-direction:row;overflow-x:auto;padding:3px 0 6px;scrollbar-width:thin}
+  .nav button{width:auto;white-space:nowrap;padding:9px 11px;font-size:11px}
+  .nav-icon{width:auto}
+  .col-8,.col-7,.col-6,.col-5,.col-4,.col-3{grid-column:span 6}
+}
+@media(max-width:560px){
+  .topbar{padding:13px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:9px;letter-spacing:1px}
+  .brand-mark{width:39px;height:39px}
+  .top-actions{width:100%}
+  .top-actions .btn{flex:1}
+  main{padding:15px 12px 28px}
+  .grid{gap:10px}
+  .col-8,.col-7,.col-6,.col-5,.col-4,.col-3{grid-column:span 12}
+  .card{padding:14px;border-radius:15px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
+  .stat-number{font-size:26px}
+  .calendar-grid{gap:3px}
+  .calendar-day,.calendar-weekday{font-size:10px;padding:6px 0}
+  .calendar-day{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<header class="head">
-  <div class="brand">
-    <div class="mark">✦</div>
-    <div>
-      <h1>The Golden Year <span style="color:#8e83bd">2027</span></h1>
-      <p>Um ano intencional, leve e cheio de conquistas.</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>The Golden Year 2027</h1>
+        <p>Your life, intentionally</p>
+      </div>
     </div>
-  </div>
-  <div class="row">
-    <button class="alt" id="export">Exportar backup</button>
-    <button class="alt" id="importBtn">Importar backup</button>
-    <input id="importFile" type="file" accept="application/json" class="hidden">
-  </div>
-</header>
+    <div class="top-actions">
+      <button class="btn" id="exportBtn" type="button">↥ Exportar backup</button>
+      <button class="btn btn-primary" id="importBtn" type="button">↧ Restaurar backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
 
-<nav class="nav" id="nav"></nav>
-<div class="pagehead">
-  <div>
-    <h2 id="title">Visão geral</h2>
-    <p id="desc" class="muted">Seu ano, organizado com intenção.</p>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">SEU ESPAÇO</div>
+      <nav class="nav" id="nav" aria-label="Áreas do planner"></nav>
+      <div class="side-note">
+        <strong>✧ Lembrete gentil</strong>
+        Constância não é perfeição. Um pequeno passo também conta.
+      </div>
+    </aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">The Golden Year · 2027</div>
+          <h2 id="pageTitle">Visão geral</h2>
+          <p id="pageDescription">Seu ano, organizado com intenção.</p>
+        </div>
+        <div class="date-pill" id="todayLabel"></div>
+      </div>
+      <div id="content" aria-live="polite"></div>
+      <div class="footer-note">THE GOLDEN YEAR · 2027 · Pequenos passos, uma vida com intenção.</div>
+    </main>
   </div>
-  <span class="pill" id="today"></span>
 </div>
-<main id="content"></main>
-<div class="footer">Os dados ficam salvos neste navegador. Exporte backups regularmente.</div>
-</div>
-<div id="toast" class="toast hidden"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-
 const KEY='goldenYear2027';
-
+const VERSION=3;
 const pages=[
- ['home','✦','Visão geral'],
- ['routine','☼','Rotina & família'],
- ['career','✎','Faculdade & carreira'],
- ['health','♡','Saúde & corpo'],
- ['finance','＄','Finanças'],
- ['faith','✧','Fé & vida espiritual'],
- ['beauty','❀','Beleza & autocuidado'],
- ['house','⌂','Casa & organização'],
- ['goals','◎','Metas & sonhos'],
- ['library','▤','Biblioteca digital'],
- ['wishlist','♡','Wishlist & experiências'],
- ['leisure','✈','Lazer & viagens'],
- ['screen','▷','Filmes & séries'],
- ['wedding','♢','Casamento civil'],
- ['journal','✿','Diário & registros'],
- ['tasks','☑','Tarefas'],
- ['habits','◉','Hábitos']
+ {id:'home',icon:'✦',name:'Visão geral',desc:'Seu espaço, seu ritmo.'},
+ {id:'routine',icon:'☼',name:'Rotina & Família',desc:'Organize seus dias e guarde momentos importantes.'},
+ {id:'career',icon:'✎',name:'Faculdade & Carreira',desc:'Estudos, cursos, projetos e conquistas.'},
+ {id:'health',icon:'♡',name:'Saúde & Corpo',desc:'Cuide da sua força, energia e bem-estar.'},
+ {id:'finance',icon:'◇',name:'Finanças',desc:'Organize seu dinheiro com clareza e intenção.'},
+ {id:'faith',icon:'✧',name:'Fé & Espiritualidade',desc:'Alimente sua fé e registre sua caminhada.'},
+ {id:'beauty',icon:'❀',name:'Beleza & Autocuidado',desc:'Rotinas de cuidado com você.'},
+ {id:'house',icon:'⌂',name:'Casa & Organização',desc:'Cuide do seu lar sem sobrecarregar seus dias.'},
+ {id:'goals',icon:'◎',name:'Metas & Prioridades',desc:'Transforme seus sonhos em ações concretas.'},
+ {id:'dreams',icon:'☾',name:'Quadro dos Sonhos',desc:'Visualize o futuro que você está construindo.'},
+ {id:'library',icon:'▤',name:'Biblioteca Digital',desc:'Leituras, páginas, sessões e memórias dos livros.'},
+ {id:'wishlist',icon:'♡',name:'Wishlist',desc:'Desejos, prioridades, preços e planejamento de compras.'},
+ {id:'leisure',icon:'✿',name:'Lazer & Viagens',desc:'Planeje experiências e crie memórias.'},
+ {id:'screen',icon:'▷',name:'Filmes & Séries',desc:'Acompanhe o que está assistindo e o que já viu.'},
+ {id:'journal',icon:'✎',name:'Diário & Cadernos',desc:'Escreva, reflita, agradeça e registre sua história.'},
+ {id:'tasks',icon:'☑',name:'Tarefas & Calendário',desc:'Veja compromissos, tarefas e recorrências.'},
+ {id:'habits',icon:'↗',name:'Hábitos',desc:'Construa constância um dia de cada vez.'},
+ {id:'recipes',icon:'♨',name:'Receitas',desc:'Reúna receitas, ingredientes e ideias para refeições.'},
+ {id:'settings',icon:'⚙',name:'Configurações',desc:'Personalize e proteja os dados do seu planner.'}
 ];
-
 const blank=()=>({
- tasks:[],goals:[],books:[],sessions:[],wishlist:[],
- habits:[],expenses:[],income:[],notes:[],watch:[]
+ version:VERSION,tasks:[],goals:[],books:[],sessions:[],wishlist:[],
+ habits:[],expenses:[],income:[],notes:[],watch:[],healthLogs:[],
+ dreamItems:[],beauty:[],houseTasks:[],groceries:[],courses:[],trips:[],
+ recipes:[],dailyFaith:[],settings:{theme:'lavender'}
 });
+let data=loadData();
+let current='home';
+let calendarDate=localDate();
+let toastTimer=null;
 
-let data;
-try{
- data={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')};
-}catch(e){
- data=blank();
+function loadData(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return blank();
+  const parsed=JSON.parse(raw);
+  const base=blank();
+  Object.keys(base).forEach(k=>{
+   if(k==='settings')base.settings={...base.settings,...(parsed.settings||{})};
+   else if(Array.isArray(base[k]))base[k]=Array.isArray(parsed[k])?parsed[k]:[];
+   else if(parsed[k]!==undefined)base[k]=parsed[k];
+  });
+  return base;
+ }catch(e){
+  console.warn('Não foi possível ler os dados salvos.',e);
+  return blank();
+ }
 }
-
-let page='home';
-let timer;
-
-const $=s=>document.querySelector(s);
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const today=()=>new Date().toISOString().slice(0,10);
-
-const brdate=s=>s
- ?new Date(s+'T12:00:00').toLocaleDateString('pt-BR')
- :'Sem data';
-
-const money=n=>Number(n||0).toLocaleString('pt-BR',{
- style:'currency',currency:'BRL'
-});
-
-const percent=(a,b)=>b
- ?Math.max(0,Math.min(100,Math.round(a/b*100)))
- :0;
-
-function save(message){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
- if(message)toast(message);
+function $(selector,root=document){return root.querySelector(selector)}
+function $$(selector,root=document){return Array.from(root.querySelectorAll(selector))}
+function esc(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
+function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function localDate(date=new Date()){
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+ return `${y}-${m}-${d}`;
+}
+function today(){return localDate()}
+function monthKey(date=today()){return String(date).slice(0,7)}
+function brdate(date){
+ if(!date)return 'Sem data';
+ const parts=String(date).split('-');
+ return parts.length===3?`${parts[2]}/${parts[1]}/${parts[0]}`:String(date);
+}
+function monthName(date){
+ const d=new Date(`${date||today()}T12:00:00`);
+ return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+}
+function money(value){
+ return Number(value||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+function num(value){const n=Number(value);return Number.isFinite(n)?n:0}
+function percent(a,b){return b>0?Math.max(0,Math.min(100,Math.round(a/b*100))):0}
+function selected(value,currentValue){return String(value??'')===String(currentValue??'')?'selected':''}
+function checked(value){return value?'checked':''}
+function textField(label,name,value='',type='text',extra=''){
+ return `<div class="field"><label for="${esc(name)}">${esc(label)}</label><input id="${esc(name)}" name="${esc(name)}" type="${esc(type)}" value="${esc(value)}" ${extra}></div>`;
+}
+function selectField(label,name,options,value=''){
+ return `<div class="field"><label for="${esc(name)}">${esc(label)}</label><select id="${esc(name)}" name="${esc(name)}">${options.map(o=>`<option value="${esc(o.value)}" ${selected(o.value,value)}>${esc(o.label)}</option>`).join('')}</select></div>`;
+}
+function areaOptions(){
+ return pages.filter(p=>!['home','tasks','settings'].includes(p.id)).map(p=>({value:p.id,label:p.name}));
+}
+function taskGoalOptions(value=''){
+ return `<option value="">Sem meta vinculada</option>`+data.goals.map(g=>`<option value="${esc(g.id)}" ${selected(g.id,value)}>${esc(g.title)}</option>`).join('');
+}
+function save(message=''){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+  if(message)toast(message);
+  return true;
+ }catch(e){
+  toast('Não foi possível salvar. Exporte um backup e reduza imagens ou registros.');
+  console.error(e);
+  return false;
+ }
+}
 function toast(message){
- $('#toast').textContent=message;
- $('#toast').classList.remove('hidden');
- clearTimeout(timer);
- timer=setTimeout(()=>$('#toast').classList.add('hidden'),2600);
+ const el=$('#toast');
+ if(!el)return;
+ el.textContent=message;el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
 }
-
-function go(p){
- page=p;
+function go(id){
+ if(!pages.some(p=>p.id===id))id='home';
+ current=id;
  render();
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function card(content){
- return `<section class="card">${content}</section>`;
+function card(title,body,extra=''){
+ return `<section class="card ${extra}"><div class="card-head"><h3>${title}</h3></div>${body}</section>`;
 }
-
-function field(label,name,type='text',opts={}){
- const full=opts.full?' full':'';
- const req=opts.required?'required':'';
- const attrs=opts.attrs||'';
-
- if(type==='select'){
-  return `<div class="field${full}">
-   <label>${label}</label>
-   <select name="${name}" ${req}>
-   ${opts.options.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}
-   </select>
-  </div>`;
+function empty(message='Ainda não há registros por aqui.'){
+ return `<div class="empty">${esc(message)}</div>`;
+}
+function form(id,body,button='Salvar registro',title='Adicionar registro'){
+ return `<form class="card" id="${esc(id)}"><div class="card-head"><h3>${esc(title)}</h3></div>${body}<div class="form-actions"><button class="btn btn-primary" type="submit">＋ ${esc(button)}</button></div></form>`;
+}
+function pctbar(value,lemon=false){
+ const p=Math.max(0,Math.min(100,num(value)));
+ return `<div class="progress ${lemon?'lemon':''}"><span style="width:${p}%"></span></div>`;
+}
+function badge(text,kind=''){return `<span class="badge ${kind}">${esc(text)}</span>`}
+function item(title,meta='',actions='',opts={}){
+ return `<div class="item-row ${opts.done?'item-done':''}">
+ ${opts.checkbox?`<input class="check" type="checkbox" data-action="${esc(opts.action||'toggle-task')}" data-id="${esc(opts.id)}" ${checked(opts.done)} aria-label="Marcar ${esc(title)}">`:''}
+ <div class="item-main"><div class="item-title">${esc(title)}</div>${meta?`<div class="item-meta">${meta}</div>`:''}</div>${actions?`<div class="actions">${actions}</div>`:''}
+ </div>`;
+}
+function delButton(type,id){return `<button class="btn btn-small btn-danger" type="button" data-action="delete" data-type="${esc(type)}" data-id="${esc(id)}" aria-label="Excluir">Excluir</button>`}
+function editButton(type,id){return `<button class="btn btn-small" type="button" data-action="edit" data-type="${esc(type)}" data-id="${esc(id)}">Editar</button>`}
+function goalTaskCount(goal){
+ const tasks=data.tasks.filter(t=>t.goalId===goal.id);
+ const done=tasks.filter(t=>t.done).length;
+ const target=Math.max(1,num(goal.target)||tasks.length||1);
+ return {tasks,done,target,pct:percent(done,target)};
+}
+function goalProgress(goal){
+ const linked=data.tasks.filter(t=>t.goalId===goal.id);
+ if(linked.length){
+  const done=linked.filter(t=>t.done).length;
+  const target=Math.max(1,num(goal.target)||linked.length);
+  return {value:percent(done,target),done,target,linked:true};
  }
-
- if(type==='textarea'){
-  return `<div class="field${full}">
-   <label>${label}</label>
-   <textarea name="${name}" ${req} ${attrs}></textarea>
-  </div>`;
+ return {value:Math.max(0,Math.min(100,num(goal.manual))),done:0,target:num(goal.target)||100,linked:false};
+}
+function tasksForDate(date=today()){
+ return data.tasks.filter(t=>{
+  if(t.date===date)return true;
+  if(t.recurrence==='daily'&&t.startDate&&date>=t.startDate&&(!t.endDate||date<=t.endDate))return true;
+  if(t.recurrence==='weekly'&&t.startDate&&date>=t.startDate&&(!t.endDate||date<=t.endDate)){
+   const a=new Date(`${t.startDate}T12:00:00`).getDay();
+   const b=new Date(`${date}T12:00:00`).getDay();
+   return a===b;
+  }
+  return false;
+ }).filter((t,i,arr)=>arr.findIndex(x=>x.id===t.id)===i);
+}
+function isTaskDoneOnDate(task,date=today()){
+ if(task.recurrence==='daily'||task.recurrence==='weekly')return Array.isArray(task.history)&&task.history.includes(date);
+ return !!task.done;
+}
+function taskCompletionCount(task,start,end){
+ const days=[];
+ const a=new Date(`${start}T12:00:00`),b=new Date(`${end}T12:00:00`);
+ if(!Number.isFinite(a.getTime())||!Number.isFinite(b.getTime())||b<a)return 0;
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
+  const key=localDate(d);
+  if(task.recurrence==='daily'&&(!task.startDate||key>=task.startDate)&&(!task.endDate||key<=task.endDate)){
+   if(task.history?.includes(key))days.push(key);
+  }else if(task.recurrence==='weekly'&&(!task.startDate||key>=task.startDate)&&(!task.endDate||key<=task.endDate)){
+   if(d.getDay()===new Date(`${task.startDate||start}T12:00:00`).getDay()&&task.history?.includes(key))days.push(key);
+  }else if(task.recurrence==='none'&&task.date===key&&task.done)days.push(key);
  }
-
- return `<div class="field${full}">
-  <label>${label}</label>
-  <input name="${name}" type="${type}" ${req} ${attrs}>
+ return days.length;
+}
+function monthlyTaskCount(goal,date=today()){
+ const start=`${monthKey(date)}-01`;
+ const d=new Date(`${start}T12:00:00`);
+ d.setMonth(d.getMonth()+1);d.setDate(0);
+ const end=localDate(d);
+ return data.tasks.filter(t=>t.goalId===goal.id).reduce((sum,t)=>sum+taskCompletionCount(t,start,end),0);
+}
+function taskMeta(t){
+ const parts=[];
+ if(t.date)parts.push(brdate(t.date));
+ if(t.time)parts.push(esc(t.time));
+ if(t.category)parts.push(esc(t.category));
+ if(t.priority)parts.push(esc(t.priority));
+ if(t.recurrence&&t.recurrence!=='none')parts.push(t.recurrence==='daily'?'Repete diariamente':'Repete semanalmente');
+ if(t.goalId){
+  const g=data.goals.find(x=>x.id===t.goalId);
+  if(g)parts.push('Meta: '+esc(g.title));
+ }
+ return parts.join(' · ');
+}
+function taskFields(t={}){
+ return `<div class="form-grid">
+ ${textField('Nome da tarefa *','title',t.title||'')}
+ ${selectField('Área','category',[{value:'',label:'Selecione'},...areaOptions()],t.category||'')}
+ ${textField('Data','date',t.date||today(),'date')}
+ ${textField('Horário','time',t.time||'','time')}
+ ${selectField('Prioridade','priority',[{value:'Normal',label:'Normal'},{value:'Importante',label:'Importante'},{value:'Urgente',label:'Urgente'}],t.priority||'Normal')}
+ ${selectField('Recorrência','recurrence',[{value:'none',label:'Uma vez'},{value:'daily',label:'Todos os dias'},{value:'weekly',label:'Toda semana'}],t.recurrence||'none')}
+ ${textField('Começar recorrência','startDate',t.startDate||today(),'date')}
+ ${textField('Encerrar recorrência (opcional)','endDate',t.endDate||'','date')}
+ <div class="field"><label for="goalId">Vincular a uma meta</label><select id="goalId" name="goalId">${taskGoalOptions(t.goalId||'')}</select></div>
+ <div class="field"><label for="taskNotes">Observações</label><input id="taskNotes" name="notes" value="${esc(t.notes||'')}" placeholder="Detalhes opcionais"></div>
  </div>`;
 }
-
-function form(id,fields,button){
- return `<form class="form" id="${id}">
-  ${fields.join('')}
-  <div class="field full"><button type="submit">${button}</button></div>
- </form>`;
-}
-
-function empty(message){
- return `<div class="empty">${message}</div>`;
-}
-
-function item(title,desc,buttons=''){
- return `<div class="item">
-  <div class="itemmain"><strong>${title}</strong><small>${desc||''}</small></div>
-  <div class="row">${buttons}</div>
+function goalFormFields(g={}){
+ return `<div class="form-grid">
+ ${textField('Nome da meta *','title',g.title||'')}
+ ${selectField('Área','category',[{value:'',label:'Selecione'},...areaOptions()],g.category||'')}
+ ${selectField('Tipo de acompanhamento','tracking',[{value:'tasks',label:'Tarefas concluídas'},{value:'monthly',label:'Repetições no mês'},{value:'manual',label:'Percentual manual'}],g.tracking||'tasks')}
+ ${textField('Quantidade desejada','target',g.target??'','number','min="1"')}
+ ${textField('Prazo','dueDate',g.dueDate||'','date')}
+ <div class="field"><label for="goalNotes">Por que essa meta importa?</label><input id="goalNotes" name="notes" value="${esc(g.notes||'')}"></div>
  </div>`;
 }
-
-function pctbar(n,lemon=false){
- return `<div class="progress ${lemon?'lemon':''}">
-  <span style="width:${n}%"></span>
- </div>`;
+function renderNav(){
+ $('#nav').innerHTML=pages.map(p=>`<button type="button" data-go="${p.id}" class="${current===p.id?'active':''}" ${current===p.id?'aria-current="page"':''}><span class="nav-icon">${p.icon}</span><span>${esc(p.name)}</span></button>`).join('');
 }
-
-/* O progresso da meta é calculado pelas tarefas vinculadas. */
-function goalProgress(g){
- const tasks=data.tasks.filter(t=>t.goalId===g.id);
- return tasks.length
-  ?percent(tasks.filter(t=>t.done).length,tasks.length)
-  :Number(g.manual||0);
+function renderHead(){
+ const p=pages.find(x=>x.id===current)||pages[0];
+ $('#pageTitle').textContent=p.name;
+ $('#pageDescription').textContent=p.desc;
+ $('#todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
 }
-
-function taskFields(){
- return [
-  field('Nome da tarefa','title','text',{required:true}),
-  field('Área','category','select',{
-   options:pages.filter(p=>!['home','goals','library','wishlist','finance','screen','journal','tasks','habits'].includes(p[0]))
-   .map(p=>[p[0],p[2]])
-  }),
-  field('Prazo','date','date'),
-  field('Prioridade','priority','select',{
-   options:[['Normal','Normal'],['Alta','Alta'],['Baixa','Baixa']]
-  }),
-  field('Vincular à meta','goalId','select',{
-   options:[['','Sem meta'],...data.goals.map(g=>[g.id,g.title])]
-  })
- ];
+function safeImage(src){
+ const s=String(src||'');
+ return /^(https?:\/\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(s)?s:'';
 }
-
-function taskList(filter=()=>true){
- const arr=data.tasks.filter(filter);
-
- return arr.length
- ?arr.map(t=>item(
-   `<label><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}> ${esc(t.title)}</label>`,
-   `${esc((pages.find(p=>p[0]===t.category)||[])[2]||'Geral')} · ${brdate(t.date)} · ${esc(t.priority||'Normal')}`,
-   `<button class="del" data-del-task="${t.id}">Excluir</button>`
-  )).join('')
- :empty('Nenhuma tarefa por aqui ainda.');
+function imageInput(label='Imagem (opcional)',name='image'){
+ return `<div class="field"><label for="${esc(name)}">${esc(label)}</label><input type="file" name="${esc(name)}" id="${esc(name)}" accept="image/png,image/jpeg,image/webp"><span class="small muted">Use imagens leves; o navegador tem limite de armazenamento.</span></div>`;
 }
-
+function fileToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve('');return}
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){reject(new Error('Use PNG, JPG ou WebP.'));return}
+  if(file.size>900000){reject(new Error('A imagem deve ter até 900 KB.'));return}
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result||''));
+  reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));
+  reader.readAsDataURL(file);
+ });
+}
 function renderHome(){
- const done=data.tasks.filter(t=>t.done).length;
- const read=data.books.filter(b=>b.status==='Concluído').length;
-
+ const todays=tasksForDate(today());
+ const pending=todays.filter(t=>!isTaskDoneOnDate(t,today()));
+ const done=todays.length-pending.length;
+ const month=monthKey();
+ const income=data.income.filter(x=>String(x.date||'').startsWith(month)).reduce((s,x)=>s+num(x.amount),0);
+ const expenses=data.expenses.filter(x=>String(x.date||'').startsWith(month)).reduce((s,x)=>s+num(x.amount),0);
+ const reading=data.books.filter(b=>b.status==='Lendo');
+ const activeGoals=data.goals.filter(g=>goalProgress(g).value<100);
  return `<div class="grid">
- ${card(`<div class="stats">
-  <div class="stat"><small>Tarefas concluídas</small><strong>${done}/${data.tasks.length}</strong></div>
-  <div class="stat"><small>Metas</small><strong>${data.goals.length}</strong></div>
-  <div class="stat"><small>Livros concluídos</small><strong>${read}</strong></div>
- </div>`)}
- ${card(`<h3>Próximos passos</h3>${taskList(t=>!t.done)}
- <div class="row"><button data-go="tasks">Organizar tarefas</button>
- <button class="alt" data-go="goals">Ver metas</button></div>`)}
- ${card(`<h3>Seu ano, com intenção</h3>
- <p class="muted">Pequenos passos, registrados com carinho, também são progresso.</p>
- <div class="row">
- <button data-go="library">Registrar leitura</button>
- <button data-go="wishlist">Abrir wishlist</button>
- <button data-go="finance">Organizar finanças</button>
- </div>`)}
+  <div class="col-3">${card('Tarefas de hoje',`<div class="stat-number">${done}/${todays.length}</div><div class="stat-foot">concluídas hoje</div>${pctbar(percent(done,todays.length))}`,'stat')}</div>
+  <div class="col-3">${card('Metas ativas',`<div class="stat-number">${activeGoals.length}</div><div class="stat-foot">em andamento</div>`,'stat lemon')}</div>
+  <div class="col-3">${card('Leituras em andamento',`<div class="stat-number">${reading.length}</div><div class="stat-foot">livros na sua jornada</div>`,'stat')}</div>
+  <div class="col-3">${card('Saldo do mês',`<div class="stat-number" style="font-size:23px">${money(income-expenses)}</div><div class="stat-foot">receitas menos despesas</div>`,'stat lemon')}</div>
+  <div class="col-8">${card('✧ Suas prioridades de hoje',pending.length?pending.slice(0,8).map(t=>item(t.title,taskMeta(t),`<button class="btn btn-small" data-action="toggle-task" data-id="${esc(t.id)}">Concluir</button>`,{id:t.id})).join(''):`<div class="callout lemon">Você não tem tarefas pendentes para hoje. Aproveite o espaço ou planeje o próximo passo. 🌷</div>`+`<div class="form-actions"><button class="btn btn-primary" data-go="tasks">Abrir tarefas e calendário</button></div>`)}
+  <div class="col-4">${card('✦ Lembrete gentil',`<div class="callout">Não é necessário fazer tudo de uma vez. Escolha o que realmente importa e avance com leveza.</div><div class="divider"></div><button class="btn btn-primary" data-go="journal">Escrever no diário</button> <button class="btn" data-go="faith">Meu momento com Deus</button>`)}
+  <div class="col-6">${card('Metas em destaque',activeGoals.length?activeGoals.slice(0,4).map(g=>{const p=goalProgress(g);return `<div style="margin-bottom:13px"><div class="progress-label"><strong>${esc(g.title)}</strong><span>${p.value}%</span></div>${pctbar(p.value)}</div>`}).join(''):`<div class="empty">Suas metas aparecerão aqui.</div>`+`<button class="btn btn-primary" data-go="goals">Criar uma meta</button>`)}
+  <div class="col-6">${card('Atalhos para seu ano',`<div class="actions">
+   <button class="btn" data-go="health">♡ Saúde & corpo</button>
+   <button class="btn" data-go="finance">◇ Finanças</button>
+   <button class="btn" data-go="library">▤ Biblioteca</button>
+   <button class="btn" data-go="dreams">☾ Quadro dos sonhos</button>
+   <button class="btn" data-go="routine">☼ Rotina & família</button>
+   <button class="btn" data-go="wishlist">♡ Wishlist</button>
+  </div>`)}
  </div>`;
 }
-
+function renderTasks(){
+ const date=calendarDate;
+ const all=tasksForDate(date).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const pending=all.filter(t=>!isTaskDoneOnDate(t,date));
+ const completed=all.length-pending.length;
+ const d=new Date(`${date}T12:00:00`);
+ const first=new Date(d.getFullYear(),d.getMonth(),1,12);
+ const offset=(first.getDay()+6)%7;
+ const start=new Date(first);start.setDate(first.getDate()-offset);
+ const days=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ let cells=days.map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
+ for(let i=0;i<42;i++){
+  const dt=new Date(start);dt.setDate(start.getDate()+i);
+  const key=localDate(dt);
+  const has=tasksForDate(key).length>0;
+  cells+=`<button type="button" class="calendar-day ${dt.getMonth()!==d.getMonth()?'outside':''} ${key===today()?'today':''} ${key===date?'selected':''} ${has?'has-items':''}" data-date="${key}">${dt.getDate()}</button>`;
+ }
+ return `<div class="grid">
+  <div class="col-5">${form('taskForm',taskFields(), 'Adicionar tarefa','＋ Nova tarefa')}</div>
+  <div class="col-7">${card('Calendário',`<div class="row-between" style="align-items:center;margin-bottom:12px">
+   <button class="btn btn-small" data-action="calendar-prev">‹</button><strong style="text-transform:capitalize">${esc(monthName(date))}</strong><button class="btn btn-small" data-action="calendar-next">›</button>
+  </div><div class="calendar-grid">${cells}</div><div class="form-actions"><button class="btn" data-action="calendar-today">Ir para hoje</button><span class="small muted">Toque em um dia para ver suas tarefas.</span></div>`)}
+  <div class="col-12">${card(`Tarefas de ${brdate(date)}`,`<div class="progress-label"><span>${completed} concluídas</span><span>${pending.length} pendentes</span></div>${pctbar(percent(completed,all.length))}${all.length?all.map(t=>item(t.title,taskMeta(t),`${editButton('tasks',t.id)} ${delButton('tasks',t.id)}`,{id:t.id,done:isTaskDoneOnDate(t,date),checkbox:true,action:'toggle-task'})).join(''):empty('Nenhuma tarefa prevista para este dia.')}`)}
+ </div>`;
+}
 function renderGoals(){
  return `<div class="grid">
- ${card(`<h3>Nova meta</h3>
- ${form('goalForm',[
-  field('Nome da meta','title','text',{required:true}),
-  field('Área','area','select',{options:pages.filter(p=>!['home','goals','tasks','habits'].includes(p[0])).map(p=>[p[0],p[2]])}),
-  field('Prazo desejado','date','date'),
-  field('Por que isso importa?','why','textarea',{full:true})
- ],'Criar meta')}`)}
- ${card(`<h3>Suas metas</h3>
- ${data.goals.length?data.goals.map(g=>{
-  const n=goalProgress(g);
-  const linked=data.tasks.filter(t=>t.goalId===g.id).length;
-  return `<div class="item">
-   <div class="itemmain">
-    <strong>${esc(g.title)}</strong>
-    <small>${esc((pages.find(p=>p[0]===g.area)||[])[2]||'Geral')} · Prazo: ${brdate(g.date)}</small>
-    ${pctbar(n)}
-    <small><b>${n}% concluído</b> · ${linked?'progresso automático pelas tarefas vinculadas':'sem tarefas vinculadas; progresso manual'}</small>
-    <small>${esc(g.why||'')}</small>
-   </div>
-   <div class="row">
-    <button class="alt" data-goal-manual="${g.id}">Atualizar</button>
-    <button class="del" data-del-goal="${g.id}">Excluir</button>
-   </div>
-  </div>`;
- }).join(''):empty('Crie sua primeira meta acima.')}`)}
+  <div class="col-5">${form('goalForm',goalFormFields(),'Criar meta','Nova meta')}</div>
+  <div class="col-7">${card('Suas metas',data.goals.length?data.goals.map(g=>{
+   const p=goalProgress(g);
+   const linked=data.tasks.filter(t=>t.goalId===g.id);
+   const detail=g.tracking==='monthly'?`${monthlyTaskCount(g)} de ${num(g.target)||30} repetições neste mês`:p.linked?`${linked.filter(t=>t.done).length} de ${p.target} tarefas concluídas`:`${p.value}% registrado manualmente`;
+   return `<div class="item-row"><div class="item-main"><div class="row-between"><div class="item-title">${esc(g.title)}</div>${badge(p.value+'%',p.value===100?'green':'')}</div><div class="item-meta">${esc((pages.find(x=>x.id===g.category)||{}).name||'Meta pessoal')}${g.dueDate?' · Prazo: '+brdate(g.dueDate):''}</div>${pctbar(p.value)}<div class="small muted">${esc(detail)}</div>${g.notes?`<div class="item-meta">${esc(g.notes)}</div>`:''}</div><div class="actions">${editButton('goals',g.id)} ${delButton('goals',g.id)}</div></div>`;
+  }).join(''):empty('Crie uma meta e relacione tarefas a ela para acompanhar o progresso.')}</div>
+  <div class="col-12">${card('Como o progresso funciona',`<div class="callout">Vincule tarefas à meta ao criá-las. Para metas de repetição, escolha “Repetições no mês” e defina uma quantidade, como 20 treinos. Tarefas recorrentes registram a conclusão por dia, permitindo contar as sessões sem confundir uma data com outra.</div>`)}</div>
  </div>`;
 }
-
-function renderTasks(){
- return `<div class="grid">
- ${card(`<h3>Adicionar tarefa</h3>
- ${form('taskForm',taskFields(),'Salvar tarefa')}`)}
- ${card(`<h3>Lista de tarefas</h3>${taskList()}`)}
- </div>`;
-}
-
-/* BIBLIOTECA: a página atual e o percentual mudam ao salvar uma sessão. */
 function renderLibrary(){
+ const reading=data.books.filter(b=>b.status==='Lendo');
+ const finished=data.books.filter(b=>b.status==='Lido');
  return `<div class="grid">
- ${card(`<h3>Adicionar livro</h3>
- ${form('bookForm',[
-  field('Título','title','text',{required:true}),
-  field('Autor(a)','author'),
-  field('Total de páginas','total','number',{required:true,attrs:'min="1"'}),
-  field('Página atual','current','number',{attrs:'min="0" value="0"'}),
-  field('Formato','format','select',{options:[['Físico','Físico'],['Digital','Digital'],['Audiolivro','Audiolivro']]}),
-  field('Gênero','genre'),
-  field('Saga / coleção','saga'),
-  field('Nota de 0 a 5','rating','number',{attrs:'min="0" max="5" step="0.5"'}),
-  field('Resumo e impressões','summary','textarea',{full:true})
- ],'Adicionar à biblioteca')}`)}
-
- ${card(`<h3>Minha biblioteca</h3>
- ${data.books.length?data.books.map(b=>{
-  const n=percent(Number(b.current),Number(b.total));
-  const ss=data.sessions.filter(s=>s.bookId===b.id).sort((a,b)=>b.date.localeCompare(a.date));
-  return `<div class="item">
-   <div class="itemmain">
-    <strong>${esc(b.title)}</strong>
-    <small>${esc(b.author||'Autor não informado')} · ${esc(b.format||'Formato não informado')} · ${esc(b.genre||'Sem gênero')}</small>
-    ${pctbar(n,true)}
-    <small><b>${n}% lido</b> · página ${b.current} de ${b.total} · ${esc(b.status||'Não iniciado')}</small>
-    <details><summary>Histórico de leitura (${ss.length} sessões)</summary>
-    ${ss.length?ss.map(s=>`<p><b>${brdate(s.date)}</b> — páginas ${s.from}–${s.to}; ${Math.max(0,s.to-s.from)} página(s) lidas${s.minutes?' · '+s.minutes+' min':''}${s.notes?' · '+esc(s.notes):''}</p>`).join(''):'<p>Nenhuma sessão registrada.</p>'}
-    </details>
-    <details><summary>Resumo / impressões</summary><p>${esc(b.summary||'Sem resumo ainda.')}</p></details>
+  <div class="col-5">${form('bookForm',`<div class="form-grid">
+   ${textField('Título do livro *','title')}
+   ${textField('Autora ou autor','author')}
+   ${textField('Gênero','genre')}
+   ${textField('Série ou coleção','series')}
+   ${selectField('Formato','format',[{value:'Físico',label:'Físico'},{value:'Digital',label:'Digital'},{value:'Audiolivro',label:'Audiolivro'}],'Digital')}
+   ${selectField('Status','status',[{value:'Quero ler',label:'Quero ler'},{value:'Lendo',label:'Lendo'},{value:'Lido',label:'Lido'},{value:'Pausado',label:'Pausado'}],'Quero ler')}
+   ${textField('Total de páginas','totalPages','','number','min="1"')}
+   ${textField('Página atual','currentPage','0','number','min="0"')}
+   ${textField('Nota (0 a 5)','rating','','number','min="0" max="5" step=".5"')}
+   <div class="full">${imageInput('Capa do livro','cover')}</div>
+   <div class="field full"><label for="bookSummary">Resumo e impressões</label><textarea name="summary" id="bookSummary" placeholder="Do que trata? Como você se sentiu lendo?"></textarea></div>
+   <div class="field full"><label for="bookQuotes">Citações favoritas</label><textarea name="quotes" id="bookQuotes"></textarea></div>
+   <div class="field full"><label for="bookCharacters">Personagens favoritos</label><input name="characters" id="bookCharacters"></div>
+   <div class="field full"><label for="bookThemes">Temas e trilha sonora</label><input name="themes" id="bookThemes" placeholder="Temas, músicas ou atmosfera"></div>
+  </div>`,'Adicionar livro','Adicionar à biblioteca')}</div>
+  <div class="col-7">${card('Minha jornada de leitura',`<div class="grid">
+   <div class="col-4"><div class="stat"><div class="stat-label">Na biblioteca</div><div class="stat-number">${data.books.length}</div></div></div>
+   <div class="col-4"><div class="stat"><div class="stat-label">Lendo agora</div><div class="stat-number">${reading.length}</div></div></div>
+   <div class="col-4"><div class="stat"><div class="stat-label">Finalizados</div><div class="stat-number">${finished.length}</div></div></div>
+  </div><div class="divider"></div><div class="actions"><button class="btn" data-filter-books="all">Todos</button><button class="btn" data-filter-books="Lendo">Lendo</button><button class="btn" data-filter-books="Lido">Lidos</button><button class="btn" data-filter-books="Quero ler">Quero ler</button></div><div id="bookList" class="stack" style="margin-top:12px">${bookCards(data.books)}</div>`)}
+  <div class="col-12">${card('Histórico de sessões',data.sessions.length?data.sessions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,30).map(s=>{
+   const b=data.books.find(x=>x.id===s.bookId);
+   return item(b?b.title:'Livro removido',`${brdate(s.date)} · ${s.startPage!=null?'p. '+s.startPage+'–':''}${s.endPage!=null?'p. '+s.endPage:''} · ${num(s.pagesRead)} página(s)${s.notes?' · '+esc(s.notes):''}`,delButton('sessions',s.id));
+  }).join(''):empty('As sessões de leitura registradas aparecerão aqui.') )}
+ </div>`;
+}
+function bookCards(books){
+ if(!books.length)return empty('Sua biblioteca está esperando o primeiro livro.');
+ return books.map(b=>{
+  const total=Math.max(0,num(b.totalPages)),currentPage=Math.min(total||Infinity,Math.max(0,num(b.currentPage)));
+  const p=total?percent(currentPage,total):(b.status==='Lido'?100:0);
+  const cover=safeImage(b.cover);
+  return `<div class="card" style="box-shadow:none">
+   <div class="media-row">${cover?`<img class="cover" src="${cover}" alt="Capa de ${esc(b.title)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:25px">▤</div>`}
+    <div class="media-content"><div class="row-between"><strong>${esc(b.title)}</strong>${badge(b.status||'Quero ler',b.status==='Lido'?'green':'')}</div>
+    <div class="item-meta">${esc(b.author||'Autoria não informada')} · ${esc(b.genre||'Sem gênero')} · ${esc(b.format||'')}</div>
+    <div class="progress-label" style="margin-top:9px"><span>${total?`${currentPage} de ${total} páginas`:'Total de páginas não informado'}</span><span>${p}%</span></div>${pctbar(p)}
+    <div class="actions"><button class="btn btn-small btn-primary" data-action="reading-session" data-id="${esc(b.id)}">＋ Registrar leitura</button><button class="btn btn-small" data-action="edit-book-page" data-id="${esc(b.id)}">Atualizar página</button><button class="btn btn-small" data-action="book-details" data-id="${esc(b.id)}">Detalhes</button>${delButton('books',b.id)}</div>
+    </div>
    </div>
-   <button class="del" data-del-book="${b.id}">Excluir</button>
-  </div>
-  <div class="card" style="margin-top:8px">
-   <h4>Registrar sessão de leitura</h4>
-   ${form('session-'+b.id,[
-    field('Página inicial','from','number',{required:true,attrs:`min="0" value="${Number(b.current||0)+1}"`}),
-    field('Página final alcançada','to','number',{required:true,attrs:`min="0" value="${Number(b.current||0)+1}"`}),
-    field('Data da leitura','date','date',{required:true,attrs:`value="${today()}"`}),
-    field('Minutos lidos','minutes','number',{attrs:'min="0" value="0"'}),
-    field('Anotações da sessão','notes','text')
-   ],'Salvar sessão')}
+   ${b.summary?`<div class="item-meta" style="margin-top:10px">${esc(b.summary.slice(0,220))}${b.summary.length>220?'…':''}</div>`:''}
+   <div id="book-extra-${esc(b.id)}"></div>
   </div>`;
- }).join(''):empty('Adicione um livro para acompanhar sua leitura.')}`)}
-
- ${card(`<h3>Ajustar página atual</h3>
- ${data.books.length?form('pageForm',[
-  field('Livro','bookId','select',{options:data.books.map(b=>[b.id,b.title])}),
-  field('Página atual','current','number',{required:true,attrs:'min="0"'})
- ],'Atualizar progresso'):empty('Adicione um livro primeiro.')}`)}
- </div>
- <div class="note" style="margin-top:12px">
- <b>Como funciona:</b> o percentual é calculado automaticamente pela página atual dividida pelo total de páginas. Ao salvar uma sessão, a página final atualiza a página atual, o percentual e o histórico com a data da leitura.
- </div>`;
+ }).join('');
 }
-
 function renderWishlist(){
+ const list=data.wishlist;
+ const total=list.reduce((s,x)=>s+num(x.price),0);
+ const saved=list.reduce((s,x)=>s+num(x.saved),0);
  return `<div class="grid">
- ${card(`<h3>Adicionar desejo, compra ou experiência</h3>
- ${form('wishForm',[
-  field('Nome','title','text',{required:true}),
-  field('Categoria','category','select',{options:[['Produto','Produto'],['Compra','Compra'],['Experiência','Experiência'],['Viagem','Viagem'],['Sonho','Sonho'],['Outro','Outro']]}),
-  field('Preço estimado (R$)','price','number',{attrs:'min="0" step="0.01"'}),
-  field('Valor já guardado (R$)','saved','number',{attrs:'min="0" step="0.01"'}),
-  field('Prioridade','priority','select',{options:[['Média','Média'],['Alta','Alta'],['Baixa','Baixa']]}),
-  field('Data desejada','date','date'),
-  field('Link do produto','url','url'),
-  field('Status','status','select',{options:[['Desejado','Desejado'],['Planejado','Planejado'],['Guardando dinheiro','Guardando dinheiro'],['Comprado','Comprado'],['Realizado','Realizado']]}),
-  field('Observações','notes','textarea',{full:true})
- ],'Salvar na wishlist')}`)}
- ${card(`<h3>Minha wishlist</h3>
- ${data.wishlist.length?data.wishlist.map(w=>item(
-  esc(w.title),
-  `${esc(w.category)} · ${esc(w.status)} · Prioridade ${esc(w.priority)} · Estimativa ${money(w.price)} · Guardado ${money(w.saved)}${w.date?' · '+brdate(w.date):''}${w.notes?' · '+esc(w.notes):''}${w.url?' · <a href="'+esc(w.url)+'" target="_blank" rel="noopener">Abrir link</a>':''}`,
-  `<button class="alt" data-wish-status="${w.id}">Mudar status</button><button class="del" data-del-wish="${w.id}">Excluir</button>`
- )).join(''):empty('Seus sonhos e compras planejadas aparecerão aqui.')}`)}
+  <div class="col-5">${form('wishForm',`<div class="form-grid">
+   ${textField('Nome do desejo *','title')}
+   ${selectField('Categoria','category',[{value:'Pessoal',label:'Pessoal'},{value:'Casa',label:'Casa'},{value:'Beleza',label:'Beleza'},{value:'Saúde',label:'Saúde'},{value:'Estudos',label:'Estudos'},{value:'Família',label:'Família'},{value:'Lazer',label:'Lazer'},{value:'Outros',label:'Outros'}],'Pessoal')}
+   ${textField('Preço estimado (R$)','price','','number','min="0" step=".01"')}
+   ${textField('Valor já guardado (R$)','saved','0','number','min="0" step=".01"')}
+   ${selectField('Prioridade','priority',[{value:'Alta',label:'Alta'},{value:'Média',label:'Média'},{value:'Baixa',label:'Baixa'}],'Média')}
+   ${selectField('Status','status',[{value:'Desejo',label:'Desejo'},{value:'Planejando',label:'Planejando compra'},{value:'Comprado',label:'Comprado'},{value:'Desisti',label:'Desisti'}],'Desejo')}
+   <div class="full">${textField('Link do produto','url','','url','placeholder="https://"')}</div>
+   <div class="full">${imageInput('Imagem do desejo','image')}</div>
+   <div class="field full"><label for="wishNotes">Observações</label><textarea name="notes" id="wishNotes"></textarea></div>
+  </div>`,'Adicionar à wishlist','Novo desejo')}</div>
+  <div class="col-7">${card('Resumo da wishlist',`<div class="grid">
+   <div class="col-4"><div class="stat"><div class="stat-label">Itens</div><div class="stat-number">${list.length}</div></div></div>
+   <div class="col-4"><div class="stat lemon"><div class="stat-label">Valor estimado</div><div class="stat-number" style="font-size:20px">${money(total)}</div></div></div>
+   <div class="col-4"><div class="stat"><div class="stat-label">Já guardado</div><div class="stat-number" style="font-size:20px">${money(saved)}</div></div></div>
+  </div><div class="divider"></div><div class="image-grid">${list.length?list.map(w=>{
+   const im=safeImage(w.image);
+   return `<div class="image-tile">${im?`<img src="${im}" alt="${esc(w.title)}">`:`<div style="height:135px;display:grid;place-items:center;background:var(--lav-light);font-size:30px">♡</div>`}
+    <div class="tile-body"><strong>${esc(w.title)}</strong><div class="item-meta">${money(w.price)} · ${esc(w.priority||'')}</div><div style="margin:7px 0">${badge(w.status||'Desejo',w.status==='Comprado'?'green':'')}</div>
+    <div class="actions">${w.url?`<a class="btn btn-small" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">Ver link ↗</a>`:''}<button class="btn btn-small" data-action="wish-status" data-id="${esc(w.id)}">Mudar status</button>${delButton('wishlist',w.id)}</div></div></div>`;
+  }).join(''):empty('Adicione seus desejos e planeje cada compra com calma.')}</div>`)}
  </div>`;
 }
-
 function renderFinance(){
- const inc=data.income.reduce((s,x)=>s+Number(x.amount||0),0);
- const out=data.expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+ const m=monthKey();
+ const inc=data.income.filter(x=>String(x.date||'').startsWith(m));
+ const exp=data.expenses.filter(x=>String(x.date||'').startsWith(m));
+ const totalIn=inc.reduce((s,x)=>s+num(x.amount),0),totalOut=exp.reduce((s,x)=>s+num(x.amount),0);
+ const formIncome=form('incomeForm',`<div class="form-grid">${textField('Descrição *','title')}${textField('Valor (R$) *','amount','','number','min=".01" step=".01"')}${textField('Data','date',today(),'date')}${textField('Categoria','category','','text')}</div>`,'Registrar receita','Nova receita');
+ const formExpense=form('expenseForm',`<div class="form-grid">${textField('Descrição *','title')}${textField('Valor (R$) *','amount','','number','min=".01" step=".01"')}${textField('Data','date',today(),'date')}${selectField('Categoria','category',[{value:'Moradia',label:'Moradia'},{value:'Alimentação',label:'Alimentação'},{value:'Transporte',label:'Transporte'},{value:'Saúde',label:'Saúde'},{value:'Educação',label:'Educação'},{value:'Beleza',label:'Beleza'},{value:'Lazer',label:'Lazer'},{value:'Família',label:'Família'},{value:'Contas',label:'Contas'},{value:'Outros',label:'Outros'}],'Alimentação')}</div>`,'Registrar despesa','Nova despesa');
  return `<div class="grid">
- ${card(`<div class="stats">
- <div class="stat"><small>Entradas</small><strong>${money(inc)}</strong></div>
- <div class="stat"><small>Despesas</small><strong>${money(out)}</strong></div>
- <div class="stat"><small>Saldo</small><strong>${money(inc-out)}</strong></div>
- </div>`)}
- ${card(`<h3>Registrar entrada</h3>
- ${form('incomeForm',[
-  field('Descrição','title','text',{required:true}),
-  field('Valor (R$)','amount','number',{required:true,attrs:'min="0" step="0.01"'}),
-  field('Data','date','date',{attrs:`value="${today()}"`})
- ],'Adicionar entrada')}
- ${data.income.map(x=>item(esc(x.title),`${brdate(x.date)} · ${money(x.amount)}`,`<button class="del" data-del-income="${x.id}">Excluir</button>`)).join('')}`)}
- ${card(`<h3>Registrar despesa</h3>
- ${form('expenseForm',[
-  field('Descrição','title','text',{required:true}),
-  field('Categoria','category','select',{options:[['Casa','Casa'],['Alimentação','Alimentação'],['Transporte','Transporte'],['Saúde','Saúde'],['Beleza','Beleza'],['Lazer','Lazer'],['Contas','Contas'],['Outros','Outros']]}),
-  field('Valor (R$)','amount','number',{required:true,attrs:'min="0" step="0.01"'}),
-  field('Data','date','date',{attrs:`value="${today()}"`})
- ],'Adicionar despesa')}
- ${data.expenses.map(x=>item(esc(x.title),`${esc(x.category)} · ${brdate(x.date)} · ${money(x.amount)}`,`<button class="del" data-del-expense="${x.id}">Excluir</button>`)).join('')}`)}
+  <div class="col-4">${card('Receitas do mês',`<div class="stat-number">${money(totalIn)}</div><div class="stat-foot">${inc.length} registro(s)</div>`)}</div>
+  <div class="col-4">${card('Despesas do mês',`<div class="stat-number">${money(totalOut)}</div><div class="stat-foot">${exp.length} registro(s)</div>`,'stat lemon')}</div>
+  <div class="col-4">${card('Saldo mensal',`<div class="stat-number">${money(totalIn-totalOut)}</div><div class="stat-foot">Receitas menos despesas</div>`)}</div>
+  <div class="col-6">${formIncome}</div><div class="col-6">${formExpense}</div>
+  <div class="col-12">${card('Movimentações recentes',`<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th></th></tr></thead><tbody>${[...inc.map(x=>({...x,type:'Receita'})),...exp.map(x=>({...x,type:'Despesa'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,60).map(x=>`<tr><td>${badge(x.type,x.type==='Receita'?'green':'red')}</td><td>${esc(x.title)}</td><td>${esc(x.category||'—')}</td><td>${brdate(x.date)}</td><td>${money(x.amount)}</td><td>${delButton(x.type==='Receita'?'income':'expenses',x.id)}</td></tr>`).join('')||`<tr><td colspan="6">${empty('Ainda não há movimentações neste mês.')}</td></tr>`}</tbody></table></div>`)}
  </div>`;
 }
-
 function renderHabits(){
  return `<div class="grid">
- ${card(`<h3>Novo hábito</h3>
- ${form('habitForm',[
-  field('Hábito','title','text',{required:true}),
-  field('Área','area','select',{options:pages.map(p=>[p[0],p[2]])})
- ],'Criar hábito')}`)}
- ${card(`<h3>Hábitos de hoje · ${brdate(today())}</h3>
- ${data.habits.length?data.habits.map(h=>item(
-  `<label><input type="checkbox" data-habit="${h.id}" ${h.days&&h.days[today()]?'checked':''}> ${esc(h.title)}</label>`,
-  esc((pages.find(p=>p[0]===h.area)||[])[2]||'Geral'),
-  `<button class="del" data-del-habit="${h.id}">Excluir</button>`
- )).join(''):empty('Cadastre hábitos que deseja acompanhar.')}`)}
+  <div class="col-5">${form('habitForm',`<div class="form-grid">${textField('Nome do hábito *','title')}${selectField('Frequência','frequency',[{value:'daily',label:'Diária'},{value:'weekly',label:'Semanal'}],'daily')}${selectField('Área','category',[{value:'Saúde',label:'Saúde'},{value:'Fé',label:'Fé'},{value:'Estudos',label:'Estudos'},{value:'Autocuidado',label:'Autocuidado'},{value:'Casa',label:'Casa'},{value:'Outro',label:'Outro'}],'Saúde')}</div>`,'Criar hábito','Novo hábito')}</div>
+  <div class="col-7">${card('Check-in de hoje',data.habits.length?data.habits.map(h=>{
+   const done=Array.isArray(h.history)&&h.history.includes(today());
+   const streak=(h.history||[]).filter(d=>d.startsWith(monthKey())).length;
+   return item(h.title,`${esc(h.category||'Hábito')} · ${streak} dia(s) registrado(s) neste mês`,`${badge(done?'Feito hoje':'Pendente',done?'green':'')}`,{id:h.id,done,checkbox:true,action:'toggle-habit'});
+  }).join(''):empty('Crie hábitos pequenos e realistas para começar.') )}</div>
+  <div class="col-12">${card('Histórico do mês',`<div class="small muted">Os check-ins são salvos por data. Marcar hoje não apaga os registros dos dias anteriores.</div><div class="divider"></div>${data.habits.map(h=>`<div style="margin-bottom:13px"><div class="progress-label"><strong>${esc(h.title)}</strong><span>${(h.history||[]).filter(d=>d.startsWith(monthKey())).length} registro(s)</span></div>${pctbar(percent((h.history||[]).filter(d=>d.startsWith(monthKey())).length,new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()))}</div>`).join('')||empty()}`)}
  </div>`;
 }
-
 function renderJournal(){
+ const notes=data.notes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  return `<div class="grid">
- ${card(`<h3>Registrar memória ou reflexão</h3>
- ${form('noteForm',[
-  field('Título','title','text',{required:true}),
-  field('Data','date','date',{attrs:`value="${today()}"`}),
-  field('Tipo','type','select',{options:[['Diário','Diário'],['Gratidão','Gratidão'],['Devocional','Devocional'],['Revisão mensal','Revisão mensal'],['Ideia','Ideia'],['Outro','Outro']]}),
-  field('Registro','body','textarea',{full:true,required:true})
- ],'Salvar registro')}`)}
- ${card(`<h3>Seus registros</h3>
- ${data.notes.length?data.notes.slice().reverse().map(n=>item(
-  esc(n.title),`${esc(n.type)} · ${brdate(n.date)}<br>${esc(n.body)}`,
-  `<button class="del" data-del-note="${n.id}">Excluir</button>`
- )).join(''):empty('Seus registros aparecerão aqui.')}`)}
+  <div class="col-5">${form('noteForm',`<div class="form-grid">
+   ${textField('Título','title')}
+   ${textField('Data','date',today(),'date')}
+   ${selectField('Caderno','category',[{value:'Diário',label:'Diário'},{value:'Gratidão',label:'Gratidão'},{value:'Carta para mim',label:'Carta para mim'},{value:'Reflexão',label:'Reflexão'},{value:'Ideias',label:'Ideias'},{value:'Memórias da família',label:'Memórias da família'},{value:'Devocional',label:'Devocional'},{value:'Outro',label:'Outro'}],'Diário')}
+   <div class="field full"><label for="noteContent">Seu registro *</label><textarea name="content" id="noteContent" required placeholder="Escreva livremente..."></textarea></div>
+   <div class="field full"><label for="noteGratitude">Pelo que sou grata hoje?</label><textarea name="gratitude" id="noteGratitude"></textarea></div>
+  </div>`,'Guardar registro','Novo registro')}</div>
+  <div class="col-7">${card('Seus registros',notes.length?notes.map(n=>`<div class="item-row"><div class="item-main"><div class="row-between"><strong>${esc(n.title||n.category||'Registro')}</strong>${badge(n.category||'Diário')}</div><div class="item-meta">${brdate(n.date)}</div><p>${esc(n.content||'').replace(/\n/g,'<br>')}</p>${n.gratitude?`<div class="callout lemon">Gratidão: ${esc(n.gratitude)}</div>`:''}</div><div class="actions">${editButton('notes',n.id)} ${delButton('notes',n.id)}</div></div>`).join(''):empty('Este espaço é seu. Escreva sem se preocupar com perfeição.') )}</div>
  </div>`;
 }
-
 function renderWatch(){
  return `<div class="grid">
- ${card(`<h3>Adicionar filme ou série</h3>
- ${form('watchForm',[
-  field('Título','title','text',{required:true}),
-  field('Tipo','kind','select',{options:[['Filme','Filme'],['Série','Série'],['Documentário','Documentário'],['Anime','Anime']]}),
-  field('Status','status','select',{options:[['Quero assistir','Quero assistir'],['Assistindo','Assistindo'],['Concluído','Concluído'],['Abandonado','Abandonado']]}),
-  field('Nota (0–5)','rating','number',{attrs:'min="0" max="5" step="0.5"'}),
-  field('Observações','notes')
- ],'Adicionar à lista')}`)}
- ${card(`<h3>Minha lista</h3>
- ${data.watch.length?data.watch.map(w=>item(
-  esc(w.title),`${esc(w.kind)} · ${esc(w.status)}${w.rating?' · Nota '+esc(w.rating):''}${w.notes?' · '+esc(w.notes):''}`,
-  `<button class="alt" data-watch-status="${w.id}">Mudar status</button><button class="del" data-del-watch="${w.id}">Excluir</button>`
- )).join(''):empty('Adicione títulos que deseja assistir.')}`)}
+  <div class="col-5">${form('watchForm',`<div class="form-grid">
+   ${textField('Título *','title')}
+   ${textField('Plataforma','platform')}
+   ${selectField('Tipo','kind',[{value:'Filme',label:'Filme'},{value:'Série',label:'Série'},{value:'Documentário',label:'Documentário'}],'Filme')}
+   ${selectField('Status','status',[{value:'Quero assistir',label:'Quero assistir'},{value:'Assistindo',label:'Assistindo'},{value:'Concluído',label:'Concluído'},{value:'Pausado',label:'Pausado'}],'Quero assistir')}
+   ${textField('Temporada','season','','number','min="1"')}
+   ${textField('Episódio atual','episode','','number','min="0"')}
+   ${textField('Nota (0 a 5)','rating','','number','min="0" max="5" step=".5"')}
+   <div class="field full"><label for="watchNotes">Opinião / observações</label><textarea id="watchNotes" name="notes"></textarea></div>
+   <div class="full">${imageInput('Pôster (opcional)','image')}</div>
+  </div>`,'Adicionar à lista','Novo filme ou série')}</div>
+  <div class="col-7">${card('Minha lista',data.watch.length?data.watch.map(w=>{
+   const im=safeImage(w.image);
+   return `<div class="item-row">${im?`<img class="cover" src="${im}" alt="Pôster de ${esc(w.title)}">`:`<div class="cover" style="display:grid;place-items:center;font-size:25px">▷</div>`}<div class="item-main"><div class="item-title">${esc(w.title)}</div><div class="item-meta">${esc(w.kind||'Filme')} · ${esc(w.platform||'Plataforma não informada')}</div><div style="margin:6px 0">${badge(w.status||'Quero assistir',w.status==='Concluído'?'green':'')}</div>${w.kind==='Série'&&w.episode?`<div class="small muted">Temporada ${esc(w.season||'—')} · Episódio ${esc(w.episode)}</div>`:''}${w.notes?`<div class="item-meta">${esc(w.notes)}</div>`:''}<div class="actions" style="margin-top:8px"><button class="btn btn-small" data-action="watch-status" data-id="${esc(w.id)}">Mudar status</button>${editButton('watch',w.id)} ${delButton('watch',w.id)}</div></div></div>`;
+  }).join(''):empty('Adicione filmes e séries para acompanhar seu progresso.') )}</div>
  </div>`;
 }
-
-function renderArea(key){
- const p=pages.find(x=>x[0]===key);
+function renderHealth(){
  return `<div class="grid">
- ${card(`<div class="note"><h3>${p[2]}</h3>Use esta área para organizar seus planos e acompanhar o que importa para você.</div>
- <h3>Tarefas desta área</h3>${taskList(t=>t.category===key)}
- <div class="row"><button data-go="tasks">Criar tarefa</button><button class="alt" data-go="journal">Fazer registro</button></div>`)}
- ${card(`<h3>Atalhos</h3><div class="row">
- <button data-go="goals">Metas</button><button data-go="habits">Hábitos</button>
- <button data-go="wishlist">Wishlist</button><button data-go="finance">Finanças</button>
- </div>`)}
+  <div class="col-5">${form('healthForm',`<div class="form-grid">
+   ${textField('Data','date',today(),'date')}
+   ${textField('Peso (kg)','weight','','number','min="0" step=".1"')}
+   ${textField('Cintura (cm)','waist','','number','min="0" step=".1"')}
+   ${textField('Quadril (cm)','hip','','number','min="0" step=".1"')}
+   ${textField('Treinos na semana','workouts','','number','min="0"')}
+   ${textField('Sono (horas)','sleep','','number','min="0" step=".5"')}
+   ${textField('Água (litros)','water','','number','min="0" step=".1"')}
+   <div class="field full"><label for="healthNotes">Energia, medidas, observações</label><textarea name="notes" id="healthNotes"></textarea></div>
+  </div>`,'Salvar acompanhamento','Novo registro de saúde')}</div>
+  <div class="col-7">${card('Seu acompanhamento',data.healthLogs.length?data.healthLogs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(h=>item(brdate(h.date),`${h.weight?esc(h.weight)+' kg · ':''}${h.waist?esc(h.waist)+' cm de cintura · ':''}${h.workouts?esc(h.workouts)+' treino(s) · ':''}${h.sleep?esc(h.sleep)+' h de sono · ':''}${esc(h.notes||'')}`,`${editButton('healthLogs',h.id)} ${delButton('healthLogs',h.id)}`)).join(''):empty('Registre suas medidas e hábitos para observar sua evolução ao longo do tempo.') )}</div>
+  <div class="col-12">${card('Cuidados com o corpo',`<div class="callout lemon">Priorize constância, descanso, alimentação suficiente e treino seguro. As medidas são registros pessoais, não uma avaliação médica.</div><div class="actions" style="margin-top:12px"><button class="btn" data-go="habits">Registrar hábitos</button><button class="btn" data-go="goals">Definir meta de saúde</button><button class="btn" data-go="beauty">Rotina de autocuidado</button></div>`)}
  </div>`;
 }
-
+function renderDreams(){
+ return `<div class="grid">
+  <div class="col-5">${form('dreamForm',`<div class="form-grid">
+   ${textField('Título do sonho *','title')}
+   ${selectField('Área','category',[{value:'Família',label:'Família'},{value:'Estudos & carreira',label:'Estudos & carreira'},{value:'Saúde & bem-estar',label:'Saúde & bem-estar'},{value:'Finanças',label:'Finanças'},{value:'Casa',label:'Casa'},{value:'Viagens',label:'Viagens'},{value:'Fé',label:'Fé'},{value:'Beleza',label:'Beleza'},{value:'Sonhos pessoais',label:'Sonhos pessoais'}],'Sonhos pessoais')}
+   ${textField('Frase inspiradora','phrase')}
+   ${textField('Link de imagem','url','','url','placeholder="https://"')}
+   <div class="full">${imageInput('Imagem do sonho','image')}</div>
+   <div class="field full"><label for="dreamNotes">O que posso fazer para me aproximar?</label><textarea name="notes" id="dreamNotes"></textarea></div>
+  </div>`,'Adicionar ao painel','Novo sonho')}</div>
+  <div class="col-7">${card('Meu quadro dos sonhos',data.dreamItems.length?`<div class="image-grid">${data.dreamItems.map(d=>{
+   const im=safeImage(d.image)||(/^https?:\/\//i.test(d.url||'')?esc(d.url):'');
+   return `<div class="image-tile">${im?`<img src="${im}" alt="${esc(d.title)}">`:`<div style="height:135px;display:grid;place-items:center;background:var(--lemon-light);font-size:28px">✧</div>`}<div class="tile-body"><strong>${esc(d.title)}</strong><div class="item-meta">${esc(d.category||'Sonho')}</div>${d.phrase?`<p>${esc(d.phrase)}</p>`:''}${d.notes?`<p class="small muted">${esc(d.notes)}</p>`:''}<div class="actions">${delButton('dreamItems',d.id)}</div></div></div>`;
+  }).join('')}</div>`:empty('Adicione imagens e frases que representem a vida que você deseja construir.'))}
+  <div class="col-12">${card('Intenção do ano',`<div class="callout">Sonhe, planeje, visualize e faça acontecer. Dê a cada sonho uma ação pequena e possível para esta semana.</div><div class="actions" style="margin-top:12px"><button class="btn" data-go="goals">Transformar sonho em meta</button><button class="btn" data-go="journal">Registrar no diário</button></div>`)}
+ </div>`;
+}
+function renderBeauty(){
+ return `<div class="grid">
+  <div class="col-5">${form('beautyForm',`<div class="form-grid">
+   ${textField('Cuidado ou rotina *','title')}
+   ${selectField('Categoria','category',[{value:'Skincare',label:'Skincare'},{value:'Cabelo',label:'Cabelo'},{value:'Unhas',label:'Unhas'},{value:'Depilação',label:'Depilação'},{value:'Autocuidado',label:'Autocuidado'},{value:'Outro',label:'Outro'}],'Skincare')}
+   ${selectField('Frequência','frequency',[{value:'Diário',label:'Diário'},{value:'Semanal',label:'Semanal'},{value:'Quinzenal',label:'Quinzenal'},{value:'Mensal',label:'Mensal'}],'Diário')}
+   ${textField('Próxima data','nextDate',today(),'date')}
+   <div class="field full"><label for="beautyNotes">Produtos e observações</label><textarea name="notes" id="beautyNotes"></textarea></div>
+  </div>`,'Adicionar cuidado','Nova rotina')}</div>
+  <div class="col-7">${card('Minha rotina de autocuidado',data.beauty.length?data.beauty.slice().sort((a,b)=>(a.nextDate||'').localeCompare(b.nextDate||'')).map(b=>item(b.title,`${esc(b.category||'Autocuidado')} · ${esc(b.frequency||'')} · Próxima data: ${brdate(b.nextDate)}${b.notes?' · '+esc(b.notes):''}`,`${editButton('beauty',b.id)} ${delButton('beauty',b.id)}`)).join(''):empty('Monte uma rotina realista para pele, cabelo, unhas e outros cuidados.') )}</div>
+ </div>`;
+}
+function renderHouse(){
+ return `<div class="grid">
+  <div class="col-5">${form('houseForm',`<div class="form-grid">
+   ${textField('Tarefa da casa *','title')}
+   ${selectField('Categoria','category',[{value:'Limpeza',label:'Limpeza'},{value:'Lavanderia',label:'Lavanderia'},{value:'Organização',label:'Organização'},{value:'Compras',label:'Compras'},{value:'Manutenção',label:'Manutenção'},{value:'Outro',label:'Outro'}],'Limpeza')}
+   ${selectField('Frequência','frequency',[{value:'Única',label:'Única'},{value:'Diária',label:'Diária'},{value:'Semanal',label:'Semanal'},{value:'Mensal',label:'Mensal'}],'Semanal')}
+   ${textField('Data','date',today(),'date')}
+  </div>`,'Adicionar tarefa','Organizar a casa')}</div>
+  <div class="col-7">${card('Rotina da casa',data.houseTasks.length?data.houseTasks.map(h=>item(h.title,`${esc(h.category||'Casa')} · ${esc(h.frequency||'')} · ${brdate(h.date)}`,`${badge(h.done?'Feita':'Pendente',h.done?'green':'')}`,{id:h.id,done:h.done,checkbox:true,action:'toggle-house'})).join(''):empty('Cadastre as tarefas do lar que deseja acompanhar.') )}</div>
+  <div class="col-12">${form('groceryForm',`<div class="form-grid">
+   ${textField('Item da lista *','title')}
+   ${textField('Quantidade','quantity','','text','placeholder="Ex.: 2 pacotes, 1 kg"')}
+   ${textField('Categoria','category','','text','placeholder="Hortifruti, limpeza..."')}
+  </div>`,'Adicionar à lista','Lista de compras')}
+  ${card('Lista de compras',data.groceries.length?data.groceries.map(g=>item(g.title,`${esc(g.quantity||'Quantidade não informada')}${g.category?' · '+esc(g.category):''}`,`${delButton('groceries',g.id)}`,{id:g.id,done:g.done,checkbox:true,action:'toggle-grocery'})).join(''):empty('Adicione itens e quantidades para sua próxima compra.'))}</div>
+ </div>`;
+}
+function renderCareer(){
+ return `<div class="grid">
+  <div class="col-5">${form('courseForm',`<div class="form-grid">
+   ${textField('Curso, disciplina ou projeto *','title')}
+   ${selectField('Tipo','kind',[{value:'Faculdade',label:'Faculdade'},{value:'Curso complementar',label:'Curso complementar'},{value:'Idioma',label:'Idioma'},{value:'Projeto',label:'Projeto'},{value:'Carreira',label:'Carreira'}],'Faculdade')}
+   ${textField('Instituição','institution')}
+   ${textField('Prazo','dueDate','','date')}
+   ${selectField('Status','status',[{value:'Planejado',label:'Planejado'},{value:'Em andamento',label:'Em andamento'},{value:'Concluído',label:'Concluído'}],'Planejado')}
+   <div class="field full"><label for="courseNotes">Anotações e próximos passos</label><textarea name="notes" id="courseNotes"></textarea></div>
+  </div>`,'Adicionar registro','Faculdade & carreira')}</div>
+  <div class="col-7">${card('Meus estudos e projetos',data.courses.length?data.courses.map(c=>item(c.title,`${esc(c.kind||'Estudo')} · ${esc(c.institution||'Instituição não informada')}${c.dueDate?' · Prazo '+brdate(c.dueDate):''}${c.notes?' · '+esc(c.notes):''}`,`${badge(c.status||'Planejado',c.status==='Concluído'?'green':'')} ${delButton('courses',c.id)}`)).join(''):empty('Registre disciplinas, cursos complementares, idiomas e projetos.') )}</div>
+  <div class="col-12">${card('Ações rápidas',`<div class="actions"><button class="btn" data-go="tasks">Planejar sessões de estudo</button><button class="btn" data-go="goals">Criar meta acadêmica</button><button class="btn" data-go="journal">Anotações e reflexões</button></div>`)}</div>
+ </div>`;
+}
+function renderFaith(){
+ const entry=data.dailyFaith.find(f=>f.date===today())||{};
+ return `<div class="grid">
+  <div class="col-5">${form('faithForm',`<div class="form-grid">
+   ${textField('Data','date',today(),'date')}
+   ${textField('Livro da Bíblia','book',entry.book||'','text','placeholder="Ex.: Gênesis"')}
+   ${textField('Capítulo','chapter',entry.chapter||'','number','min="1"')}
+   ${textField('Versículo ou trecho','verse',entry.verse||'')}
+   <div class="field full"><label for="faithLearned">O que aprendi hoje?</label><textarea name="learned" id="faithLearned">${esc(entry.learned||'')}</textarea></div>
+   <div class="field full"><label for="faithPrayer">Oração ou intenção</label><textarea name="prayer" id="faithPrayer">${esc(entry.prayer||'')}</textarea></div>
+   <div class="field full"><label for="faithNext">Próxima leitura (opcional)</label><input name="next" id="faithNext" value="${esc(entry.next||'')}" placeholder="Próximo livro/capítulo"></div>
+  </div>`,'Salvar devocional','Meu momento com Deus')}</div>
+  <div class="col-7">${card('Caminhada espiritual',data.dailyFaith.length?data.dailyFaith.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(f=>item(`${esc(f.book||'Leitura bíblica')}${f.chapter?' · capítulo '+esc(f.chapter):''}`,`${brdate(f.date)}${f.verse?' · '+esc(f.verse):''}${f.learned?' · '+esc(f.learned):''}`,delButton('dailyFaith',f.id))).join(''):empty('Registre a leitura, o que aprendeu e suas orações.') )}</div>
+  <div class="col-12">${card('Pequena reflexão',`<div class="callout lemon">Não precisa ler muito para começar. Reserve um momento tranquilo, leia um trecho, reflita sobre o que ele significa para você e registre uma aplicação prática para o dia.</div>`)}</div>
+ </div>`;
+}
+function renderLeisure(){
+ return `<div class="grid">
+  <div class="col-5">${form('tripForm',`<div class="form-grid">
+   ${textField('Experiência ou destino *','title')}
+   ${selectField('Tipo','kind',[{value:'Viagem',label:'Viagem'},{value:'Passeio',label:'Passeio'},{value:'Encontro em família',label:'Encontro em família'},{value:'Lazer',label:'Lazer'}],'Viagem')}
+   ${textField('Cidade ou local','location')}
+   ${textField('Data inicial','startDate','','date')}
+   ${textField('Data final','endDate','','date')}
+   ${textField('Orçamento (R$)','budget','','number','min="0" step=".01"')}
+   ${textField('Link de referência','url','','url','placeholder="https://"')}
+   <div class="field full"><label for="tripNotes">Ideias, roteiro e observações</label><textarea name="notes" id="tripNotes"></textarea></div>
+  </div>`,'Adicionar experiência','Planejar lazer ou viagem')}</div>
+  <div class="col-7">${card('Planos e memórias',data.trips.length?data.trips.map(t=>item(t.title,`${esc(t.kind||'Experiência')} · ${esc(t.location||'Local a definir')} · ${brdate(t.startDate)}${t.endDate?' a '+brdate(t.endDate):''}${t.budget?' · '+money(t.budget):''}${t.notes?' · '+esc(t.notes):''}`,`${t.url?`<a class="btn btn-small" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>`:''} ${delButton('trips',t.id)}`)).join(''):empty('Planeje viagens, passeios acessíveis e momentos de qualidade com a família.') )}</div>
+ </div>`;
+}
+function renderRecipes(){
+ return `<div class="grid">
+  <div class="col-5">${form('recipeForm',`<div class="form-grid">
+   ${textField('Nome da receita *','title')}
+   ${selectField('Categoria','category',[{value:'Café da manhã',label:'Café da manhã'},{value:'Almoço',label:'Almoço'},{value:'Jantar',label:'Jantar'},{value:'Lanche',label:'Lanche'},{value:'Sobremesa',label:'Sobremesa'},{value:'Outra',label:'Outra'}],'Almoço')}
+   ${textField('Tempo de preparo','time','','text','placeholder="Ex.: 30 minutos"')}
+   <div class="field full"><label for="recipeIngredients">Ingredientes e quantidades</label><textarea name="ingredients" id="recipeIngredients" required></textarea></div>
+   <div class="field full"><label for="recipeSteps">Modo de preparo</label><textarea name="steps" id="recipeSteps"></textarea></div>
+   <div class="field full"><label for="recipeNotes">Observações / substituições</label><textarea name="notes" id="recipeNotes"></textarea></div>
+  </div>`,'Guardar receita','Nova receita')}</div>
+  <div class="col-7">${card('Meu caderno de receitas',data.recipes.length?data.recipes.map(r=>`<div class="item-row"><div class="item-main"><strong>${esc(r.title)}</strong><div class="item-meta">${esc(r.category||'Receita')} · ${esc(r.time||'Tempo não informado')}</div><details style="margin-top:8px"><summary>Ver ingredientes e preparo</summary><p><strong>Ingredientes</strong><br>${esc(r.ingredients||'').replace(/\n/g,'<br>')}</p><p><strong>Modo de preparo</strong><br>${esc(r.steps||'').replace(/\n/g,'<br>')}</p>${r.notes?`<p class="muted">${esc(r.notes)}</p>`:''}</details></div>${delButton('recipes',r.id)}</div>`).join(''):empty('Guarde receitas práticas, acessíveis e suas substituições favoritas.') )}</div>
+ </div>`;
+}
+function renderSettings(){
+ return `<div class="grid">
+  <div class="col-6">${card('Seus dados e privacidade',`<p>Seus registros ficam salvos neste navegador e neste dispositivo. Não há uma conta online nem sincronização automática entre aparelhos.</p><div class="actions"><button class="btn btn-primary" id="exportBtn2">Exportar backup JSON</button><button class="btn" id="importBtn2">Restaurar backup</button></div><div class="divider"></div><div class="callout lemon">Faça backups regularmente e antes de limpar os dados do navegador. Imagens grandes podem ocupar rapidamente o armazenamento disponível.</div>`)}</div>
+  <div class="col-6">${card('Personalização',`<p>Paleta atual: lavanda <strong>#B1A9DA</strong> e amarelo-claro <strong>#FFEDA8</strong>, com fundo branco-gelo.</p><p class="small muted">A aparência foi pensada para telas de celular e computador.</p><div class="actions"><button class="btn" data-go="home">Voltar ao início</button></div>`)}</div>
+  <div class="col-12">${card('Proteção dos dados',`<button class="btn btn-danger" data-action="clear-data">Apagar todos os registros deste planner</button><p class="small muted">Esta ação é irreversível se você não tiver um backup. O navegador pedirá confirmação antes de apagar.</p>`)}</div>
+ </div>`;
+}
+function renderArea(){
+ switch(current){
+  case 'routine':return `<div class="grid"><div class="col-12">${card('Rotina & família',`<div class="callout lemon">Organize compromissos e tarefas em Tarefas & Calendário. Use o Diário & Cadernos para guardar memórias e registros da família.</div><div class="actions" style="margin-top:12px"><button class="btn btn-primary" data-go="tasks">Abrir calendário</button><button class="btn" data-go="journal">Registrar uma memória</button><button class="btn" data-go="habits">Ver hábitos</button></div>`)}</div></div>`;
+  case 'career':return renderCareer();
+  case 'health':return renderHealth();
+  case 'finance':return renderFinance();
+  case 'faith':return renderFaith();
+  case 'beauty':return renderBeauty();
+  case 'house':return renderHouse();
+  case 'goals':return renderGoals();
+  case 'dreams':return renderDreams();
+  case 'library':return renderLibrary();
+  case 'wishlist':return renderWishlist();
+  case 'leisure':return renderLeisure();
+  case 'screen':return renderWatch();
+  case 'journal':return renderJournal();
+  case 'tasks':return renderTasks();
+  case 'habits':return renderHabits();
+  case 'recipes':return renderRecipes();
+  case 'settings':return renderSettings();
+  default:return renderHome();
+ }
+}
 function render(){
- const p=pages.find(x=>x[0]===page)||pages[0];
-
- $('#nav').innerHTML=pages.map(x=>
-  `<button class="${x[0]===page?'active':'alt'}" data-go="${x[0]}">${x[1]} ${x[2]}</button>`
- ).join('');
-
- $('#title').textContent=p[2];
- $('#desc').textContent=page==='home'
-  ?'Seu ano, organizado com intenção.'
-  :'Organize esta parte da sua vida com intenção.';
-
- $('#today').textContent=new Date().toLocaleDateString('pt-BR',{
-  weekday:'short',day:'numeric',month:'short'
- });
-
- let html;
- if(page==='home')html=renderHome();
- else if(page==='goals')html=renderGoals();
- else if(page==='tasks')html=renderTasks();
- else if(page==='library')html=renderLibrary();
- else if(page==='wishlist')html=renderWishlist();
- else if(page==='finance')html=renderFinance();
- else if(page==='habits')html=renderHabits();
- else if(page==='journal')html=renderJournal();
- else if(page==='screen')html=renderWatch();
- else html=renderArea(page);
-
- $('#content').innerHTML=html;
+ renderNav();renderHead();
+ const content=$('#content');
+ if(!content)return;
+ content.innerHTML=current==='home'?renderHome():renderArea();
 }
+/* Progresso de metas: considera também as repetições do mês. */
+goalProgress=function(goal){
+ if(goal.tracking==='monthly'){
+  const target=Math.max(1,num(goal.target)||30);
+  const done=monthlyTaskCount(goal,today());
+  return {value:percent(done,target),done,target,linked:true};
+ }
+ const linked=data.tasks.filter(t=>t.goalId===goal.id);
+ if(linked.length){
+  const done=linked.filter(t=>t.recurrence==='daily'||t.recurrence==='weekly'
+   ?(t.history||[]).length>0
+   :t.done).length;
+  const target=Math.max(1,num(goal.target)||linked.length);
+  return {value:percent(done,target),done,target,linked:true};
+ }
+ return {value:Math.max(0,Math.min(100,num(goal.manual))),done:0,target:num(goal.target)||100,linked:false};
+};
 
-function values(f){
- return Object.fromEntries(new FormData(f).entries());
+function downloadBackup(){
+ try{
+  const blob=new Blob([JSON.stringify({...data,backupDate:new Date().toISOString()},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`the-golden-year-2027-backup-${today()}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Backup exportado. Guarde o arquivo em um local seguro.');
+ }catch(e){toast('Não foi possível exportar o backup.');}
 }
-
-/* Navegação, exclusões e atualizações */
-document.addEventListener('click',e=>{
- let b=e.target.closest('[data-go]');
- if(b){go(b.dataset.go);return;}
-
- const deletions={
-  'del-task':'tasks','del-goal':'goals','del-book':'books',
-  'del-wish':'wishlist','del-habit':'habits','del-note':'notes',
-  'del-watch':'watch','del-income':'income','del-expense':'expenses'
+function validImported(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return false;
+ const allowed=blank();
+ for(const key of Object.keys(allowed)){
+  if(key==='settings'){
+   if(obj.settings&&typeof obj.settings!=='object')return false;
+  }else if(Array.isArray(allowed[key])&&obj[key]!==undefined&&!Array.isArray(obj[key]))return false;
+ }
+ return true;
+}
+function importBackup(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(String(reader.result||''));
+   if(!validImported(parsed)){toast('Este arquivo não parece ser um backup válido do planner.');return;}
+   if(!confirm('Restaurar este backup substituirá os registros atuais. Deseja continuar?'))return;
+   const base=blank();
+   Object.keys(base).forEach(k=>{
+    if(k==='settings')base.settings={...base.settings,...(parsed.settings||{})};
+    else if(Array.isArray(base[k]))base[k]=Array.isArray(parsed[k])?parsed[k]:[];
+   });
+   data=base;
+   if(save('Backup restaurado com sucesso.'))go('home');
+  }catch(e){toast('Não foi possível ler o arquivo. Confira se é um backup JSON válido.');}
  };
-
- for(const attr in deletions){
-  b=e.target.closest(`[data-${attr}]`);
-  if(b){
-   const id=b.getAttribute(`data-${attr}`);
-   const key=deletions[attr];
-   data[key]=data[key].filter(x=>x.id!==id);
-   if(attr==='del-book')data.sessions=data.sessions.filter(s=>s.bookId!==id);
-   save('Item removido.');
-   return;
-  }
+ reader.onerror=()=>toast('Não foi possível abrir o arquivo.');
+ reader.readAsText(file);
+}
+function getFormData(formEl){
+ return Object.fromEntries(new FormData(formEl).entries());
+}
+function fileData(formEl,name){
+ const input=formEl.querySelector(`[name="${name}"]`);
+ return input&&input.files?input.files[0]:null;
+}
+async function imageFromForm(formEl,name){
+ const file=fileData(formEl,name);
+ if(!file)return '';
+ return await fileToDataURL(file);
+}
+function resetAndSave(formEl,message){
+ formEl.reset();
+ save(message);
+}
+function findRecord(type,id){
+ const arr=data[type];
+ return Array.isArray(arr)?arr.find(x=>x.id===id):null;
+}
+function deleteRecord(type,id){
+ if(!Array.isArray(data[type]))return;
+ const record=findRecord(type,id);
+ if(!record)return;
+ if(!confirm('Deseja excluir este registro?'))return;
+ data[type]=data[type].filter(x=>x.id!==id);
+ if(type==='books')data.sessions=data.sessions.filter(s=>s.bookId!==id);
+ save('Registro excluído.');
+}
+function toggleTask(id,date=today()){
+ const t=data.tasks.find(x=>x.id===id);
+ if(!t)return;
+ if(t.recurrence==='daily'||t.recurrence==='weekly'){
+  if(!Array.isArray(t.history))t.history=[];
+  t.history=t.history.includes(date)?t.history.filter(x=>x!==date):[...t.history,date];
+ }else{
+  t.done=!t.done;
  }
-
- b=e.target.closest('[data-goal-manual]');
- if(b){
-  const g=data.goals.find(x=>x.id===b.dataset.goalManual);
-  if(g){
-   const linked=data.tasks.filter(t=>t.goalId===g.id);
-   if(linked.length){
-    toast('Progresso automático: '+goalProgress(g)+'%. Conclua as tarefas vinculadas para atualizá-lo.');
-   }else{
-    const n=prompt('Progresso manual (0 a 100):',g.manual||0);
-    if(n!==null&&!isNaN(n)){
-     g.manual=Math.max(0,Math.min(100,Number(n)));
-     save('Progresso atualizado.');
-    }
-   }
-  }
+ save(t.recurrence&&t.recurrence!=='none'?'Registro do dia atualizado.':(t.done?'Tarefa concluída!':'Tarefa reaberta.'));
+}
+function toggleHabit(id){
+ const h=data.habits.find(x=>x.id===id);
+ if(!h)return;
+ if(!Array.isArray(h.history))h.history=[];
+ h.history=h.history.includes(today())?h.history.filter(d=>d!==today()):[...h.history,today()];
+ save('Hábito atualizado.');
+}
+function toggleSimple(type,id){
+ const record=findRecord(type,id);
+ if(!record)return;
+ record.done=!record.done;
+ save('Registro atualizado.');
+}
+function editRecord(type,id){
+ const record=findRecord(type,id);
+ if(!record)return;
+ if(type==='tasks'){
+  const title=prompt('Nome da tarefa:',record.title||'');
+  if(title===null)return;
+  if(!title.trim()){toast('O título não pode ficar vazio.');return;}
+  record.title=title.trim();
+  const date=prompt('Data (AAAA-MM-DD):',record.date||today());
+  if(date!==null&&/^\d{4}-\d{2}-\d{2}$/.test(date))record.date=date;
+  const time=prompt('Horário (HH:MM), opcional:',record.time||'');
+  if(time!==null)record.time=time;
+ }else if(type==='goals'){
+  const title=prompt('Nome da meta:',record.title||'');
+  if(title===null)return;
+  if(!title.trim())return;
+  record.title=title.trim();
+  const target=prompt('Quantidade desejada:',String(record.target||1));
+  if(target!==null&&Number(target)>0)record.target=Number(target);
+  const notes=prompt('Por que essa meta importa?',record.notes||'');
+  if(notes!==null)record.notes=notes;
+ }else if(type==='notes'){
+  const title=prompt('Título do registro:',record.title||'');
+  if(title===null)return;
+  record.title=title;
+  const content=prompt('Conteúdo do registro:',record.content||'');
+  if(content!==null)record.content=content;
+ }else if(type==='watch'){
+  const title=prompt('Título:',record.title||'');
+  if(title===null)return;
+  if(!title.trim())return;
+  record.title=title.trim();
+  const platform=prompt('Plataforma:',record.platform||'');
+  if(platform!==null)record.platform=platform;
+  const notes=prompt('Opinião / observações:',record.notes||'');
+  if(notes!==null)record.notes=notes;
+ }else if(type==='healthLogs'){
+  const notes=prompt('Observações:',record.notes||'');
+  if(notes!==null)record.notes=notes;
+  const weight=prompt('Peso em kg (deixe vazio para não informar):',record.weight??'');
+  if(weight!==null)record.weight=weight===''?'':num(weight);
+ }else if(type==='beauty'){
+  const title=prompt('Nome do cuidado:',record.title||'');
+  if(title===null)return;
+  if(!title.trim())return;
+  record.title=title.trim();
+  const nextDate=prompt('Próxima data (AAAA-MM-DD):',record.nextDate||today());
+  if(nextDate!==null&&/^\d{4}-\d{2}-\d{2}$/.test(nextDate))record.nextDate=nextDate;
+ }else{
+  toast('Para alterar este registro, exclua-o e cadastre-o novamente.');
   return;
  }
-
- b=e.target.closest('[data-wish-status]');
- if(b){
-  const w=data.wishlist.find(x=>x.id===b.dataset.wishStatus);
-  const states=['Desejado','Planejado','Guardando dinheiro','Comprado','Realizado'];
-  w.status=states[(states.indexOf(w.status)+1)%states.length];
-  save('Status atualizado.');
+ save('Alterações salvas.');
+}
+function showReadingSession(bookId){
+ const book=data.books.find(b=>b.id===bookId);
+ if(!book)return;
+ const start=prompt('Página em que começou:',String(Math.max(0,num(book.currentPage))));
+ if(start===null)return;
+ const startPage=Math.max(0,Math.floor(num(start)));
+ const end=prompt('Página em que terminou:',String(Math.max(startPage,num(book.currentPage))));
+ if(end===null)return;
+ const endPage=Math.max(startPage,Math.floor(num(end)));
+ if(book.totalPages&&endPage>num(book.totalPages)){
+  toast('A página final não pode ser maior que o total do livro.');return;
+ }
+ const notes=prompt('Observações desta sessão (opcional):','');
+ const session={id:uid(),bookId,date:today(),startPage,endPage,pagesRead:Math.max(0,endPage-startPage),notes:notes||''};
+ data.sessions.push(session);
+ book.currentPage=Math.max(num(book.currentPage),endPage);
+ if(book.totalPages&&book.currentPage>=num(book.totalPages))book.status='Lido';
+ else if(book.status==='Quero ler')book.status='Lendo';
+ save('Sessão de leitura registrada.');
+}
+function updateBookPage(bookId){
+ const book=data.books.find(b=>b.id===bookId);
+ if(!book)return;
+ const currentPage=prompt(`Página atual de "${book.title}":`,String(num(book.currentPage)));
+ if(currentPage===null)return;
+ const p=Math.max(0,Math.floor(num(currentPage)));
+ if(book.totalPages&&p>num(book.totalPages)){toast('A página atual não pode ultrapassar o total.');return;}
+ book.currentPage=p;
+ if(book.totalPages&&p>=num(book.totalPages))book.status='Lido';
+ else if(p>0&&book.status==='Quero ler')book.status='Lendo';
+ save('Progresso de leitura atualizado.');
+}
+function showBookDetails(bookId){
+ const b=data.books.find(x=>x.id===bookId);
+ if(!b)return;
+ const host=$(`#book-extra-${CSS.escape(bookId)}`);
+ if(!host)return;
+ const sessions=data.sessions.filter(s=>s.bookId===bookId).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ host.innerHTML=`<div class="divider"></div>
+ <div class="small"><strong>Resumo e impressões:</strong><p>${esc(b.summary||'Ainda não registrado.')}</p>
+ <strong>Citações favoritas:</strong><p>${esc(b.quotes||'Ainda não registradas.')}</p>
+ <strong>Personagens favoritos:</strong><p>${esc(b.characters||'Ainda não registrados.')}</p>
+ <strong>Temas e trilha sonora:</strong><p>${esc(b.themes||'Ainda não registrados.')}</p>
+ <strong>Histórico deste livro:</strong><p>${sessions.length?sessions.map(s=>`${brdate(s.date)} · ${s.startPage}–${s.endPage} (${s.pagesRead} pág.)`).join('<br>'):'Nenhuma sessão registrada.'}</p>
+ <button class="btn btn-small" data-action="edit-book-info" data-id="${esc(b.id)}">Editar informações do livro</button></div>`;
+}
+function editBookInfo(bookId){
+ const b=data.books.find(x=>x.id===bookId);
+ if(!b)return;
+ const summary=prompt('Resumo e impressões:',b.summary||'');
+ if(summary===null)return;
+ b.summary=summary;
+ const quotes=prompt('Citações favoritas:',b.quotes||'');
+ if(quotes!==null)b.quotes=quotes;
+ const characters=prompt('Personagens favoritos:',b.characters||'');
+ if(characters!==null)b.characters=characters;
+ const themes=prompt('Temas e trilha sonora:',b.themes||'');
+ if(themes!==null)b.themes=themes;
+ const rating=prompt('Nota de 0 a 5:',String(b.rating||''));
+ if(rating!==null&&rating!==''&&Number(rating)>=0&&Number(rating)<=5)b.rating=Number(rating);
+ save('Informações do livro atualizadas.');
+}
+function changeWishStatus(id){
+ const w=data.wishlist.find(x=>x.id===id);
+ if(!w)return;
+ const statuses=['Desejo','Planejando','Comprado','Desisti'];
+ const next=prompt('Status: Desejo, Planejando, Comprado ou Desisti',w.status||'Desejo');
+ if(next===null)return;
+ const found=statuses.find(x=>x.toLowerCase()===next.trim().toLowerCase());
+ if(!found){toast('Use: Desejo, Planejando, Comprado ou Desisti.');return;}
+ w.status=found;
+ save('Wishlist atualizada.');
+}
+function changeWatchStatus(id){
+ const w=data.watch.find(x=>x.id===id);
+ if(!w)return;
+ const statuses=['Quero assistir','Assistindo','Concluído','Pausado'];
+ const next=prompt('Status: Quero assistir, Assistindo, Concluído ou Pausado',w.status||'Quero assistir');
+ if(next===null)return;
+ const found=statuses.find(x=>x.toLowerCase()===next.trim().toLowerCase());
+ if(!found){toast('Status não reconhecido.');return;}
+ w.status=found;
+ save('Lista atualizada.');
+}
+function validUrl(value){
+ if(!value)return '';
+ try{
+  const u=new URL(value);
+  return ['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch(e){return '';}
+}
+function moveCalendar(amount){
+ const d=new Date(`${calendarDate}T12:00:00`);
+ d.setMonth(d.getMonth()+amount);
+ calendarDate=localDate(d);
+ render();
+}
+function submitForm(formEl){
+ const id=formEl.id;
+ const v=getFormData(formEl);
+ const add=(type,record,message)=>{data[type].push({id:uid(),...record});resetAndSave(formEl,message);};
+ if(id==='taskForm'){
+  if(!v.title?.trim()){toast('Informe o nome da tarefa.');return;}
+  const recurrence=v.recurrence||'none';
+  add('tasks',{title:v.title.trim(),category:v.category||'',date:v.date||today(),time:v.time||'',priority:v.priority||'Normal',recurrence,startDate:recurrence==='none'?'':(v.startDate||v.date||today()),endDate:v.endDate||'',goalId:v.goalId||'',notes:v.notes||'',done:false,history:[]},'Tarefa adicionada.');
+ }else if(id==='goalForm'){
+  if(!v.title?.trim()){toast('Informe o nome da meta.');return;}
+  add('goals',{title:v.title.trim(),category:v.category||'',tracking:v.tracking||'tasks',target:Math.max(1,num(v.target)||1),dueDate:v.dueDate||'',notes:v.notes||'',manual:0},'Meta criada.');
+ }else if(id==='bookForm'){
+  if(!v.title?.trim()){toast('Informe o título do livro.');return;}
+  const f=fileData(formEl,'cover');
+  imageFromForm(formEl,'cover').then(cover=>{
+   const total=Math.max(0,Math.floor(num(v.totalPages)));
+   const page=Math.max(0,Math.floor(num(v.currentPage)));
+   const book={id:uid(),title:v.title.trim(),author:v.author||'',genre:v.genre||'',series:v.series||'',format:v.format||'Digital',status:v.status||'Quero ler',totalPages:total,currentPage:Math.min(total||Infinity,page),rating:v.rating===''?'':num(v.rating),cover,summary:v.summary||'',quotes:v.quotes||'',characters:v.characters||'',themes:v.themes||''};
+   data.books.push(book);resetAndSave(formEl,'Livro adicionado à biblioteca.');
+  }).catch(e=>toast(e.message||'Erro ao adicionar a imagem.'));
+ }else if(id==='wishForm'){
+  if(!v.title?.trim()){toast('Informe o nome do desejo.');return;}
+  imageFromForm(formEl,'image').then(image=>{
+   add('wishlist',{title:v.title.trim(),category:v.category||'Pessoal',price:Math.max(0,num(v.price)),saved:Math.max(0,num(v.saved)),priority:v.priority||'Média',status:v.status||'Desejo',url:validUrl(v.url),image,notes:v.notes||''},'Desejo adicionado à wishlist.');
+  }).catch(e=>toast(e.message||'Erro ao adicionar imagem.'));
+ }else if(id==='incomeForm'||id==='expenseForm'){
+  if(!v.title?.trim()||num(v.amount)<=0){toast('Informe a descrição e um valor maior que zero.');return;}
+  const type=id==='incomeForm'?'income':'expenses';
+  add(type,{title:v.title.trim(),amount:num(v.amount),date:v.date||today(),category:v.category||''},'Movimentação registrada.');
+ }else if(id==='habitForm'){
+  if(!v.title?.trim()){toast('Informe o nome do hábito.');return;}
+  add('habits',{title:v.title.trim(),frequency:v.frequency||'daily',category:v.category||'',history:[]},'Hábito criado.');
+ }else if(id==='noteForm'){
+  if(!v.content?.trim()){toast('Escreva algo antes de salvar.');return;}
+  add('notes',{title:v.title||'',date:v.date||today(),category:v.category||'Diário',content:v.content,gratitude:v.gratitude||''},'Registro guardado.');
+ }else if(id==='watchForm'){
+  if(!v.title?.trim()){toast('Informe o título.');return;}
+  imageFromForm(formEl,'image').then(image=>{
+   add('watch',{title:v.title.trim(),platform:v.platform||'',kind:v.kind||'Filme',status:v.status||'Quero assistir',season:v.season||'',episode:v.episode||'',rating:v.rating===''?'':num(v.rating),notes:v.notes||'',image},'Adicionado à sua lista.');
+  }).catch(e=>toast(e.message||'Erro ao adicionar imagem.'));
+ }else if(id==='healthForm'){
+  add('healthLogs',{date:v.date||today(),weight:v.weight===''?'':num(v.weight),waist:v.waist===''?'':num(v.waist),hip:v.hip===''?'':num(v.hip),workouts:v.workouts===''?'':num(v.workouts),sleep:v.sleep===''?'':num(v.sleep),water:v.water===''?'':num(v.water),notes:v.notes||''},'Acompanhamento salvo.');
+ }else if(id==='dreamForm'){
+  if(!v.title?.trim()){toast('Informe o título do sonho.');return;}
+  imageFromForm(formEl,'image').then(image=>{
+   add('dreamItems',{title:v.title.trim(),category:v.category||'Sonhos pessoais',phrase:v.phrase||'',url:validUrl(v.url),image,notes:v.notes||''},'Sonho adicionado ao painel.');
+  }).catch(e=>toast(e.message||'Erro ao adicionar imagem.'));
+ }else if(id==='beautyForm'){
+  if(!v.title?.trim()){toast('Informe o nome do cuidado.');return;}
+  add('beauty',{title:v.title.trim(),category:v.category||'',frequency:v.frequency||'',nextDate:v.nextDate||today(),notes:v.notes||''},'Rotina adicionada.');
+ }else if(id==='houseForm'){
+  if(!v.title?.trim()){toast('Informe a tarefa.');return;}
+  add('houseTasks',{title:v.title.trim(),category:v.category||'',frequency:v.frequency||'',date:v.date||today(),done:false},'Tarefa da casa adicionada.');
+ }else if(id==='groceryForm'){
+  if(!v.title?.trim()){toast('Informe o item da lista.');return;}
+  add('groceries',{title:v.title.trim(),quantity:v.quantity||'',category:v.category||'',done:false},'Item adicionado à lista.');
+ }else if(id==='courseForm'){
+  if(!v.title?.trim()){toast('Informe o nome do curso ou projeto.');return;}
+  add('courses',{title:v.title.trim(),kind:v.kind||'Faculdade',institution:v.institution||'',dueDate:v.dueDate||'',status:v.status||'Planejado',notes:v.notes||''},'Registro acadêmico adicionado.');
+ }else if(id==='faithForm'){
+  const date=v.date||today();
+  const entry={id:uid(),date,book:v.book||'',chapter:v.chapter||'',verse:v.verse||'',learned:v.learned||'',prayer:v.prayer||'',next:v.next||''};
+  const idx=data.dailyFaith.findIndex(x=>x.date===date);
+  if(idx>=0)data.dailyFaith[idx]= {...data.dailyFaith[idx],...entry};
+  else data.dailyFaith.push(entry);
+  resetAndSave(formEl,'Devocional salvo.');
+ }else if(id==='tripForm'){
+  if(!v.title?.trim()){toast('Informe o nome da experiência.');return;}
+  add('trips',{title:v.title.trim(),kind:v.kind||'Viagem',location:v.location||'',startDate:v.startDate||'',endDate:v.endDate||'',budget:Math.max(0,num(v.budget)),url:validUrl(v.url),notes:v.notes||''},'Plano adicionado.');
+ }else if(id==='recipeForm'){
+  if(!v.title?.trim()){toast('Informe o nome da receita.');return;}
+  add('recipes',{title:v.title.trim(),category:v.category||'',time:v.time||'',ingredients:v.ingredients||'',steps:v.steps||'',notes:v.notes||''},'Receita guardada.');
+ }
+}
+document.addEventListener('click',async function(e){
+ const nav=e.target.closest('[data-go]');
+ if(nav){go(nav.dataset.go);return;}
+ const filter=e.target.closest('[data-filter-books]');
+ if(filter){
+  const f=filter.dataset.filterBooks;
+  const list=f==='all'?data.books:data.books.filter(b=>b.status===f);
+  const host=$('#bookList');if(host)host.innerHTML=bookCards(list);
   return;
  }
-
- b=e.target.closest('[data-watch-status]');
- if(b){
-  const w=data.watch.find(x=>x.id===b.dataset.watchStatus);
-  const states=['Quero assistir','Assistindo','Concluído','Abandonado'];
-  w.status=states[(states.indexOf(w.status)+1)%states.length];
-  save('Status atualizado.');
+ const dateBtn=e.target.closest('[data-date]');
+ if(dateBtn){calendarDate=dateBtn.dataset.date;render();return;}
+ const button=e.target.closest('[data-action]');
+ if(!button)return;
+ const action=button.dataset.action,id=button.dataset.id,type=button.dataset.type;
+ if(action==='delete'){deleteRecord(type,id);return;}
+ if(action==='edit'){editRecord(type,id);return;}
+ if(action==='toggle-task'){toggleTask(id,current==='tasks'?calendarDate:today());return;}
+ if(action==='toggle-habit'){toggleHabit(id);return;}
+ if(action==='toggle-house'){toggleSimple('houseTasks',id);return;}
+ if(action==='toggle-grocery'){toggleSimple('groceries',id);return;}
+ if(action==='calendar-prev'){moveCalendar(-1);return;}
+ if(action==='calendar-next'){moveCalendar(1);return;}
+ if(action==='calendar-today'){calendarDate=today();render();return;}
+ if(action==='reading-session'){showReadingSession(id);return;}
+ if(action==='edit-book-page'){updateBookPage(id);return;}
+ if(action==='book-details'){showBookDetails(id);return;}
+ if(action==='edit-book-info'){editBookInfo(id);return;}
+ if(action==='wish-status'){changeWishStatus(id);return;}
+ if(action==='watch-status'){changeWatchStatus(id);return;}
+ if(action==='clear-data'){
+  if(confirm('Tem certeza? Todos os registros deste planner serão apagados deste navegador. Exporte um backup antes se quiser preservá-los.')){
+   data=blank();
+   try{localStorage.removeItem(KEY);}catch(err){}
+   save('Registros apagados.');go('home');
+  }
  }
 });
-
-/* Concluir uma tarefa recalcula automaticamente o progresso das metas. */
-document.addEventListener('change',e=>{
- let b=e.target.closest('[data-task]');
- if(b){
-  const t=data.tasks.find(x=>x.id===b.dataset.task);
-  if(t){
-   t.done=b.checked;
-   save(t.done?'Tarefa concluída; progresso da meta recalculado.':'Tarefa reaberta.');
-  }
-  return;
- }
-
- b=e.target.closest('[data-habit]');
- if(b){
-  const h=data.habits.find(x=>x.id===b.dataset.habit);
-  h.days=h.days||{};
-  h.days[today()]=b.checked;
-  save('Hábito atualizado.');
+document.addEventListener('change',function(e){
+ if(e.target.id==='importFile'){
+  const file=e.target.files&&e.target.files[0];
+  importBackup(file);
+  e.target.value='';
  }
 });
-
-/* Formulários */
-document.addEventListener('submit',e=>{
+document.addEventListener('submit',function(e){
  const f=e.target;
  if(!f.matches('form'))return;
  e.preventDefault();
- const v=values(f);
-
- if(f.id==='taskForm'){
-  data.tasks.push({...v,id:uid(),done:false});
-  save('Tarefa adicionada.');
- }
- else if(f.id==='goalForm'){
-  data.goals.push({...v,id:uid(),manual:0});
-  save('Meta criada. Vincule tarefas para atualizar o progresso automaticamente.');
- }
- else if(f.id==='bookForm'){
-  const total=Math.max(1,Number(v.total)||1);
-  const current=Math.max(0,Math.min(total,Number(v.current)||0));
-  data.books.push({
-   ...v,id:uid(),total,current,
-   rating:Number(v.rating)||0,
-   status:current>=total?'Concluído':current?'Lendo':'Não iniciado'
-  });
-  save('Livro adicionado.');
- }
- else if(f.id.startsWith('session-')){
-  const bookId=f.id.slice(8);
-  const book=data.books.find(b=>b.id===bookId);
-  const from=Math.max(0,Number(v.from)||0);
-  const to=Math.max(0,Number(v.to)||0);
-
-  if(!book||to<from){
-   toast('A página final deve ser igual ou maior que a inicial.');
-   return;
-  }
-
-  if(to>Number(book.total)){
-   toast('A página final não pode ultrapassar o total do livro.');
-   return;
-  }
-
-  data.sessions.push({
-   id:uid(),bookId,from,to,
-   date:v.date||today(),
-   minutes:Number(v.minutes)||0,
-   notes:v.notes||''
-  });
-
-  /* A página final registrada atualiza a página atual do livro. */
-  book.current=Math.max(Number(book.current)||0,to);
-
-  /* O status também acompanha o progresso. */
-  book.status=book.current>=book.total
-   ?'Concluído'
-   :book.current>0?'Lendo':'Não iniciado';
-
-  save('Sessão salva: progresso e histórico atualizados automaticamente.');
- }
- else if(f.id==='pageForm'){
-  const book=data.books.find(x=>x.id===v.bookId);
-  const n=Number(v.current);
-
-  if(book&&n>=0&&n<=Number(book.total)){
-   book.current=n;
-   book.status=n>=book.total?'Concluído':n?'Lendo':'Não iniciado';
-   save('Progresso de leitura atualizado.');
-  }else{
-   toast('Informe uma página dentro do total do livro.');
-  }
- }
- else if(f.id==='wishForm'){
-  data.wishlist.push({
-   ...v,id:uid(),
-   price:Number(v.price)||0,
-   saved:Number(v.saved)||0
-  });
-  save('Adicionado à wishlist.');
- }
- else if(f.id==='incomeForm'||f.id==='expenseForm'){
-  const key=f.id==='incomeForm'?'income':'expenses';
-  data[key].push({...v,id:uid(),amount:Number(v.amount)||0});
-  save('Lançamento financeiro salvo.');
- }
- else if(f.id==='habitForm'){
-  data.habits.push({...v,id:uid(),days:{}});
-  save('Hábito criado.');
- }
- else if(f.id==='noteForm'){
-  data.notes.push({...v,id:uid()});
-  save('Registro salvo.');
- }
- else if(f.id==='watchForm'){
-  data.watch.push({...v,id:uid()});
-  save('Adicionado à lista.');
- }
+ submitForm(f);
 });
-
-/* Backup: exportar e importar os dados salvos. */
-$('#export').addEventListener('click',()=>{
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;
- a.download='backup-the-golden-year-2027.json';
- a.click();
- URL.revokeObjectURL(url);
- toast('Backup preparado.');
-});
-
+$('#exportBtn').addEventListener('click',downloadBackup);
 $('#importBtn').addEventListener('click',()=>$('#importFile').click());
-
-$('#importFile').addEventListener('change',async e=>{
- const file=e.target.files[0];
- if(!file)return;
-
- try{
-  const imported=JSON.parse(await file.text());
-
-  if(!confirm('Importar e substituir os dados atuais? Exporte um backup antes.'))return;
-
-  data={...blank(),...imported};
-  save('Backup importado.');
- }catch(error){
-  alert('Arquivo de backup inválido.');
- }
-
- e.target.value='';
-});
-
 render();
 })();
 </script>
